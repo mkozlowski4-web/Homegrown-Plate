@@ -77,5 +77,8 @@
   },
   "recipe:tuscan-gnocchi": {
     "alt": "A bowl of creamy Tuscan chicken gnocchi with spinach, red pepper and sun-dried tomatoes"
+  },
+  "recipe:chilli-con-carne": {
+    "alt": "A bowl of chilli con carne with kidney beans and red pepper, served with white rice"
   }
 }
