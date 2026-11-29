@@ -774,48 +774,39 @@ function buildHome() {
 </section>`;
   const sizeOpts = SIZES.map((z) => `<option value="${z.id}"${z.id === 'small' ? ' selected' : ''}>${esc(lower(z.short))}</option>`).join('');
   const zoneOpts = ZONES.map((zn) => `<option value="${zn.id}" data-off="${zn.off}">${esc(zn.short.replace(/^(South|Central|Northern)\b/, (w) => w.toLowerCase()))}</option>`).join('');
+  const tabBtn = (k, label) => `<button type="button" role="tab" class="mf-tab" data-mf-tab="${k}" aria-selected="${k === 0}">${label}</button>`;
+  const g = gardenData();
   const body = `
 ${kidsHomeBlock}
 <section class="hero hero3">
  <div class="hero-copy">
-  <p class="eyebrow">Grow it &middot; Cook it &middot; Keep it</p>
   <h1>Grow your own food, whatever your space.</h1>
-  <p class="hero-sub">Tell us where you grow and we&rsquo;ll show you what to plant, cook and store this month.</p>
-  <form class="setup-card" action="/plants/" method="get" role="search">
-    <p class="setup-line">
-      <span>I grow on a</span>
-      <label class="sr-only" for="homeSize">Garden size</label>
-      <select id="homeSize" data-home-size>${sizeOpts}</select>
-      <span class="setup-pair"><span>in</span>
-      <label class="sr-only" for="homeZone">Your region</label>
-      <select id="homeZone" data-home-zone><option value="">central England</option>${zoneOpts}</select></span>
-    </p>
-    <div class="setup-search">
-      <label class="sr-only" for="heroSearch">Search the plant guide</label>
-      <input type="search" id="heroSearch" name="q" placeholder="Search crops" autocomplete="off">
-      <button type="submit" class="btn">Search</button>
-    </div>
+  <p class="hero-sub">What to plant, cook and store this month, timed for UK gardens.</p>
+  <form class="hero-find" action="/plants/" method="get" role="search">
+    <label class="sr-only" for="heroSearch">Search the plant guide</label>
+    <input type="search" id="heroSearch" name="q" placeholder="Search ${PLANTS.length} crops" autocomplete="off">
+    <button type="submit" class="btn">Search</button>
   </form>
  </div>
  ${heroPhoto ? heroPhoto.replace('</div>', `<p class="hero-stat"><strong>${PLANTS.length}</strong><span>crops &middot; ${RECIPES.length} recipes<br>timed for the UK</span></p></div>`) : ''}
 </section>
 
-<section class="month-flow" data-month-flow aria-labelledby="mfTitle">
+<a class="start-link" href="/beginners/"><span><strong>New to growing?</strong><span>Start with ${easyCount} easy crops and a 7-step guide</span></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+
+<section class="month-flow" data-month-flow data-garden="/assets/garden-data.json?v=${g.ver}" data-tab="0" aria-labelledby="mfTitle">
  <div class="wrap-inner">
   <div class="mf-head">
     <div>
-      <p class="mf-for" data-mf-for>For a small garden, with typical dates for central England</p>
+      <p class="mf-for"><span data-mf-for>For a small garden, with typical dates for central England</span> <button type="button" class="link-btn mf-change" data-open-prefs>Change</button></p>
       <h2 id="mfTitle">Your <span data-mf-month>${FULL_MONTHS[nowMonth]}</span></h2>
     </div>
     <div class="mf-nav">
-      <button type="button" class="mf-all" data-mf-all aria-expanded="true" hidden>Collapse all</button>
       <button type="button" class="mf-arrow" data-mf-prev aria-label="Previous month" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
       <button type="button" class="mf-arrow" data-mf-next aria-label="Next month" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
     </div>
   </div>
+  <div class="mf-tabs" role="tablist" aria-label="This month">${tabBtn(0, 'Plant')}${tabBtn(1, 'Cook')}${tabBtn(2, 'Keep')}</div>
   ${monthPanels}
-  ${regionBar('homeRegion')}
-  ${weekendPanel()}
  </div>
 </section>
 
@@ -824,11 +815,6 @@ ${kidsHomeBlock}
 <div class="pop-grid2">
   ${popularCards}
 </div>
-</section>
-
-<section class="band band-green">
-  <div><h2>New to growing?</h2><p>Start with ${easyCount} easy crops and a seven-step guide from plan to first harvest.</p></div>
-  <p class="band-actions"><a class="btn btn-light" href="/beginners/">Start the beginner&rsquo;s guide</a> <a class="band-link" href="/plants/?diff=easy">See easy crops</a></p>
 </section>
 `;
   addPage({

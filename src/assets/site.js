@@ -273,9 +273,9 @@
   var flow = $('[data-month-flow]');
   if (flow) {
     var panels = $$('[data-month-panel]'), shown = new Date().getMonth();
-    var sizeSel = $('[data-home-size]'), zoneSel = $('[data-home-zone]'), forTxt = $('[data-mf-for]'), monthTxt = $('[data-mf-month]');
-    var SIZE_KEY = 'hp-size', size = sizeSel ? sizeSel.value : '';
-    try { var savedSize = localStorage.getItem(SIZE_KEY); if (savedSize && sizeSel && sizeSel.querySelector('option[value="' + savedSize + '"]')) { sizeSel.value = savedSize; size = savedSize; } } catch (e) { /* storage unavailable */ }
+    /* Garden size and region come from the header's "Your area" panel */
+    var sizeSel = $('[data-prefs-size]'), forTxt = $('[data-mf-for]'), monthTxt = $('[data-mf-month]');
+    var size = Size.get() || 'small';
     var gLoad = null, origSow = {};
     panels.forEach(function (p) { var l = p.querySelector('[data-mf-sow]'); if (l) origSow[p.getAttribute('data-month-panel')] = l.innerHTML; });
     var MAX = 4;
@@ -294,7 +294,7 @@
       var m = Number(panel.getAttribute('data-month-panel')), list = panel.querySelector('[data-mf-sow]'), off = Region.off();
       if (!list) return;
       if (!off) { list.innerHTML = origSow[m]; trim(panel); return; }
-      if (!gLoad) gLoad = fetch($('#homeRegion').getAttribute('data-garden')).then(function (r) { return r.json(); });
+      if (!gLoad) gLoad = fetch(flow.getAttribute('data-garden')).then(function (r) { return r.json(); });
       gLoad.then(function (d) {
         if (Region.off() !== off) return;
         var order = {}; Array.prototype.slice.call(new DOMParser().parseFromString('<ul>' + origSow[m] + '</ul>', 'text/html').querySelectorAll('a')).forEach(function (a, k) { order[a.getAttribute('href')] = k; });
@@ -319,10 +319,9 @@
     };
     var paintFor = function () {
       if (!forTxt) return;
-      var r = Region.current(), o = sizeSel ? sizeSel.options[sizeSel.selectedIndex] : null;
+      var r = Region.current(), o = sizeSel && size ? sizeSel.querySelector('option[value="' + size + '"]') : null, sz = o ? o.textContent.trim().toLowerCase() : '';
       var where = r ? 'dates adjusted for ' + r.name : 'typical dates for central England';
-      forTxt.textContent = 'For ' + (o ? (/^[aeiou]/i.test(o.textContent) ? 'an ' : 'a ') + o.textContent : 'any garden') + ', with ' + where;
-      if (zoneSel) zoneSel.value = r && r.z ? r.z : '';
+      forTxt.textContent = 'For ' + (sz ? (/^[aeiou]/.test(sz) ? 'an ' : 'a ') + sz : 'any garden') + ', with ' + where;
     };
     var show = function (m) {
       shown = (m + 12) % 12;
@@ -337,55 +336,32 @@
       prev.addEventListener('click', function () { show(shown - 1); });
       next.addEventListener('click', function () { show(shown + 1); });
     }
-    if (sizeSel) sizeSel.addEventListener('change', function () {
-      size = sizeSel.value; Size.set(size);
-    });
     document.addEventListener('hp-size', function (e) {
-      var v = e.detail || ''; if (!sizeSel) return;
-      if (v && sizeSel.querySelector('option[value="' + v + '"]')) { sizeSel.value = v; size = v; }
-      else if (!v) { sizeSel.value = 'small'; size = 'small'; }
+      size = e.detail || 'small';
       paintFor(); panels.forEach(trim);
     });
-    if (zoneSel) zoneSel.addEventListener('change', function () {
-      var o = zoneSel.options[zoneSel.selectedIndex];
-      if (!o.value) { Region.set(null); return; }
-      Region.set({ z: o.value, off: Number(o.getAttribute('data-off')), name: o.textContent.trim(), pc: '' });
-    });
+    $$('.mf-change').forEach(function (b) { b.addEventListener('click', function () { if (window.hpOpenPrefs) window.hpOpenPrefs(); }); });
     Region.onChange(function () { paintFor(); show(shown); });
     document.addEventListener('hp-kids', function () { panels.forEach(trim); });
     paintFor(); show(shown);
 
-    /* Phones and small tablets: each step folds, with one button to open or close all three */
-    var allBtn = $('[data-mf-all]'), narrow = window.matchMedia('(max-width: 1000px)');
-    var openState = [true, false, false];
-    var cols = function () { return $$('.month-panel [data-mf-col]'); };
-    var applyCols = function () {
-      cols().forEach(function (d) {
-        var k = Array.prototype.indexOf.call(d.parentNode.children, d);
-        d.open = narrow.matches ? !!openState[k] : true;
-        var sum = d.querySelector('summary'); if (sum) { if (narrow.matches) sum.removeAttribute('tabindex'); else sum.setAttribute('tabindex', '-1'); }
-      });
-      if (allBtn) {
-        allBtn.hidden = !narrow.matches;
-        var all = openState.every(Boolean);
-        allBtn.textContent = all ? 'Collapse all' : 'Expand all';
-        allBtn.setAttribute('aria-expanded', String(all));
-      }
+    /* Phones and small tablets: Plant, Cook and Keep are tabs, one shown at a time; wide screens show all three */
+    var tabs = $$('[data-mf-tab]');
+    $$('.month-panel [data-mf-col]').forEach(function (d) {
+      d.open = true;
+      d.querySelector('summary').addEventListener('click', function (ev) { ev.preventDefault(); });
+    });
+    var pickTab = function (k, focus) {
+      flow.setAttribute('data-tab', String(k));
+      tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === k)); t.tabIndex = i === k ? 0 : -1; if (i === k && focus) t.focus(); });
     };
-    cols().forEach(function (d) {
-      d.querySelector('summary').addEventListener('click', function (ev) {
-        ev.preventDefault();
-        if (!narrow.matches) return;
-        var k = Array.prototype.indexOf.call(d.parentNode.children, d);
-        openState[k] = !openState[k]; applyCols();
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pickTab(i); });
+      t.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); pickTab((i + (ev.key === 'ArrowRight' ? 1 : 2)) % 3, true); }
       });
     });
-    if (allBtn) allBtn.addEventListener('click', function () {
-      var open = !openState.every(Boolean);
-      openState = [open, open, open]; applyCols();
-    });
-    if (narrow.addEventListener) narrow.addEventListener('change', applyCols); else if (narrow.addListener) narrow.addListener(applyCols);
-    applyCols();
+    pickTab(0);
   }
 
 
