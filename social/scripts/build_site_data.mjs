@@ -46,6 +46,18 @@ function pageImages(path) {
   return out.map((i) => ({ ...i, kind: /\/img\/photos\//.test(i.url) ? 'photo' : /\.svg/.test(i.url) ? 'drawing' : /\/img\/recipes\//.test(i.url) ? 'recipe-card' : 'other', ai_made: false }));
 }
 
+/* A plant page also shows tiles for related crops (e.g. a carrot photo on the radish page).
+   Keep only pictures whose file is named after this crop. Longest id wins, so garlic-chives.svg
+   counts for garlic-chives, not garlic. The og image is the page's own share image, so it stays. */
+const PLANT_IDS = PLANTS.map((p) => p.id).sort((a, b) => b.length - a.length);
+function ownerOf(url) {
+  const file = url.split('?')[0].split('/').pop();
+  return PLANT_IDS.find((id) => file === id || file.startsWith(id + '-') || file.startsWith(id + '.')) || null;
+}
+function ownImages(id, imgs) {
+  return imgs.filter((i) => i.role === 'og' ? ownerOf(i.url) === id || ownerOf(i.url) === null : ownerOf(i.url) === id);
+}
+
 /* Monthly pages: which crops each section lists, read from the built page. */
 function monthLists(path) {
   const h = html(path); const res = {}; const parts = h.split(/<h2>/).slice(1);
@@ -97,7 +109,7 @@ const crops = PLANTS.map((p) => {
     preserving: (STORAGE[p.id] || []).map(([method, how, keeps]) => ({ method, how, keeps, url: `${url}#usage-and-storage` })),
     recipes: RECIPES.filter((r) => r.uses.includes(p.id)).map((r) => r.id),
     safety: safetyLines(p),
-    images: pageImages(`plants/${p.id}`),
+    images: ownImages(p.id, pageImages(`plants/${p.id}`)),
     photo_credit: photos[p.id] ? photos[p.id].credit : null,
   };
 });
