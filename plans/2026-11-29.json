@@ -1451,8 +1451,10 @@
      "Stories are image-only; quality score applies to captioned posts"
     ]
    },
-   "status": "ready",
-   "held_reasons": [],
+   "status": "held",
+   "held_reasons": [
+    "Picture belongs to a different crop (related-crop photo bug, fixed 2 Dec 2026)"
+   ],
    "media_urls": [
     "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2026-11-29/2026-12-05-story-story-18/story-crop.png"
    ]
@@ -1521,8 +1523,10 @@
     },
     "notes": []
    },
-   "status": "ready",
-   "held_reasons": [],
+   "status": "held",
+   "held_reasons": [
+    "Picture belongs to a different crop (related-crop photo bug, fixed 2 Dec 2026)"
+   ],
    "media_urls": [
     "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2026-11-29/2026-12-05-pin-pincrop-19/pin.png"
    ]
