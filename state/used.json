@@ -3,7 +3,7 @@
  "glut:spring-onion": "2026-11-11",
  "reel_sow_to_plate:broad-bean": "2026-11-10",
  "reel_glut:lettuce": "2026-11-13",
- "story_crop:garlic": "2026-11-08",
+ "story_crop:garlic": "2026-12-06",
  "story_crop:redcurrant": "2026-11-11",
  "story_crop:elephant-garlic": "2026-11-14",
  "sow_to_plate:garlic": "2026-11-15",
@@ -13,7 +13,7 @@
  "story_crop:broad-bean": "2026-11-15",
  "story_crop:carrot": "2026-11-18",
  "story_crop:microgreens": "2026-11-21",
- "kids:cress-heads": "2026-11-22",
+ "kids:cress-heads": "2026-12-09",
  "sow_to_plate:broad-bean": "2026-11-25",
  "reel_sow_to_plate:garlic": "2026-11-24",
  "reel_glut:carrot": "2026-11-27",
@@ -26,5 +26,9 @@
  "reel_glut:leek": "2026-12-04",
  "story_crop:onion": "2026-11-29",
  "story_crop:raspberry": "2026-12-02",
- "story_crop:swede": "2026-12-05"
+ "story_crop:swede": "2026-12-05",
+ "reel_sow_to_plate:redcurrant": "2026-12-08",
+ "reel_glut:spinach": "2026-12-11",
+ "story_crop:swiss-chard": "2026-12-09",
+ "story_crop:leek": "2026-12-12"
 }
