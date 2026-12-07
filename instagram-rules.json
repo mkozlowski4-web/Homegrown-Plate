@@ -65,14 +65,14 @@
       "value": 2200,
       "claim": "Instagram captions allow up to 2,200 characters.",
       "source": "https://www.sendible.com/insights/instagram-character-limit",
-      "date_checked": "2026-11-30"
+      "date_checked": "2026-12-07"
     },
     {
       "id": "hashtags",
       "value": 0,
       "claim": "No hashtags. Instagram capped posts and reels at 5 hashtags (Dec 2025) and its head says hashtags do not increase reach; plain search words in the caption do the work. Same on Facebook.",
       "source": "https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/",
-      "date_checked": "2026-11-30"
+      "date_checked": "2026-12-07"
     },
     {
       "id": "search_words",
@@ -125,7 +125,7 @@
       },
       "claim": "4:5 portrait slides take the most feed space.",
       "source": "https://www.sendible.com/insights/instagram-character-limit",
-      "date_checked": "2026-11-30"
+      "date_checked": "2026-12-07"
     },
     {
       "id": "post_time",
