@@ -84,7 +84,9 @@
    "usable": true,
    "confidence": 0.95,
    "classified_by": "gemini",
-   "used": []
+   "used": [
+    "2026-11-29"
+   ]
   },
   {
    "id": "20261106-11FdPhsQ",
@@ -104,7 +106,9 @@
    "usable": true,
    "confidence": 0.95,
    "classified_by": "gemini",
-   "used": []
+   "used": [
+    "2026-12-06"
+   ]
   },
   {
    "id": "20261106-1FEsfZJQ",
@@ -166,7 +170,9 @@
    "usable": true,
    "confidence": 0.95,
    "classified_by": "gemini",
-   "used": []
+   "used": [
+    "2026-11-15"
+   ]
   },
   {
    "id": "20261106-1amlM97j",
@@ -186,7 +192,9 @@
    "usable": true,
    "confidence": 0.85,
    "classified_by": "gemini",
-   "used": []
+   "used": [
+    "2026-11-25"
+   ]
   },
   {
    "id": "20261106-1Of9UX55",
@@ -246,7 +254,9 @@
    "usable": true,
    "confidence": 0.5,
    "classified_by": "gemini",
-   "used": []
+   "used": [
+    "2026-11-16"
+   ]
   },
   {
    "id": "20261114-1gzkkAvu",
@@ -306,7 +316,9 @@
    "usable": true,
    "confidence": 1.0,
    "classified_by": "gemini",
-   "used": []
+   "used": [
+    "2026-11-24"
+   ]
   }
  ]
 }
