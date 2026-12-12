@@ -153,5 +153,55 @@
   "key": "2026-12-08-story-story-10|instagram",
   "error": "Invalid post: Image could not be read from its URL.",
   "at": "2026-12-05T14:01:18.868030+00:00"
+ },
+ {
+  "key": "2026-12-13-story-story-6|instagram",
+  "error": "Invalid post: Image could not be read from its URL.",
+  "at": "2026-12-12T20:25:33.817535+00:00"
+ },
+ {
+  "key": "2026-12-13-carousel-sow_to_plate-0|instagram",
+  "error": "Invalid post: Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL.",
+  "at": "2026-12-12T20:25:33.817535+00:00"
+ },
+ {
+  "key": "2026-12-13-carousel-sow_to_plate-0|facebook",
+  "error": "Invalid post: Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL.",
+  "at": "2026-12-12T20:25:33.817535+00:00"
+ },
+ {
+  "key": "2026-12-13-pin-pin_crop-7|pinterest",
+  "error": "Invalid post: Image could not be read from its URL.",
+  "at": "2026-12-12T20:25:33.817535+00:00"
+ },
+ {
+  "key": "2026-12-14-story-story-8|instagram",
+  "error": "Invalid post: Image could not be read from its URL.",
+  "at": "2026-12-12T20:25:33.817535+00:00"
+ },
+ {
+  "key": "2026-12-14-pin-pin_recipe-9|pinterest",
+  "error": "Invalid post: Image could not be read from its URL.",
+  "at": "2026-12-12T20:25:33.817535+00:00"
+ },
+ {
+  "key": "2026-12-15-story-story-10|instagram",
+  "error": "Invalid post: Image could not be read from its URL.",
+  "at": "2026-12-12T20:25:33.817535+00:00"
+ },
+ {
+  "key": "2026-12-15-reel-sow_to_plate-2|instagram",
+  "error": "Invalid post: Video could not be read from its URL.",
+  "at": "2026-12-12T20:25:33.817535+00:00"
+ },
+ {
+  "key": "2026-12-15-reel-sow_to_plate-2|facebook",
+  "error": "Invalid post: Video could not be read from its URL.",
+  "at": "2026-12-12T20:25:33.817535+00:00"
+ },
+ {
+  "key": "2026-12-15-pin-pin_crop-11|pinterest",
+  "error": "Invalid post: Image could not be read from its URL.",
+  "at": "2026-12-12T20:25:33.817535+00:00"
  }
 ]
