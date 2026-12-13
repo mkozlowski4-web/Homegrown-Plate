@@ -1785,3 +1785,39 @@
 document.addEventListener('click', function (e) {
   if (e.target && e.target.closest && e.target.closest('[data-print]')) window.print();
 });
+
+/* Plant page photo slideshow: arrows, dots and caption follow the swipe. */
+(function () {
+  var shows = document.querySelectorAll('.pt-slides');
+  Array.prototype.forEach.call(shows, function (box) {
+    var track = box.querySelector('.pt-track');
+    var slides = box.querySelectorAll('.pt-slide');
+    var dots = box.querySelectorAll('.pt-dot');
+    var prev = box.querySelector('.pt-prev'), next = box.querySelector('.pt-next');
+    var cap = box.querySelector('figcaption');
+    var current = 0;
+    function go(i) { track.scrollTo({ left: i * track.clientWidth }); }
+    function update() {
+      var i = Math.round(track.scrollLeft / (track.clientWidth || 1));
+      if (i === current && cap.getAttribute('data-done')) return;
+      current = i;
+      cap.setAttribute('data-done', '1');
+      Array.prototype.forEach.call(dots, function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      prev.hidden = i <= 0;
+      next.hidden = i >= slides.length - 1;
+      if (i > 0) cap.textContent = slides[i].getAttribute('data-cap') || '';
+      else if (cap.getAttribute('data-first') !== null) cap.innerHTML = cap.getAttribute('data-first');
+    }
+    cap.setAttribute('data-first', cap.innerHTML);
+    prev.addEventListener('click', function () { go(current - 1); });
+    next.addEventListener('click', function () { go(current + 1); });
+    Array.prototype.forEach.call(dots, function (d, k) { d.addEventListener('click', function () { go(k); }); });
+    var t;
+    track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.min(current + 1, slides.length - 1)); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.max(current - 1, 0)); }
+    });
+    window.addEventListener('resize', function () { track.scrollLeft = current * track.clientWidth; });
+  });
+})();

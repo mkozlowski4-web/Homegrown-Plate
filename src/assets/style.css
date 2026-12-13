@@ -1597,3 +1597,20 @@ table.ps-cal .bar { height: 6px; margin: 2px 3px; }
 }
 html[data-kids] .start-link { display: none; }
 @media (max-width: 700px) { .month-flow .mf-head { flex-wrap: nowrap; align-items: flex-end; } .month-flow .mf-head > div:first-child { min-width: 0; } }
+
+/* ===== Plant page: swipeable photo slideshow (crops with several photos) ===== */
+.pt-slides .pt-frame { position: relative; }
+.pt-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: 14px; }
+.pt-track::-webkit-scrollbar { display: none; }
+.pt-track:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.pt-slide { flex: 0 0 100%; scroll-snap-align: start; }
+.plant-top .pt-slides .pt-slide img.photo { width: 100%; border-radius: 0; margin: 0; }
+.pt-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--ink); font-size: 1.8rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center; padding: 0 0 4px; }
+.pt-arrow[hidden] { display: none; }
+.pt-prev { left: 10px; } .pt-next { right: 10px; }
+.pt-dots { display: flex; justify-content: center; gap: 2px; margin-top: 6px; }
+.pt-dot { width: 28px; height: 28px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.pt-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.pt-dot[aria-current="true"]::before { background: var(--green); }
+.pt-slides figcaption { margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .pt-track { scroll-behavior: auto; } }

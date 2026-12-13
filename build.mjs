@@ -639,9 +639,22 @@ function growCard(p, cal) {
   const cells = (bits) => [...bits].map((b, k) => `<i${b === '1' ? ' class="on"' : ''} data-m="${k}"></i>`).join('');
   const ph = PHOTOS.get(p.id);
   const harvestTime = p.facts.find(([l]) => l === 'Time to harvest');
-  const media = ph
+  const creditHtml = ph ? (ph.creditUrl ? `<a href="${esc(ph.creditUrl)}" rel="noopener">${esc(ph.credit)}</a>` : esc(ph.credit)) : '';
+  /* Crops with extra photos (photos.json "more") get a swipeable slideshow at the top: main photo first, then the rest. */
+  const slideshow = ph && ph.more.length ? (() => {
+    const n = ph.more.length + 1;
+    const slides = [`<div class="pt-slide" data-cap="${esc(ph.credit)}">${plantImg(p, 'large').replace(' tall', '')}</div>`]
+      .concat(ph.more.map((m, i) => `<div class="pt-slide" data-cap="${esc([m.caption, ph.credit].filter(Boolean).join(' '))}"><img class="pimg photo large" src="${m.src}" width="160" height="160" alt="${esc(m.alt)}" loading="lazy" decoding="async"></div>`));
+    const dots = Array.from({ length: n }, (_, i) => `<button type="button" class="pt-dot"${i === 0 ? ' aria-current="true"' : ''} aria-label="Photo ${i + 1} of ${n}"></button>`).join('');
+    return `<figure class="pt-media pt-slides" aria-label="${esc(p.name)} photos, ${n} in total">
+    <div class="pt-frame"><div class="pt-track" tabindex="0">${slides.join('')}</div>
+    <button type="button" class="pt-arrow pt-prev" aria-label="Previous photo" hidden>&#8249;</button><button type="button" class="pt-arrow pt-next" aria-label="Next photo">&#8250;</button></div>
+    <div class="pt-dots">${dots}</div>
+    <figcaption aria-live="polite">${creditHtml}</figcaption></figure>`;
+  })() : '';
+  const media = slideshow || (ph
     ? `<figure class="gc-media">${plantImg(p, 'large')}${ph.credit ? `<figcaption>${ph.creditUrl ? `<a href="${esc(ph.creditUrl)}" rel="noopener">${esc(ph.credit)}</a>` : esc(ph.credit)}</figcaption>` : ''}</figure>`
-    : `<div class="gc-media">${plantImg(p, 'large')}</div>`;
+    : `<div class="gc-media">${plantImg(p, 'large')}</div>`);
   const chips = [`${p.sun.map((id) => `${sunLevel.get(id).icon} ${esc(sunLevel.get(id).label)}`).join(', ')}`, `${esc(p.difficulty)}`, harvestTime ? esc(harvestTime[1]) : ''].filter(Boolean).map((c) => `<span class="chip">${c}</span>`).join('');
   return `<section class="plant-top" aria-label="${esc(p.name)} at a glance">
   ${media.replace('class="gc-media"', 'class="pt-media"')}
