@@ -418,4 +418,171 @@ export const GUIDES = [
       ], recipes: ['roast-rhubarb', 'rhubarb-ginger-crumble', 'rhubarb-ginger-cordial', 'rhubarb-gin'] },
     ],
   },
+  {
+    slug: 'seeds-to-sow-on-boxing-day',
+    title: 'Seeds to sow on Boxing Day (UK)',
+    h1: 'Seeds to sow on Boxing Day',
+    description: 'Four seeds you can sow over Christmas for a head start: onions from seed, chillies, sweet peas and broad beans. What each one needs and when to plant out.',
+    image: 'onion',
+    quick: 'On Boxing Day you can sow onion seed on a bright windowsill, chillies in a heated propagator, and sweet peas and broad beans in deep pots in a cold greenhouse, cold frame or cool porch. All four get a head start and go outside in spring.',
+    lead: 'Boxing Day is an old gardeners’ tradition for sowing the first seeds of the year. It is a nice way to escape the leftovers for half an hour, and these four crops really do benefit from an early start.',
+    crops: ['onion', 'chilli', 'broad-bean'],
+    sections: [
+      { h: 'Before you start', list: [
+        '**Light matters more than warmth.** Days are short in December, so seedlings stretch and go thin and floppy if they are too warm and too dark. Use your brightest windowsill, or a cheap LED grow light if you have one.',
+        '**Use fresh seed compost** and clean pots or trays, so seedlings do not rot at the base.',
+        '**Do not sow too much.** You only need a few plants of each, and they will take up windowsill space until spring.',
+      ] },
+      { h: 'Onions from seed', p: [
+        'Most people grow [onions](/plants/onion/) from sets, but seed is cheaper and gives you more varieties to choose from. Show growers have always sown their big onions on Boxing Day, because the longer the plants grow before midsummer, the bigger the bulbs get.',
+      ], steps: [
+        'Fill a module tray (one with lots of little cells) with seed compost and water it.',
+        'Sow four or five seeds in each cell and cover them with a thin layer of compost.',
+        'Keep them on a bright, cool windowsill, around 10–15°C. They do not need extra heat, and come up in two to three weeks as thin, bent “hairpins”.',
+        'Grow them on as a little clump. Do not split them up: each cell is planted out as one clump in March or April, after a week or so outside in the day to toughen up.',
+      ], after: [
+        'Good varieties from seed include Ailsa Craig and Bedfordshire Champion. If you would rather wait, the [onion guide](/plants/onion/) gives the usual January and February sowing times.',
+      ] },
+      { h: 'Chillies', p: [
+        '[Chillies](/plants/chilli/) need a long season to ripen in the UK, so an early start means more fruit and a longer picking season. Hot types such as habaneros benefit most. This is the one crop here that needs warmth.',
+      ], steps: [
+        'Sow seeds 5 mm deep in small pots of seed compost.',
+        'Put them in a heated propagator at 20–25°C. They are slow, and can take two to four weeks to come up.',
+        'As soon as they are up, move them somewhere bright, ideally under a grow light, and keep them warm. A cold windowsill at night will stall them.',
+        'Pot each seedling on into its own small pot once it has its first proper leaves.',
+      ], after: [
+        'No propagator or grow light? Wait until late January or February. Plants sown a bit later in better light often catch up. See the [sweet pepper guide](/plants/sweet-pepper/) too, as peppers are grown the same way.',
+      ] },
+      { h: 'Sweet peas', p: [
+        'Sweet peas are a flower rather than a crop, but many veg growers grow a row for cutting and to bring in bees. Unlike garden [peas](/plants/pea/), sweet peas are not edible, so keep the seeds and pods away from children.',
+      ], steps: [
+        'Sow two seeds 1–2 cm deep in deep pots or root trainers. Sweet peas grow long roots.',
+        'Put them somewhere cold but bright: an unheated greenhouse, cold frame or cool porch. They do not want heat.',
+        'When the plants have three or four pairs of leaves, pinch out the tip. This makes them bushier with more flowers.',
+        'Plant out in April, with canes or netting to climb.',
+      ] },
+      { h: 'Broad beans', p: [
+        '[Broad beans](/plants/broad-bean/) are tough, so they are easy to start now under cover. Sowing in pots also keeps the seeds away from [mice](/pests/mice-squirrels/), which dig up and eat beans sown straight into cold soil.',
+      ], steps: [
+        'Sow one bean 5 cm deep in each deep pot or root trainer.',
+        'Keep them in an unheated greenhouse, cold frame or cool porch. Too warm, and they grow tall and weak.',
+        'Plant out in February or March, 20 cm apart, once the plants are about 10 cm tall.',
+      ], after: [
+        'Use a hardy variety such as Aquadulce Claudia, or The Sutton if you have a small or windy plot. You will be picking pods from late May or June.',
+      ] },
+      { h: 'Something to look forward to', p: [
+        'Here are a few ways to use the crops you have just sown:',
+      ], recipes: ['broad-bean-feta-salad', 'chilli-jam', 'french-onion-soup', 'pickled-onions'] },
+    ],
+  },
+
+  {
+    slug: 'crop-rotation-made-simple',
+    title: 'Plan your 2027 veg patch: crop rotation made simple',
+    h1: 'Plan your 2027 veg patch: crop rotation made simple',
+    description: 'A simple four-bed crop rotation for UK veg patches: which crops go together, what moves where each year, and what to do if you only have one bed.',
+    image: 'potato',
+    quick: 'Split your crops into four groups (potatoes and tomatoes, peas and beans, cabbage family, and onions and roots) and grow each group in a different bed. Each year, move every group on one bed, so the same family does not grow in the same soil for at least three years.',
+    lead: 'The quiet weeks after Christmas are the best time to plan the year ahead. Crop rotation sounds technical, but it just means not growing the same kind of crop in the same place every year. Here is the simple version.',
+    crops: ['potato', 'tomato', 'pea', 'broad-bean', 'bean', 'french-bean', 'cabbage', 'kale', 'brussels-sprouts', 'sprouting-broccoli', 'swede', 'onion', 'garlic', 'leek', 'carrot', 'parsnip', 'beetroot', 'courgette', 'pumpkin', 'lettuce'],
+    sections: [
+      { h: 'Why rotate at all?', list: [
+        '**Fewer pests and diseases.** Some problems live in the soil and wait for the same crop to come back. [Clubroot](/pests/clubroot/) on cabbages and [onion white rot](/pests/onion-white-rot/) are the worst. Moving crops around starves them out.',
+        '**Healthier soil.** Different crops take different things from the soil. Peas and beans even add nitrogen, which helps the leafy crops that follow them.',
+        '**An easy plan.** Once your groups are set, you know exactly where everything goes each year.',
+      ] },
+      { h: 'The four groups', table: { head: ['Group', 'Crops', 'Before planting'], rows: [
+        ['Potatoes and tomatoes', '[Potatoes](/plants/potato/), [tomatoes](/plants/tomato/)', 'Dig in plenty of compost or well-rotted manure'],
+        ['Peas and beans', '[Peas](/plants/pea/), [broad beans](/plants/broad-bean/), [runner beans](/plants/bean/), [French beans](/plants/french-bean/)', 'Add some compost'],
+        ['Cabbage family', '[Cabbage](/plants/cabbage/), [kale](/plants/kale/), [Brussels sprouts](/plants/brussels-sprouts/), [sprouting broccoli](/plants/sprouting-broccoli/), [swede](/plants/swede/)', 'Firm the soil well; add lime only if your soil is acidic'],
+        ['Onions and roots', '[Onions](/plants/onion/), [garlic](/plants/garlic/), [leeks](/plants/leek/), [carrots](/plants/carrot/), [parsnips](/plants/parsnip/), [beetroot](/plants/beetroot/)', 'No fresh manure, as it makes roots fork'],
+      ] }, after: [
+        'Swedes, [turnips](/plants/turnip/) and [radishes](/plants/radish/) are part of the cabbage family, even though they are roots, so they go in that bed.',
+      ] },
+      { h: 'How the beds move each year', p: [
+        'Give each group its own bed. Each year, every group moves on one bed, in this order: potatoes and tomatoes, then peas and beans, then the cabbage family, then onions and roots, then back to potatoes. The cabbage family follows the peas and beans so it can use the nitrogen they leave behind.',
+      ], table: { head: ['Year', 'Bed 1', 'Bed 2', 'Bed 3', 'Bed 4'], rows: [
+        ['2027', 'Potatoes and tomatoes', 'Peas and beans', 'Cabbage family', 'Onions and roots'],
+        ['2028', 'Onions and roots', 'Potatoes and tomatoes', 'Peas and beans', 'Cabbage family'],
+        ['2029', 'Cabbage family', 'Onions and roots', 'Potatoes and tomatoes', 'Peas and beans'],
+        ['2030', 'Peas and beans', 'Cabbage family', 'Onions and roots', 'Potatoes and tomatoes'],
+      ] }, after: [
+        'Draw your beds on paper or take a photo of the plot, and write down what went where. You will not remember by next winter.',
+      ] },
+      { h: 'Crops that can go anywhere', list: [
+        '**Quick salads** such as [lettuce](/plants/lettuce/) and [rocket](/plants/rocket/) can fill any gap.',
+        '**Squash family:** [courgettes](/plants/courgette/), [pumpkins](/plants/pumpkin/) and [sweetcorn](/plants/sweetcorn/) are fine in any bed. They often go with the potatoes, as they love the same rich soil.',
+        '**Permanent crops** such as [rhubarb](/plants/rhubarb/), [asparagus](/plants/asparagus/), herbs and fruit bushes stay put. Give them their own spot outside the rotation.',
+      ] },
+      { h: 'Only one or two beds?', p: [
+        'You do not need four beds to get most of the benefit. The main rule is simple: try not to grow the same family in the same soil two years running.',
+      ], list: [
+        '**Two beds:** swap them each year, with potatoes, tomatoes and the squash family in one, and everything else in the other.',
+        '**One bed:** split it into halves or quarters and move crops around within it.',
+        '**Pots:** use fresh compost each year for tomatoes and potatoes, and tip the old compost onto beds as a mulch.',
+      ] },
+      { h: 'When to break the rules', list: [
+        '**If you have clubroot or onion white rot,** rotation is not enough. Keep those crops out of that soil for many years, and grow them in pots or a new bed.',
+        '**Watch out for [blight](/pests/blight/).** Potatoes and tomatoes both get it, so keep them in the same group, never one after the other.',
+        '**Do not worry about perfection.** A rough rotation is far better than none, and a small garden will always need some give.',
+      ] },
+    ],
+  },
+
+  {
+    slug: 'winter-pruning-apples-and-pears',
+    title: 'Winter pruning apples and pears (UK guide)',
+    h1: 'Winter pruning apples and pears',
+    description: 'How to prune apple and pear trees in winter: when to do it, the tools you need, what to cut out, spur and tip bearers, and the mistakes to avoid.',
+    image: 'apple',
+    quick: 'Prune free-standing apple and pear trees between November and early March, when the leaves have fallen. Cut out dead, diseased and crossing branches first, open up the middle, then shorten some of the new growth. Never take off more than about a quarter of the tree in one winter.',
+    lead: 'Winter pruning keeps apple and pear trees healthy, a manageable size and full of fruit. It is easier than it looks: most of the job is taking out the obvious problem branches.',
+    crops: ['apple', 'pear', 'plum', 'cherry'],
+    sections: [
+      { h: 'When to prune', list: [
+        '**Between November and early March,** while the trees are bare. You can see the shape of the tree clearly, and it is resting.',
+        '**Pick a dry, mild day.** Avoid hard frost, as frozen wood can split.',
+        '**This is for bush and standard trees.** Trained shapes such as cordons, espaliers and fans are mostly pruned in summer, in August. See the [apple](/plants/apple/) and [pear](/plants/pear/) guides.',
+        '**Not plums or cherries.** Pruning [plums](/plants/plum/) and [cherries](/plants/cherry/) in winter lets in [silver leaf](/pests/silver-leaf/). Prune those in summer.',
+      ] },
+      { h: 'What you need', list: [
+        '**Sharp secateurs** for anything up to pencil thickness.',
+        '**Loppers** for branches up to about thumb thickness.',
+        '**A pruning saw** for anything bigger.',
+        '**A stable step ladder,** or a tripod ladder for big trees. For tall trees, a long-armed pruner keeps your feet on the ground.',
+      ], after: [
+        'Clean the blades before you start and between trees, especially if any are diseased.',
+      ] },
+      { h: 'Step by step', steps: [
+        '**Stand back and look.** Walk around the tree first. Aim for a goblet or open bowl shape, with the middle clear so air and light get in.',
+        '**Cut out the 3 Ds:** anything dead, diseased or damaged. Cut back into healthy wood.',
+        '**Remove crossing and rubbing branches.** Where two rub together, keep the better placed one.',
+        '**Open up the middle.** Take out branches growing straight into the centre of the tree.',
+        '**Thin out crowded areas** and remove tall, straight upright shoots (called water shoots) that grow from the main branches.',
+        '**Shorten some of this year’s new growth** at the branch tips by about a third, cutting just above a bud that faces outwards. This keeps the tree compact and encourages fruit buds.',
+      ] },
+      { h: 'How to make a good cut', list: [
+        '**Cut just above a bud,** about 5 mm above it, on a slight slope away from the bud.',
+        '**When removing a whole branch,** cut just outside the slightly swollen ring where it joins the trunk (the collar). Do not cut flush to the trunk, and do not leave a stump.',
+        '**Heavy branches:** take them off in stages so the bark does not tear down the trunk.',
+        'There is no need to paint wounds. Trees heal best on their own.',
+      ] },
+      { h: 'Spur bearers and tip bearers', p: [
+        'Look at where the fruit grew this year. Most apples and pears carry fruit on short, knobbly shoots called spurs, along the branches. A few, such as the apples Bramley and Worcester Pearmain, carry much of their fruit at the tips of last year’s shoots.',
+      ], list: [
+        '**Spur bearers (most trees):** prune as above. On old trees, thin out crowded, tangled spur clusters so the rest have room.',
+        '**Tip bearers:** go easy on shortening the tips, or you cut off the fruit. Thin out whole branches instead, and leave most shoots under 30 cm untouched.',
+      ] },
+      { h: 'Mistakes to avoid', list: [
+        '**Taking too much.** Never remove more than about a quarter of the tree in one winter. Hard pruning makes a tree throw up lots of leafy upright shoots instead of fruit.',
+        '**Rescuing an old, overgrown tree in one go.** Spread it over three winters instead.',
+        '**Leaving prunings around.** Clear them up, especially any with [scab](/pests/scab/), canker or [brown rot](/pests/brown-rot/), so the disease does not spread.',
+        '**Pruning a newly planted tree hard.** Young trees only need light shaping for their first few years.',
+      ] },
+      { h: 'After pruning', p: [
+        'Spread a layer of compost or well-rotted manure around the base, keeping it away from the trunk, and pick off any shrivelled old fruit still hanging on the branches. Then look forward to the harvest:',
+      ], recipes: ['dorset-apple-cake', 'apple-blackberry-crumble', 'poached-pears', 'pear-upside-down-cake'] },
+    ],
+  },
 ];
+
