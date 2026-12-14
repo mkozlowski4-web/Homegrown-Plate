@@ -45,7 +45,7 @@ writeFileSync(join(DIST, '_pin.html'), `<!DOCTYPE html><html lang="en-GB"><head>
   .paper .ps-foot { display: none; }
   .foot { position: absolute; left: 0; right: 0; bottom: 0; background: #1f4d38; padding: 26px 70px; font-size: 34px; font-weight: 600; display: flex; justify-content: space-between; }
 </style></head><body>
-<div class="top"><span class="free">FREE PRINTABLE</span><h1>UK sowing calendar</h1>
+<div class="top"><span class="free">FREE PRINTABLE · 2027</span><h1>UK sowing calendar</h1>
 <p class="sub">When to sow, plant out and harvest ${crops} popular veg, salads, herbs and fruit. Two A4 pages.</p></div>
 <div class="paper back"></div>
 <div class="paper">${sheet}</div>

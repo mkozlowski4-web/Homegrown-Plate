@@ -1530,7 +1530,7 @@ function buildPrintable() {
         return `<tr><td class="ps-tick"><span aria-hidden="true"></span></td><th scope="row"><a href="/plants/${p.id}/">${esc(p.name)}</a></th>${cells}</tr>`;
       }).join('\n      ')}`).join('\n      ');
     return `<section class="ps-sheet" aria-labelledby="ps-${k}">
-  <header class="ps-head"><div><p class="ps-brand">Homegrown Plate</p><h2 id="ps-${k}">UK sowing calendar: ${esc(s.title.toLowerCase())}</h2></div>${legend}</header>
+  <header class="ps-head"><div><p class="ps-brand">Homegrown Plate</p><h2 id="ps-${k}">UK sowing calendar 2027: ${esc(s.title.toLowerCase())}</h2></div>${legend}</header>
   <div class="cal-wrap ps-wrap">
     <table class="cal ps-cal">
       <thead><tr><th scope="col" class="ps-tick"><span class="sr-only">Growing it</span>&#10003;</th><th scope="col">Crop</th>${MONTHS.map((m) => `<th scope="col">${m}</th>`).join('')}</tr></thead>
@@ -1544,8 +1544,8 @@ function buildPrintable() {
   };
   const body = `
 <div class="ps-intro">
-<h1>Free printable UK sowing calendar</h1>
-<p class="lead">A free two-page calendar of when to sow, plant out and harvest ${cropCount} of the most popular vegetables, salads, herbs and fruit in the UK. Print it, stick it in the shed or on the fridge, and tick off what you are growing.</p>
+<h1>Free printable UK sowing calendar 2027</h1>
+<p class="lead">A free two-page calendar for 2027 of when to sow, plant out and harvest ${cropCount} of the most popular vegetables, salads, herbs and fruit in the UK. Print it, stick it in the shed or on the fridge, and tick off what you are growing.</p>
 <p class="ps-actions"><a class="btn" href="${PRINT_PDF}" download>Download the PDF (A4)</a> <button type="button" class="btn ps-ghost" data-print>Print this page</button></p>
 <p class="muted small-note">The PDF is two A4 pages in landscape. To save paper, print in black and white: the bars stay in the same order (sow indoors on top, harvest at the bottom).</p>
 <h2>How to use it</h2>
@@ -1562,8 +1562,8 @@ ${PRINT_SHEETS.map(sheet).join('\n')}
 </div>`;
   addPage({
     path: '/printable-sowing-calendar/', section: 'calendar', body, image: PRINT_PIN, article: true,
-    title: 'Free printable UK sowing calendar (A4 PDF)',
-    description: `Free printable UK sowing calendar: when to sow, plant out and harvest ${cropCount} popular vegetables, salads, herbs and fruit, month by month. Two A4 pages.`,
+    title: 'Free printable UK sowing calendar 2027 (A4 PDF)',
+    description: `Free printable UK sowing calendar for 2027: when to sow, plant out and harvest ${cropCount} popular vegetables, salads, herbs and fruit, month by month. Two A4 pages.`,
     crumbs: [['Home', '/'], ['Planting Calendar', '/calendar/'], ['Printable calendar', '/printable-sowing-calendar/']],
   });
 }
