@@ -1,0 +1,1521 @@
+{
+ "collected": "2026-12-14T08:45:58.028914+00:00",
+ "metric_fields": "description name type unit value",
+ "posts": [
+  {
+   "id": "6b1dd2894e5641fbcc8a9fef",
+   "status": "sent",
+   "channelService": "pinterest",
+   "dueAt": "2026-12-13T20:00:00.000Z",
+   "sentAt": "2026-12-13T20:01:35.001Z",
+   "externalLink": "https://www.pinterest.com/pin/764908318008773603",
+   "text": "How to grow grapes UK. Learn how to grow grapes UK style in a sunny, south-facing spot. Plant pot-grown vines between November and March. Check your local frost dates. homegrownplate.co.uk/plants/grape/",
+   "metricsUpdatedAt": "2026-12-14T02:01:06.609Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked your Pin to open it in closeup. Doesn't include clicks through to your link.",
+     "name": "Pin Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Reactions",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-13-pin-pin_crop-7|pinterest"
+  },
+  {
+   "id": "6b1dd288cc218f1d976fbf33",
+   "status": "sent",
+   "channelService": "facebook",
+   "dueAt": "2026-12-13T18:30:00.000Z",
+   "sentAt": "2026-12-13T18:30:46.732Z",
+   "externalLink": "https://www.facebook.com/122103649863535768/posts/122122342395535768",
+   "text": "Nobody tells you December is still elephant garlic planting time\n\nHere is how to grow elephant garlic in the UK without losing your crop. Plant cloves 5 to 8 cm deep in full sun and keep the bed free of weeds. Ease the bulbs out gently with a fork in July or August, then cure them for long storing.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/elephant-garlic/\n\nTell me in the comments: what are you growing this month?",
+   "metricsUpdatedAt": "2026-12-13T19:49:58.489Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many people reacted to your post. Includes Like, Love, Care, Haha, Wow, Sad, and Angry.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
+     "name": "Shares",
+     "type": "shares",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked on your post or link. Shows when your content drives action beyond the channel it's on.",
+     "name": "Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-13-carousel-sow_to_plate-0|facebook"
+  },
+  {
+   "id": "6b1dd2885764005428433fed",
+   "status": "error",
+   "channelService": "instagram",
+   "dueAt": "2026-12-13T18:30:00.000Z",
+   "sentAt": null,
+   "externalLink": null,
+   "text": "Nobody tells you December is still elephant garlic planting time\n\nHere is how to grow elephant garlic in the UK without losing your crop. Plant cloves 5 to 8 cm deep in full sun and keep the bed free of weeds. Ease the bulbs out gently with a fork in July or August, then cure them for long storing.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/elephant-garlic/\n\nTell me in the comments: what are you growing this month?",
+   "metricsUpdatedAt": "2026-12-12T23:02:32.293Z",
+   "error": {
+    "message": "There is an issue with the media included. Please remove it and try to upload it again."
+   },
+   "metrics": null,
+   "our_post": "2026-12-13-carousel-sow_to_plate-0|instagram"
+  },
+  {
+   "id": "6b1dd2872efac0defce2a702",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-13T09:00:00.000Z",
+   "sentAt": "2026-12-13T09:01:09.492Z",
+   "externalLink": "https://www.instagram.com/stories/homegrown.plate/4051130941355799084",
+   "text": "",
+   "metricsUpdatedAt": "2026-12-14T05:50:15.101Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
+     "name": "Replies",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "The number of likes/reactions your post received.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-13-story-story-6|instagram"
+  },
+  {
+   "id": "6b19d4a061ea0ae765d0fb96",
+   "status": "sent",
+   "channelService": "pinterest",
+   "dueAt": "2026-12-12T20:00:00.000Z",
+   "sentAt": "2026-12-12T20:02:43.615Z",
+   "externalLink": "https://www.pinterest.com/pin/764908318008758004",
+   "text": "How to grow raspberries UK. Learn how to grow raspberries UK gardens will thrive on. Plant bare-root canes between November and March in full sun or light shade. Harvest plump fruit from June to October. Check your local frost dates. homegrownplate.co.uk/plants/raspberry/",
+   "metricsUpdatedAt": "2026-12-14T02:01:06.609Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked your Pin to open it in closeup. Doesn't include clicks through to your link.",
+     "name": "Pin Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Reactions",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-12-pin-pin_crop-19|pinterest"
+  },
+  {
+   "id": "6b19d49f658bb36a5f6a9a51",
+   "status": "sent",
+   "channelService": "pinterest",
+   "dueAt": "2026-12-11T20:30:00.000Z",
+   "sentAt": "2026-12-11T20:38:16.465Z",
+   "externalLink": "https://www.pinterest.com/pin/764908318008743543",
+   "text": "What to do with too much spinach. Wondering what to do with too much spinach? Learn how to store spinach leaves in the fridge for 5-7 days or how to freeze spinach after blanching for 2 minutes. Check your local frost dates. homegrownplate.co.uk/plants/spinach/",
+   "metricsUpdatedAt": "2026-12-14T02:01:06.609Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked your Pin to open it in closeup. Doesn't include clicks through to your link.",
+     "name": "Pin Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Reactions",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
+     "name": "Video Views",
+     "type": "views",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-11-reel-glut-4-videopin|pinterest"
+  },
+  {
+   "id": "6b19d49f09eb5b8168a23343",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-12T09:00:00.000Z",
+   "sentAt": "2026-12-12T09:02:58.657Z",
+   "externalLink": "https://www.instagram.com/stories/homegrown.plate/4050407092431242930",
+   "text": "",
+   "metricsUpdatedAt": "2026-12-13T08:52:56.881Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 4
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
+     "name": "Replies",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "The number of likes/reactions your post received.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-12-story-story-18|instagram"
+  },
+  {
+   "id": "6b19d49e61ea0ae765d0fb94",
+   "status": "sent",
+   "channelService": "pinterest",
+   "dueAt": "2026-12-11T20:00:00.000Z",
+   "sentAt": "2026-12-11T20:03:35.835Z",
+   "externalLink": "https://www.pinterest.com/pin/764908318008743009",
+   "text": "Celery recipe. This celery recipe is perfect for a slow-cooked beef stew with bay and thyme. Brown flour-dusted beef in hot oil, then soften carrots and celery. Cook in the oven for 3 hr at 150C. This simple beef stew recipe serves 6. homegrownplate.co.uk/recipes/slow-beef-bay-stew/",
+   "metricsUpdatedAt": "2026-12-14T02:01:06.609Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked your Pin to open it in closeup. Doesn't include clicks through to your link.",
+     "name": "Pin Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Reactions",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-11-pin-pin_recipe-17|pinterest"
+  },
+  {
+   "id": "6b185a72c7e961814e73afc4",
+   "status": "sent",
+   "channelService": "facebook",
+   "dueAt": "2026-12-11T18:30:00.000Z",
+   "sentAt": "2026-12-11T18:31:57.202Z",
+   "externalLink": "https://www.facebook.com/reel/1479306536928297/",
+   "text": "6 ways to use up spinach before it goes to waste\n\nIf you are wondering what to do with too much spinach, I find blanching the leaves for 2 minutes and freezing them is best. Unwashed leaves wrapped in damp paper inside a bag will keep in the fridge for 5-7 days. You can also blend raw leaves with water and freeze them in ice cube trays for up to 6 months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/spinach/\n\nSave this for when you need it.",
+   "metricsUpdatedAt": "2026-12-13T19:49:58.489Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many people reacted to your post. Includes Like, Love, Care, Haha, Wow, Sad, and Angry.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 165
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 158
+    },
+    {
+     "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
+     "name": "Shares",
+     "type": "shares",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked on your post or link. Shows when your content drives action beyond the channel it's on.",
+     "name": "Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-11-reel-glut-4|facebook"
+  },
+  {
+   "id": "6b185a721199022a16b34cda",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-11T18:30:00.000Z",
+   "sentAt": "2026-12-11T18:33:10.068Z",
+   "externalLink": "https://www.instagram.com/reel/Dg0YSguh5Uv/",
+   "text": "6 ways to use up spinach before it goes to waste\n\nIf you are wondering what to do with too much spinach, I find blanching the leaves for 2 minutes and freezing them is best. Unwashed leaves wrapped in damp paper inside a bag will keep in the fridge for 5-7 days. You can also blend raw leaves with water and freeze them in ice cube trays for up to 6 months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/spinach/\n\nSave this for when you need it.",
+   "metricsUpdatedAt": "2026-12-14T07:33:01.585Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "Also called Likes on Instagram. This shows how many people reacted to your post.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 1
+    },
+    {
+     "description": "The number of comments and replies your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 1.45
+    },
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 75
+    },
+    {
+     "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
+     "name": "Shares",
+     "type": "shares",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Total time watched in minutes",
+     "name": "Watch Time (min)",
+     "type": "totalTimeWatched",
+     "unit": "count",
+     "value": 2.21
+    },
+    {
+     "description": "How long people watched your Reel for on average. Shows how well it holds attention.",
+     "name": "Avg. Watch Time (sec)",
+     "type": "averageTimeWatched",
+     "unit": "count",
+     "value": 1.89
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 69
+    }
+   ],
+   "our_post": "2026-12-11-reel-glut-4|instagram"
+  },
+  {
+   "id": "6b185a7148e88e8dcd9108dc",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-11T09:00:00.000Z",
+   "sentAt": "2026-12-11T09:04:39.646Z",
+   "externalLink": "https://www.instagram.com/stories/homegrown.plate/4049682418554177846",
+   "text": "",
+   "metricsUpdatedAt": "2026-12-12T08:54:37.628Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 5
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
+     "name": "Replies",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "The number of likes/reactions your post received.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-11-story-story-16|instagram"
+  },
+  {
+   "id": "6b182a541eb16c4691fc5f81",
+   "status": "sent",
+   "channelService": "pinterest",
+   "dueAt": "2026-12-07T20:03:14.000Z",
+   "sentAt": "2026-12-07T20:03:14.000Z",
+   "externalLink": "https://www.pinterest.com/pin/764908318008676257",
+   "text": "Parsnip recipe. This parsnip recipe makes honey and thyme roast parsnips in 50 min for 4 people. Learn how to cook roast parsnips properly. Heat oven to 210C (190C fan). Parboil for 5 minutes, drain, and steam dry for 2 minutes. homegrownplate.co.uk/recipes/honey-roast-parsnips/",
+   "metricsUpdatedAt": "2026-12-14T02:01:06.610Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked your Pin to open it in closeup. Doesn't include clicks through to your link.",
+     "name": "Pin Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Reactions",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": null
+  },
+  {
+   "id": "6b171a79e12f9c771311dfb7",
+   "status": "sent",
+   "channelService": "pinterest",
+   "dueAt": "2026-12-10T20:00:00.000Z",
+   "sentAt": "2026-12-10T20:03:32.880Z",
+   "externalLink": "https://www.pinterest.com/pin/764908318008726130",
+   "text": "How to grow plums UK. Here is how to grow plums UK growers need to know. For planting plum trees, pick a sunny spot away from frost pockets. Avoid winter for pruning plum trees to stop silver leaf. Check your local frost dates. homegrownplate.co.uk/plants/plum/",
+   "metricsUpdatedAt": "2026-12-14T02:01:06.610Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked your Pin to open it in closeup. Doesn't include clicks through to your link.",
+     "name": "Pin Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Reactions",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-10-pin-pin_crop-15|pinterest"
+  },
+  {
+   "id": "6b171a79e12f9c771311d864",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-10T09:00:00.000Z",
+   "sentAt": "2026-12-10T09:04:02.691Z",
+   "externalLink": "https://www.instagram.com/stories/homegrown.plate/4048957531381006414",
+   "text": "",
+   "metricsUpdatedAt": "2026-12-11T08:54:01.006Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 3
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
+     "name": "Replies",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "The number of likes/reactions your post received.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-10-story-story-14|instagram"
+  },
+  {
+   "id": "6b171a78e12f9c771311d819",
+   "status": "sent",
+   "channelService": "pinterest",
+   "dueAt": "2026-12-09T20:00:00.000Z",
+   "sentAt": "2026-12-09T20:02:41.171Z",
+   "externalLink": "https://www.pinterest.com/pin/764908318008710378",
+   "text": "Celeriac recipe. This celeriac recipe turns your harvest into celeriac and apple soup in 40 min. Melt butter in a large pan, cook onion gently for 5 minutes, then add celeriac, apples and thyme. homegrownplate.co.uk/recipes/celeriac-apple-soup/",
+   "metricsUpdatedAt": "2026-12-14T02:01:06.610Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked your Pin to open it in closeup. Doesn't include clicks through to your link.",
+     "name": "Pin Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Reactions",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-09-pin-pin_recipe-13|pinterest"
+  },
+  {
+   "id": "6b158b18b623788d98b75f20",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-09T09:00:00.000Z",
+   "sentAt": "2026-12-09T09:05:43.217Z",
+   "externalLink": "https://www.instagram.com/stories/homegrown.plate/4048233280407205532",
+   "text": "",
+   "metricsUpdatedAt": "2026-12-10T08:55:42.276Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 4
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
+     "name": "Replies",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "The number of likes/reactions your post received.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-09-story-story-12|instagram"
+  },
+  {
+   "id": "6b158b1753f3e69d92cad303",
+   "status": "sent",
+   "channelService": "pinterest",
+   "dueAt": "2026-12-08T20:00:00.000Z",
+   "sentAt": "2026-12-08T20:03:59.263Z",
+   "externalLink": "https://www.pinterest.com/pin/764908318008692542",
+   "text": "How to grow elephant garlic UK. Learn how to grow elephant garlic UK style in full sun. Plant elephant garlic cloves 5–8 cm deep in well-drained soil. Check your local frost dates. homegrownplate.co.uk/plants/elephant-garlic/",
+   "metricsUpdatedAt": "2026-12-14T02:01:06.610Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked your Pin to open it in closeup. Doesn't include clicks through to your link.",
+     "name": "Pin Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Reactions",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-08-pin-pin_crop-11|pinterest"
+  },
+  {
+   "id": "6b158b171c3199c0f2ad2c91",
+   "status": "sent",
+   "channelService": "pinterest",
+   "dueAt": "2026-12-08T20:30:00.000Z",
+   "sentAt": "2026-12-08T20:34:50.339Z",
+   "externalLink": "https://www.pinterest.com/pin/764908318008692945",
+   "text": "How to grow redcurrants in the UK. Learn how to grow redcurrants in the UK even on a shady north wall. Discover tips for harvesting redcurrants in July and August, plus ideas for a redcurrant jelly recipe. Check your local frost dates. homegrownplate.co.uk/plants/redcurrant/",
+   "metricsUpdatedAt": "2026-12-14T02:01:06.610Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked your Pin to open it in closeup. Doesn't include clicks through to your link.",
+     "name": "Pin Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Reactions",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
+     "name": "Video Views",
+     "type": "views",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-08-reel-sow_to_plate-2-videopin|pinterest"
+  },
+  {
+   "id": "6b158b160b3f568c37b9783c",
+   "status": "sent",
+   "channelService": "facebook",
+   "dueAt": "2026-12-08T18:30:00.000Z",
+   "sentAt": "2026-12-08T18:31:40.772Z",
+   "externalLink": "https://www.facebook.com/reel/1220043683680797/",
+   "text": "Nobody tells you redcurrants are this easy\n\nRedcurrants are one of the best fruits for a north wall in sun or shade. If you want to learn how to grow redcurrants in the UK, plant bare-root bushes between November and March. Pick the shiny red berries in July and August, then make a classic jelly or freeze them for up to 12 months so nothing goes to waste.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/redcurrant/\n\nTell me in the comments: what are you growing this month?",
+   "metricsUpdatedAt": "2026-12-13T19:49:58.489Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many people reacted to your post. Includes Like, Love, Care, Haha, Wow, Sad, and Angry.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 1
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0.48
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 209
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 197
+    },
+    {
+     "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
+     "name": "Shares",
+     "type": "shares",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked on your post or link. Shows when your content drives action beyond the channel it's on.",
+     "name": "Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-08-reel-sow_to_plate-2|facebook"
+  },
+  {
+   "id": "6b158b160b3f568c37b977fd",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-08T18:30:00.000Z",
+   "sentAt": "2026-12-08T18:33:30.977Z",
+   "externalLink": "https://www.instagram.com/reel/Dgsp-3mh0M5/",
+   "text": "Nobody tells you redcurrants are this easy\n\nRedcurrants are one of the best fruits for a north wall in sun or shade. If you want to learn how to grow redcurrants in the UK, plant bare-root bushes between November and March. Pick the shiny red berries in July and August, then make a classic jelly or freeze them for up to 12 months so nothing goes to waste.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/redcurrant/\n\nTell me in the comments: what are you growing this month?",
+   "metricsUpdatedAt": "2026-12-14T07:33:01.585Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "Also called Likes on Instagram. This shows how many people reacted to your post.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments and replies your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 6
+    },
+    {
+     "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
+     "name": "Shares",
+     "type": "shares",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Total time watched in minutes",
+     "name": "Watch Time (min)",
+     "type": "totalTimeWatched",
+     "unit": "count",
+     "value": 0.22
+    },
+    {
+     "description": "How long people watched your Reel for on average. Shows how well it holds attention.",
+     "name": "Avg. Watch Time (sec)",
+     "type": "averageTimeWatched",
+     "unit": "count",
+     "value": 1.89
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 6
+    }
+   ],
+   "our_post": "2026-12-08-reel-sow_to_plate-2|instagram"
+  },
+  {
+   "id": "6b14396fb72dcf877c4a6f94",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-07T09:00:00.000Z",
+   "sentAt": "2026-12-07T09:03:42.100Z",
+   "externalLink": "https://www.instagram.com/stories/homegrown.plate/4046783104086467800",
+   "text": "",
+   "metricsUpdatedAt": "2026-12-08T08:53:40.062Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 6
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
+     "name": "Replies",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "The number of likes/reactions your post received.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-07-story-story-8|instagram"
+  },
+  {
+   "id": "6b14396f6eec0b01ffb48e1f",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-08T09:00:00.000Z",
+   "sentAt": "2026-12-08T09:04:20.301Z",
+   "externalLink": "https://www.instagram.com/stories/homegrown.plate/4047508032892266994",
+   "text": "",
+   "metricsUpdatedAt": "2026-12-09T08:54:19.138Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 4
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
+     "name": "Replies",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "The number of likes/reactions your post received.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-08-story-story-10|instagram"
+  },
+  {
+   "id": "6b14396f2a341611cd73549b",
+   "status": "error",
+   "channelService": "pinterest",
+   "dueAt": "2026-12-07T20:00:00.000Z",
+   "sentAt": null,
+   "externalLink": null,
+   "text": "Parsnip recipe. This parsnip recipe makes honey and thyme roast parsnips in 50 min for 4 people. Learn how to cook roast parsnips properly. Heat oven to 210C (190C fan). Parboil for 5 minutes, drain, and steam dry for 2 minutes. homegrownplate.co.uk/recipes/honey-roast-parsnips/",
+   "metricsUpdatedAt": "2026-12-05T16:18:55.533Z",
+   "error": {
+    "message": "An unknown error has occurred. Please retry the post again, and get in touch if this persists."
+   },
+   "metrics": [
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked your Pin to open it in closeup. Doesn't include clicks through to your link.",
+     "name": "Pin Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Reactions",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-07-pin-pin_recipe-9|pinterest"
+  },
+  {
+   "id": "6b14396eb72dcf877c4a6f41",
+   "status": "sent",
+   "channelService": "facebook",
+   "dueAt": "2026-12-06T18:30:00.000Z",
+   "sentAt": "2026-12-06T18:31:09.664Z",
+   "externalLink": "https://www.facebook.com/122103649863535768/posts/122120397729535768",
+   "text": "23 crops you can still sow in December before it's too late\n\nDecember is mostly for rest, but I still like to keep things moving. If you are looking for what to sow in December UK spaces, try microgreens indoors. Outside, you can plant bare-root fruit trees and canes if the ground is not frozen or waterlogged.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/what-to-sow/december/\n\nSend this to a fellow grower who needs it.",
+   "metricsUpdatedAt": "2026-12-13T19:49:58.489Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many people reacted to your post. Includes Like, Love, Care, Haha, Wow, Sad, and Angry.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
+     "name": "Shares",
+     "type": "shares",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked on your post or link. Shows when your content drives action beyond the channel it's on.",
+     "name": "Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-06-carousel-month-0|facebook"
+  },
+  {
+   "id": "6b14396e2a341611cd735465",
+   "status": "sent",
+   "channelService": "pinterest",
+   "dueAt": "2026-12-06T20:00:00.000Z",
+   "sentAt": "2026-12-06T20:01:45.811Z",
+   "externalLink": "https://www.pinterest.com/pin/764908318008657744",
+   "text": "How to grow perpetual spinach UK in your garden. Learn growing perpetual spinach in sun or shade from March to July. Check your local frost dates. homegrownplate.co.uk/plants/perpetual-spinach/",
+   "metricsUpdatedAt": "2026-12-14T02:01:06.610Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people clicked your Pin to open it in closeup. Doesn't include clicks through to your link.",
+     "name": "Pin Clicks",
+     "type": "clicks",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was shown on screen. This can include multiple views by the same person. Useful for spotting how often your content gets surfaced.",
+     "name": "Impressions",
+     "type": "impressions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Reactions",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-06-pin-pin_crop-7|pinterest"
+  },
+  {
+   "id": "6b14396d6eec0b01ffb48d4a",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-06T09:00:00.000Z",
+   "sentAt": "2026-12-06T09:01:27.473Z",
+   "externalLink": "https://www.instagram.com/stories/homegrown.plate/4046057292193709716",
+   "text": "",
+   "metricsUpdatedAt": "2026-12-07T08:51:26.096Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 6
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 5
+    },
+    {
+     "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
+     "name": "Replies",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "The number of likes/reactions your post received.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-06-story-story-6|instagram"
+  },
+  {
+   "id": "6b14396d13cbf22499052649",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-06T18:30:00.000Z",
+   "sentAt": "2026-12-06T18:33:22.148Z",
+   "externalLink": "https://www.instagram.com/p/DgngaoImkRN/",
+   "text": "23 crops you can still sow in December before it's too late\n\nDecember is mostly for rest, but I still like to keep things moving. If you are looking for what to sow in December UK spaces, try microgreens indoors. Outside, you can plant bare-root fruit trees and canes if the ground is not frozen or waterlogged.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/what-to-sow/december/\n\nSend this to a fellow grower who needs it.",
+   "metricsUpdatedAt": "2026-12-14T07:33:01.585Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "Also called Likes on Instagram. This shows how many people reacted to your post.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments and replies your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 5
+    },
+    {
+     "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
+     "name": "Shares",
+     "type": "shares",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many times people saved your post. A strong signal that your content is worth revisiting.",
+     "name": "Saves",
+     "type": "saves",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of new followers you gained from this post. Helps you see which content turns viewers into followers.",
+     "name": "Follows",
+     "type": "follows",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 3
+    }
+   ],
+   "our_post": "2026-12-06-carousel-month-0|instagram"
+  }
+ ]
+}
