@@ -379,6 +379,9 @@ const NAV = [
   ['My Garden', '/my-garden/', 'garden'],
 ];
 
+/* The Homegrown Plate book on Amazon (the paperback page links to the Kindle edition too). */
+const BOOK_URL = 'https://www.amazon.co.uk/dp/B0HSW7NK62';
+
 /* Site ownership tags for search engines and affiliate networks. Only added to the home page. */
 const VERIFICATION_TAGS = [
   '<meta name="fo-verify" content="9802a8cf-5857-475b-be4a-7821a8d791c7" />', // FlexOffers
@@ -805,6 +808,16 @@ ${kidsHomeBlock}
 </section>
 
 <a class="start-link" href="/beginners/"><span><strong>New to growing?</strong><span>Start with ${easyCount} easy crops and a 7-step guide</span></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+
+<section class="book-banner" aria-labelledby="bookTitle">
+  <div class="book-cover" aria-hidden="true"><span class="bc-leaf">&#127793;</span><span class="bc-title">Homegrown<br>Plate</span><span class="bc-sub">Grow &middot; Cook &middot; Store</span></div>
+  <div class="book-copy">
+    <p class="book-kicker">The Homegrown Plate book</p>
+    <h2 id="bookTitle">Grow it, cook it, keep it, in one book</h2>
+    <p>Easy guides to 20 popular crops plus chillies and herbs, with three recipes for each and simple storage tips. Out now in paperback and on Kindle, and a lovely gift for anyone who grows.</p>
+    <a class="btn book-btn" href="${BOOK_URL}" target="_blank" rel="noopener">Get the book on Amazon</a>
+  </div>
+</section>
 
 <section class="month-flow" data-month-flow data-garden="/assets/garden-data.json?v=${g.ver}" data-tab="0" aria-labelledby="mfTitle">
  <div class="wrap-inner">

@@ -1614,3 +1614,22 @@ html[data-kids] .start-link { display: none; }
 .pt-dot[aria-current="true"]::before { background: var(--green); }
 .pt-slides figcaption { margin-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .pt-track { scroll-behavior: auto; } }
+
+/* Home page book banner */
+.book-banner { display: flex; align-items: center; gap: 28px; margin: 20px 0 8px; padding: 22px 26px; background: #f3ede0; border: 1px solid #e6dcc6; border-radius: 16px; }
+.book-cover { flex: none; width: 112px; height: 160px; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 6px 12px; background: linear-gradient(160deg, #2f6b4f, #1f4d38); color: #fdfbf4; border-radius: 4px 8px 8px 4px; box-shadow: inset 6px 0 0 rgba(0,0,0,.18), 0 8px 18px rgba(31,42,36,.25); transform: rotate(-3deg); text-align: center; }
+.book-cover .bc-leaf { font-size: 1.4rem; line-height: 1; }
+.book-cover .bc-title { font-family: var(--serif, Georgia, serif); font-size: 1.15rem; font-weight: 700; line-height: 1.1; }
+.book-cover .bc-sub { font-size: .6rem; letter-spacing: .02em; white-space: nowrap; opacity: .85; }
+.book-copy { min-width: 0; }
+.book-kicker { margin: 0 0 4px; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--soil, #6b4f3a); }
+.book-banner h2 { margin: 0 0 8px; font-size: 1.45rem; line-height: 1.2; }
+.book-banner p { margin: 0 0 14px; color: #44564c; }
+.book-banner .book-btn { display: inline-block; margin-top: 0; background: var(--green); color: #fff; }
+.book-banner .book-btn:hover { background: var(--green-dark, #1f4d38); color: #fff; }
+@media (max-width: 600px) {
+  .book-banner { flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px; }
+  .book-cover { width: 104px; height: 148px; }
+  .book-cover .bc-title { font-size: 1.02rem; }
+}
+html[data-kids] .book-banner { display: none; }
