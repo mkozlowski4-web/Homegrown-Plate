@@ -84,7 +84,9 @@
    "usable": true,
    "confidence": 0.95,
    "classified_by": "gemini",
-   "used": []
+   "used": [
+    "2026-11-29"
+   ]
   },
   {
    "id": "20261106-11FdPhsQ",
@@ -104,7 +106,9 @@
    "usable": true,
    "confidence": 0.95,
    "classified_by": "gemini",
-   "used": []
+   "used": [
+    "2026-12-06"
+   ]
   },
   {
    "id": "20261106-1FEsfZJQ",
@@ -124,7 +128,9 @@
    "usable": true,
    "confidence": 0.95,
    "classified_by": "gemini",
-   "used": []
+   "used": [
+    "2026-12-13"
+   ]
   },
   {
    "id": "20261106-1rAGD4ql",
@@ -188,7 +194,9 @@
    "usable": true,
    "confidence": 0.85,
    "classified_by": "gemini",
-   "used": []
+   "used": [
+    "2026-11-25"
+   ]
   },
   {
    "id": "20261106-1Of9UX55",
@@ -309,6 +317,68 @@
    "best_second": 11.5,
    "usable": true,
    "confidence": 1.0,
+   "classified_by": "gemini",
+   "used": [
+    "2026-11-24"
+   ]
+  },
+  {
+   "id": "20261219-1219ds3Y",
+   "drive_id": "1219ds3YQZh6zVSL20hXfx0HuB5DXVebK",
+   "name": "broad-bean-shoot-and-rows.jpg",
+   "kind": "photo",
+   "added": "2026-12-19",
+   "shot": "2026-12-13T20:38:49.168Z",
+   "seconds": 0,
+   "width": null,
+   "height": null,
+   "crop": "broad-bean",
+   "task": "grow",
+   "recipe": null,
+   "description": "Young broad bean shoots emerging in rows from dark garden soil.",
+   "best_second": 0.0,
+   "usable": true,
+   "confidence": 0.95,
+   "classified_by": "gemini",
+   "used": []
+  },
+  {
+   "id": "20261219-1spppciT",
+   "drive_id": "1spppciTb8QzSQJbXDrFCXRWy9Xmhz0Sx",
+   "name": "broad-bean-shoot-close-up.jpg",
+   "kind": "photo",
+   "added": "2026-12-19",
+   "shot": "2026-12-13T20:38:42.422Z",
+   "seconds": 0,
+   "width": null,
+   "height": null,
+   "crop": "broad-bean",
+   "task": "grow",
+   "recipe": null,
+   "description": "A young broad bean shoot emerges through the dark soil of a raised bed.",
+   "best_second": 0.0,
+   "usable": true,
+   "confidence": 0.95,
+   "classified_by": "gemini",
+   "used": []
+  },
+  {
+   "id": "20261219-1MkW61LB",
+   "drive_id": "1MkW61LBo-sKrZwjyegmp-LgsJrfcG7Kk",
+   "name": "broad-bean-shoots-rows.jpg",
+   "kind": "photo",
+   "added": "2026-12-19",
+   "shot": "2026-12-13T20:33:54.647Z",
+   "seconds": 0,
+   "width": null,
+   "height": null,
+   "crop": "broad-bean",
+   "task": "grow",
+   "recipe": null,
+   "description": "Young broad bean shoots emerging in neat rows from the garden soil.",
+   "best_second": 0.0,
+   "usable": true,
+   "confidence": 0.95,
    "classified_by": "gemini",
    "used": []
   }

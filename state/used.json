@@ -13,7 +13,7 @@
  "story_crop:broad-bean": "2026-11-15",
  "story_crop:carrot": "2026-11-18",
  "story_crop:microgreens": "2026-11-21",
- "kids:cress-heads": "2026-12-09",
+ "kids:cress-heads": "2026-12-23",
  "sow_to_plate:broad-bean": "2026-11-25",
  "reel_sow_to_plate:garlic": "2026-11-24",
  "reel_glut:carrot": "2026-11-27",
@@ -36,5 +36,11 @@
  "reel_sow_to_plate:microgreens": "2026-12-15",
  "reel_glut:kale": "2026-12-18",
  "story_crop:rhubarb": "2026-12-16",
- "story_crop:blackberry": "2026-12-19"
+ "story_crop:blackberry": "2026-12-19",
+ "preserve:swiss-chard": "2026-12-20",
+ "reel_sow_to_plate:blackcurrant": "2026-12-22",
+ "reel_glut:rhubarb": "2026-12-25",
+ "story_crop:perpetual-spinach": "2026-12-20",
+ "story_crop:chilli": "2026-12-23",
+ "story_crop:gooseberry": "2026-12-26"
 }

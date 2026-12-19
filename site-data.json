@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T20:20:34.530Z",
+ "generated": "2026-12-19T10:26:07.113Z",
  "source": "homegrownplate.co.uk data files and built pages",
  "site": "https://homegrownplate.co.uk",
  "tagline": "Grow it. Cook it. Keep it.",
@@ -9,7 +9,7 @@
   "recipes": 209,
   "pests": 50,
   "kids_projects": 6,
-  "pages": 460
+  "pages": 463
  },
  "brand_look": {
   "colours": {
@@ -2805,6 +2805,20 @@
     {
      "url": "https://homegrownplate.co.uk/img/photos/broad-bean-string-line.jpg",
      "alt": "A string line pulled tight across a raked bed, marking the row for broad beans, with the first seeds laid along it",
+     "role": "page",
+     "kind": "photo",
+     "ai_made": false
+    },
+    {
+     "url": "https://homegrownplate.co.uk/img/photos/broad-bean-shoots-rows.jpg",
+     "alt": "Rows of young broad bean shoots pushing up through dark soil in a raised bed",
+     "role": "page",
+     "kind": "photo",
+     "ai_made": false
+    },
+    {
+     "url": "https://homegrownplate.co.uk/img/photos/broad-bean-shoot.jpg",
+     "alt": "A close-up of a single broad bean shoot, its pale green leaves still folded, coming up through the soil",
      "role": "page",
      "kind": "photo",
      "ai_made": false
@@ -44025,6 +44039,9 @@
   "https://homegrownplate.co.uk/guides/chitting-and-planting-seed-potatoes/",
   "https://homegrownplate.co.uk/guides/planting-bare-root-fruit-trees-and-canes/",
   "https://homegrownplate.co.uk/guides/how-to-force-rhubarb/",
+  "https://homegrownplate.co.uk/guides/seeds-to-sow-on-boxing-day/",
+  "https://homegrownplate.co.uk/guides/crop-rotation-made-simple/",
+  "https://homegrownplate.co.uk/guides/winter-pruning-apples-and-pears/",
   "https://homegrownplate.co.uk/guides/"
  ]
 }

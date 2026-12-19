@@ -1,4 +1,21 @@
 {
- "week_start": "2026-12-13",
- "held": []
+ "week_start": "2026-12-20",
+ "held": [
+  {
+   "date": "2026-12-20",
+   "kind": "pin",
+   "topic": "How to grow peach",
+   "reasons": [
+    "timings_from_site: month 'May' is not in the site's text for Peach"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "carousel",
+   "topic": "Cress heads: a growing project for kids",
+   "reasons": [
+    "No hook scored 75 or more with only site-backed claims"
+   ]
+  }
+ ]
 }
