@@ -1,7 +1,56 @@
 {
- "collected": "2026-12-21T08:47:37.891494+00:00",
+ "collected": "2026-12-21T17:03:19.636765+00:00",
  "metric_fields": "description name type unit value",
  "posts": [
+  {
+   "id": "6b26825c31210491e3461fa7",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-21T09:00:00.000Z",
+   "sentAt": "2026-12-21T09:04:39.326Z",
+   "externalLink": "https://www.instagram.com/stories/homegrown.plate/4056930246582181846",
+   "text": "",
+   "metricsUpdatedAt": "2026-12-21T16:31:09.210Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 2
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
+     "name": "Replies",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "The number of likes/reactions your post received.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-21-story-story-8|instagram"
+  },
   {
    "id": "6b26825b7424fca923dd3848",
    "status": "sent",
@@ -10,7 +59,7 @@
    "sentAt": "2026-12-20T18:31:38.577Z",
    "externalLink": "https://www.facebook.com/122103649863535768/posts/122124223905535768",
    "text": "Nobody tells you how to store Swiss chard so it doesn't rot\n\nIf you have more Swiss chard than you can eat right now, do not let it spoil. Here is how to store Swiss chard so none of your harvest goes to waste. Wrap unwashed leaves in damp paper in a bag for the fridge, or blanch and freeze them for up to twelve months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/swiss-chard/\n\nSend this to a fellow grower who needs it.",
-   "metricsUpdatedAt": "2026-12-20T18:32:41.797Z",
+   "metricsUpdatedAt": "2026-12-21T11:51:27.889Z",
    "error": null,
    "metrics": [
     {
@@ -143,7 +192,7 @@
    "sentAt": "2026-12-20T09:01:40.103Z",
    "externalLink": "https://www.instagram.com/stories/homegrown.plate/4056204459143149172",
    "text": "",
-   "metricsUpdatedAt": "2026-12-21T06:33:21.469Z",
+   "metricsUpdatedAt": "2026-12-21T08:51:38.216Z",
    "error": null,
    "metrics": [
     {
@@ -192,7 +241,7 @@
    "sentAt": "2026-12-19T20:03:28.748Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008874383",
    "text": "How to grow celery UK. Learn how to grow celery UK gardens will thrive on. Start growing celery from seed indoors from March to April on compost without covering. Check your local frost dates. homegrownplate.co.uk/plants/celery/",
-   "metricsUpdatedAt": "2026-12-20T19:02:51.159Z",
+   "metricsUpdatedAt": "2026-12-21T16:08:04.297Z",
    "error": null,
    "metrics": [
     {
@@ -297,7 +346,7 @@
    "sentAt": "2026-12-18T20:34:47.578Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008858893",
    "text": "What to do with too much kale. Wondering what to do with too much kale? Learn how to store kale in the fridge for 5–7 days or how to freeze kale after blanching for 3 minutes. Check your local frost dates. homegrownplate.co.uk/plants/kale/",
-   "metricsUpdatedAt": "2026-12-20T19:02:51.159Z",
+   "metricsUpdatedAt": "2026-12-21T16:08:04.102Z",
    "error": null,
    "metrics": [
     {
@@ -360,7 +409,7 @@
    "sentAt": "2026-12-18T20:04:17.874Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008858592",
    "text": "Spinach recipe. Try this quick spinach recipe to make a crispy potato hash in 30 minutes. Parboil potato cubes for 5 minutes, let them steam dry, then fry until golden. homegrownplate.co.uk/recipes/crispy-potato-hash/",
-   "metricsUpdatedAt": "2026-12-20T19:02:51.160Z",
+   "metricsUpdatedAt": "2026-12-21T16:08:04.149Z",
    "error": null,
    "metrics": [
     {
@@ -416,7 +465,7 @@
    "sentAt": "2026-12-18T18:32:29.231Z",
    "externalLink": "https://www.facebook.com/reel/2191568598099617/",
    "text": "4 ways to use up kale before it goes to waste\n\nIf you are wondering what to do with too much kale, I recommend picking lower leaves when they reach 15–20 cm long. Leave the crown at the top so the plant keeps producing. Wrap unwashed leaves in damp paper in a bag for the fridge, or blanch for 3 minutes and freeze for up to 12 months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/kale/\n\nTell me in the comments: what are you growing this month?",
-   "metricsUpdatedAt": "2026-12-20T12:51:09.680Z",
+   "metricsUpdatedAt": "2026-12-21T11:51:27.889Z",
    "error": null,
    "metrics": [
     {
@@ -445,14 +494,14 @@
      "name": "Impressions",
      "type": "impressions",
      "unit": "count",
-     "value": 27
+     "value": 29
     },
     {
      "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 24
+     "value": 25
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -654,7 +703,7 @@
    "sentAt": "2026-12-17T20:04:44.677Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008842529",
    "text": "How to grow spinach UK is easy even on a balcony. Try sowing spinach outdoors in partial shade 2 to 3 cm deep. Water regularly to avoid bolting. Start harvesting baby leaf spinach from four weeks. Check your local frost dates. homegrownplate.co.uk/plants/spinach/",
-   "metricsUpdatedAt": "2026-12-20T19:02:51.160Z",
+   "metricsUpdatedAt": "2026-12-21T16:08:04.179Z",
    "error": null,
    "metrics": [
     {
@@ -710,7 +759,7 @@
    "sentAt": "2026-12-16T20:03:54.664Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008826779",
    "text": "Leek recipe. Looking for a simple leek recipe? These buttered leeks with thyme take just 20 minutes and serve 4 people. Learn how to cook leeks properly by washing sliced leeks in a bowl of water. homegrownplate.co.uk/recipes/buttered-leeks/",
-   "metricsUpdatedAt": "2026-12-20T19:02:51.160Z",
+   "metricsUpdatedAt": "2026-12-21T16:08:04.166Z",
    "error": null,
    "metrics": [
     {
@@ -766,7 +815,7 @@
    "sentAt": "2026-12-16T18:32:35.284Z",
    "externalLink": "https://www.facebook.com/122103649863535768/posts/122123172333535768",
    "text": "2 ways to use up Swiss chard before it goes to waste\n\nIf you are wondering what to do with too much Swiss chard, remember it is two vegetables in one. I cook the leaves like spinach and the thick colourful stems like asparagus. You can make Garlicky Swiss Chard or bake a gratin and freeze it for 6 months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/swiss-chard/\n\nSave this for when you need it.",
-   "metricsUpdatedAt": "2026-12-20T12:51:09.680Z",
+   "metricsUpdatedAt": "2026-12-21T11:51:27.889Z",
    "error": null,
    "metrics": [
     {
@@ -948,7 +997,7 @@
    "sentAt": "2026-12-15T20:34:53.022Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008810821",
    "text": "How to grow microgreens in the UK. Learn how to grow microgreens in the UK indoors all year round. Sow in a shallow tray on a bright windowsill using moist peat-free compost. Check your local frost dates. homegrownplate.co.uk/plants/microgreens/",
-   "metricsUpdatedAt": "2026-12-20T19:02:51.160Z",
+   "metricsUpdatedAt": "2026-12-21T16:08:04.052Z",
    "error": null,
    "metrics": [
     {
@@ -1088,7 +1137,7 @@
    "sentAt": "2026-12-15T20:04:07.071Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008810342",
    "text": "How to grow celeriac UK guide for home growers. Sow celeriac indoors in March or April on moist compost. Water frequently in summer for proper celeriac care UK gardens need. Check your local frost dates. homegrownplate.co.uk/plants/celeriac/",
-   "metricsUpdatedAt": "2026-12-20T19:02:51.160Z",
+   "metricsUpdatedAt": "2026-12-21T16:08:04.115Z",
    "error": null,
    "metrics": [
     {
@@ -1144,7 +1193,7 @@
    "sentAt": "2026-12-15T18:32:33.749Z",
    "externalLink": "https://www.facebook.com/reel/1939323823934642/",
    "text": "Nobody tells you microgreens is this easy\n\nIf you want to learn how to grow microgreens in the UK, all you need is a bright windowsill and a shallow tray. I fill mine with 2 to 3 cm of moist peat-free multipurpose compost and sow indoors any time of year. Cut them with scissors when the first seed leaves fully open, then top your eggs or toast.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/microgreens/\n\nSend this to a fellow grower who needs it.",
-   "metricsUpdatedAt": "2026-12-20T12:51:09.680Z",
+   "metricsUpdatedAt": "2026-12-21T11:51:27.889Z",
    "error": null,
    "metrics": [
     {
@@ -1173,14 +1222,14 @@
      "name": "Impressions",
      "type": "impressions",
      "unit": "count",
-     "value": 45
+     "value": 46
     },
     {
      "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 40
+     "value": 41
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -1256,7 +1305,7 @@
    "sentAt": "2026-12-14T20:03:55.503Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008793594",
    "text": "Sage recipe. This simple sage recipe makes a sausage traybake in 50 min for 4 people. Toss potatoes and onions with oil in a roasting tin, season, and roast for 15 minutes at 200°C (180°C fan). homegrownplate.co.uk/recipes/sausage-apple-traybake/",
-   "metricsUpdatedAt": "2026-12-20T19:02:51.160Z",
+   "metricsUpdatedAt": "2026-12-21T16:08:04.177Z",
    "error": null,
    "metrics": [
     {
@@ -1361,7 +1410,7 @@
    "sentAt": "2026-12-13T20:01:35.001Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008773603",
    "text": "How to grow grapes UK. Learn how to grow grapes UK style in a sunny, south-facing spot. Plant pot-grown vines between November and March. Check your local frost dates. homegrownplate.co.uk/plants/grape/",
-   "metricsUpdatedAt": "2026-12-20T19:02:51.160Z",
+   "metricsUpdatedAt": "2026-12-21T16:08:04.107Z",
    "error": null,
    "metrics": [
     {
@@ -1417,7 +1466,7 @@
    "sentAt": "2026-12-13T18:30:46.732Z",
    "externalLink": "https://www.facebook.com/122103649863535768/posts/122122342395535768",
    "text": "Nobody tells you December is still elephant garlic planting time\n\nHere is how to grow elephant garlic in the UK without losing your crop. Plant cloves 5 to 8 cm deep in full sun and keep the bed free of weeds. Ease the bulbs out gently with a fork in July or August, then cure them for long storing.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/elephant-garlic/\n\nTell me in the comments: what are you growing this month?",
-   "metricsUpdatedAt": "2026-12-20T12:51:09.680Z",
+   "metricsUpdatedAt": "2026-12-21T11:51:27.889Z",
    "error": null,
    "metrics": [
     {
@@ -1486,55 +1535,6 @@
    },
    "metrics": null,
    "our_post": "2026-12-13-carousel-sow_to_plate-0|instagram"
-  },
-  {
-   "id": "6b1dd2872efac0defce2a702",
-   "status": "sent",
-   "channelService": "instagram",
-   "dueAt": "2026-12-13T09:00:00.000Z",
-   "sentAt": "2026-12-13T09:01:09.492Z",
-   "externalLink": "https://www.instagram.com/stories/homegrown.plate/4051130941355799084",
-   "text": "",
-   "metricsUpdatedAt": "2026-12-14T08:51:07.221Z",
-   "error": null,
-   "metrics": [
-    {
-     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
-     "name": "Views",
-     "type": "views",
-     "unit": "count",
-     "value": 6
-    },
-    {
-     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
-     "name": "Reach",
-     "type": "reach",
-     "unit": "count",
-     "value": 0
-    },
-    {
-     "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
-     "name": "Replies",
-     "type": "comments",
-     "unit": "count",
-     "value": 0
-    },
-    {
-     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
-     "name": "Eng. Rate",
-     "type": "engagementRate",
-     "unit": "percentage",
-     "value": 0
-    },
-    {
-     "description": "The number of likes/reactions your post received.",
-     "name": "Reactions",
-     "type": "reactions",
-     "unit": "count",
-     "value": 0
-    }
-   ],
-   "our_post": "2026-12-13-story-story-6|instagram"
   }
  ]
 }
