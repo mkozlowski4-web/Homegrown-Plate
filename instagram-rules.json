@@ -50,29 +50,29 @@
       "id": "first_line_post",
       "value": 125,
       "claim": "Feed captions are cut behind 'more' after roughly 125 characters, so the first line must work on its own under 125.",
-      "source": "https://www.sendible.com/insights/instagram-character-limit",
-      "date_checked": "2026-11-09"
+      "source": "https://instapect.com/blog/instagram-caption-limit (updated 15 Dec 2026; Meta publishes no exact figure)",
+      "date_checked": "2026-12-21"
     },
     {
       "id": "first_line_reel",
       "value": 55,
       "claim": "Reels show even less caption over the video; keep the first line under 55 characters.",
-      "source": "Mark's brief; reels overlay shows about one short line (https://www.clipspeed.ai/blog/instagram-reels-captions.html)",
-      "date_checked": "2026-11-06"
+      "source": "Mark's brief; about 55 to 60 characters show on reels (https://instapect.com/blog/instagram-caption-limit)",
+      "date_checked": "2026-12-21"
     },
     {
       "id": "caption_max",
       "value": 2200,
       "claim": "Instagram captions allow up to 2,200 characters.",
-      "source": "https://www.sendible.com/insights/instagram-character-limit",
-      "date_checked": "2026-12-14"
+      "source": "https://www.outstand.so/blog/instagram-character-limits",
+      "date_checked": "2026-12-21"
     },
     {
       "id": "hashtags",
       "value": 0,
       "claim": "No hashtags. Instagram capped posts and reels at 5 hashtags (Dec 2025) and its head says hashtags do not increase reach; plain search words in the caption do the work. Same on Facebook.",
-      "source": "https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/",
-      "date_checked": "2026-12-14"
+      "source": "https://postify.tech/blog/instagram-hashtag-limit (updated 7 Dec 2026)",
+      "date_checked": "2026-12-21"
     },
     {
       "id": "search_words",
@@ -89,8 +89,8 @@
         "comment"
       ],
       "claim": "One ask per caption, rotating save / send / comment. Sends per reach is one of the most important ranking signals.",
-      "source": "https://searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389",
-      "date_checked": "2026-11-06"
+      "source": "https://www.zoomsphere.com/blog/instagram-algorithm-2026-what-actually-gets-reach (quotes Instagram's head, Oct 2026)",
+      "date_checked": "2026-12-21"
     },
     {
       "id": "no_link_in_bio",
