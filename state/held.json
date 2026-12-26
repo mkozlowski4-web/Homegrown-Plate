@@ -1,20 +1,28 @@
 {
- "week_start": "2026-12-20",
+ "week_start": "2026-12-27",
  "held": [
   {
-   "date": "2026-12-20",
-   "kind": "pin",
-   "topic": "How to grow peach",
+   "date": "2026-12-30",
+   "kind": "carousel",
+   "topic": "What to cook with too much rhubarb",
    "reasons": [
-    "timings_from_site: month 'May' is not in the site's text for Peach"
+    "preserving_from_site: '750 ml' is not in the site's text"
    ]
   },
   {
-   "date": "2026-12-23",
-   "kind": "carousel",
-   "topic": "Cress heads: a growing project for kids",
+   "date": "2027-01-01",
+   "kind": "reel",
+   "topic": "Too many Brussels sprouts: pick, cook, keep",
    "reasons": [
-    "No hook scored 75 or more with only site-backed claims"
+    "timings_from_site: 'October' used for sowing/planting but the site's months are ['April', 'June', 'March', 'May']"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "video_pin",
+   "topic": "Too many Brussels sprouts: pick, cook, keep",
+   "reasons": [
+    "timings_from_site: 'October' used for sowing/planting but the site's months are ['April', 'June', 'March', 'May']"
    ]
   }
  ]

@@ -42,5 +42,12 @@
  "reel_glut:rhubarb": "2026-12-25",
  "story_crop:perpetual-spinach": "2026-12-20",
  "story_crop:chilli": "2026-12-23",
- "story_crop:gooseberry": "2026-12-26"
+ "story_crop:gooseberry": "2026-12-26",
+ "sow_to_plate:redcurrant": "2026-12-27",
+ "glut:rhubarb": "2026-12-30",
+ "reel_sow_to_plate:onion": "2026-12-29",
+ "reel_glut:brussels-sprouts": "2027-01-01",
+ "story_crop:blackcurrant": "2026-12-27",
+ "story_crop:apple": "2026-12-30",
+ "story_crop:kale": "2027-01-02"
 }
