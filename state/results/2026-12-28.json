@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-28T08:47:45.406689+00:00",
+ "collected": "2026-12-28T18:01:58.610210+00:00",
  "metric_fields": "description name type unit value",
  "posts": [
   {
@@ -10,7 +10,7 @@
    "sentAt": "2026-12-27T20:02:43.566Z",
    "externalLink": "https://www.pinterest.com/pin/764908318009007602",
    "text": "How to grow Swiss chard UK. Learn how to grow Swiss chard UK style in your garden. Check your local frost dates. homegrownplate.co.uk/plants/swiss-chard/",
-   "metricsUpdatedAt": "2026-12-26T14:07:07.231Z",
+   "metricsUpdatedAt": "2026-12-28T16:35:50.863Z",
    "error": null,
    "metrics": [
     {
@@ -57,6 +57,55 @@
     }
    ],
    "our_post": "2026-12-27-pin-pin_crop-7|pinterest"
+  },
+  {
+   "id": "6b2fca0b3b7750b7ea03a8fe",
+   "status": "sent",
+   "channelService": "instagram",
+   "dueAt": "2026-12-28T09:00:00.000Z",
+   "sentAt": "2026-12-28T09:06:21.228Z",
+   "externalLink": "https://www.instagram.com/stories/homegrown.plate/4062003874781038134",
+   "text": "",
+   "metricsUpdatedAt": "2026-12-28T11:59:22.524Z",
+   "error": null,
+   "metrics": [
+    {
+     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
+     "name": "Views",
+     "type": "views",
+     "unit": "count",
+     "value": 2
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
+     "name": "Replies",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "The number of likes/reactions your post received.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    }
+   ],
+   "our_post": "2026-12-28-story-story-8|instagram"
   },
   {
    "id": "6b2fca0ab240e18b87f73d94",
@@ -129,7 +178,7 @@
    "sentAt": "2026-12-27T18:34:38.900Z",
    "externalLink": "https://www.instagram.com/p/DhdlIlYmiCR/",
    "text": "Nobody tells you December is still redcurrant planting time\n\nI always show growers how to grow redcurrants in the UK because they even thrive on a north wall. Plant bare-root bushes from November to March, spacing cordons 30 to 40 cm apart against a fence. Pick the whole glossy red trusses in July and August for summer pudding or redcurrant jelly.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/redcurrant/\n\nTell me in the comments: what are you growing this month?",
-   "metricsUpdatedAt": "2026-12-27T22:15:17.067Z",
+   "metricsUpdatedAt": "2026-12-28T16:09:53.931Z",
    "error": null,
    "metrics": [
     {
@@ -158,7 +207,7 @@
      "name": "Views",
      "type": "views",
      "unit": "count",
-     "value": 3
+     "value": 7
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -186,7 +235,7 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 2
+     "value": 3
     }
    ],
    "our_post": "2026-12-27-carousel-sow_to_plate-0|instagram"
@@ -199,7 +248,7 @@
    "sentAt": "2026-12-27T09:03:25.308Z",
    "externalLink": "https://www.instagram.com/stories/homegrown.plate/4061278378183229101",
    "text": "",
-   "metricsUpdatedAt": "2026-12-28T06:35:07.610Z",
+   "metricsUpdatedAt": "2026-12-28T08:53:24.195Z",
    "error": null,
    "metrics": [
     {
@@ -207,14 +256,14 @@
      "name": "Views",
      "type": "views",
      "unit": "count",
-     "value": 4
+     "value": 5
     },
     {
      "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 0
+     "value": 5
     },
     {
      "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
@@ -248,7 +297,7 @@
    "sentAt": "2026-12-26T20:02:04.539Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008990300",
    "text": "How to grow cherries UK. Learn how to grow cherries UK style in your garden. Plant bare-root trees between November and March in a sheltered, sunny spot. Check your local frost dates. homegrownplate.co.uk/plants/cherry/",
-   "metricsUpdatedAt": "2026-12-27T16:18:48.944Z",
+   "metricsUpdatedAt": "2026-12-28T16:35:50.916Z",
    "error": null,
    "metrics": [
     {
@@ -353,7 +402,7 @@
    "sentAt": "2026-12-25T20:02:21.036Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008974119",
    "text": "Cabbage recipe. This cabbage recipe for pickled red cabbage makes about 2 jars. Layer the cabbage with the salt in a bowl and leave overnight. Rinse well and drain thoroughly. Using cold vinegar keeps the cabbage crisp. Takes 30 min plus overnight. homegrownplate.co.uk/recipes/pickled-red-cabbage/",
-   "metricsUpdatedAt": "2026-12-27T16:18:48.902Z",
+   "metricsUpdatedAt": "2026-12-28T16:35:50.981Z",
    "error": null,
    "metrics": [
     {
@@ -409,7 +458,7 @@
    "sentAt": "2026-12-25T20:33:58.476Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008974493",
    "text": "What to do with too much rhubarb. Wondering what to do with too much rhubarb? Learn how to harvest rhubarb properly by pulling and twisting stalks. Check your local frost dates. homegrownplate.co.uk/plants/rhubarb/",
-   "metricsUpdatedAt": "2026-12-27T16:18:48.810Z",
+   "metricsUpdatedAt": "2026-12-28T16:35:51.013Z",
    "error": null,
    "metrics": [
     {
@@ -535,7 +584,7 @@
    "sentAt": "2026-12-25T18:33:23.805Z",
    "externalLink": "https://www.instagram.com/reel/DhYbg4NBnZO/",
    "text": "4 ways to use up rhubarb before it goes to waste\n\nIf you are wondering what to do with too much rhubarb, I always pull and twist the stalks so the base does not rot. Trim off the poisonous leaves and chop the raw stalks to freeze on a tray. They keep for 12 months, so nothing gets wasted.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/rhubarb/\n\nSave this for when you need it.",
-   "metricsUpdatedAt": "2026-12-27T22:15:17.146Z",
+   "metricsUpdatedAt": "2026-12-28T16:09:53.931Z",
    "error": null,
    "metrics": [
     {
@@ -661,7 +710,7 @@
    "sentAt": "2026-12-24T20:03:03.350Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008959194",
    "text": "How to grow cabbages UK growers can rely on. Sow in modules from March to June, then plant out after five to six weeks. Squeeze to harvest cabbages when firm, and store cabbages in a frost-free shed. Check your local frost dates. homegrownplate.co.uk/plants/cabbage/",
-   "metricsUpdatedAt": "2026-12-27T16:18:48.967Z",
+   "metricsUpdatedAt": "2026-12-28T16:35:50.843Z",
    "error": null,
    "metrics": [
     {
@@ -766,7 +815,7 @@
    "sentAt": "2026-12-23T20:03:37.091Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008942822",
    "text": "Parsley recipe. This easy parsley recipe makes great garlic bread. Mix butter, garlic and parsley with a pinch of salt, then heat the oven to 200°C (180°C fan). Freshly harvested wet garlic is milder and sweeter. homegrownplate.co.uk/recipes/garlic-bread/",
-   "metricsUpdatedAt": "2026-12-27T16:18:49.014Z",
+   "metricsUpdatedAt": "2026-12-28T16:35:50.941Z",
    "error": null,
    "metrics": [
     {
@@ -871,7 +920,7 @@
    "sentAt": "2026-12-22T20:34:45.059Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008926336",
    "text": "How to grow blackcurrants in the UK. Learn how to grow blackcurrants in the UK with ease. Plant bare-root bushes between November and March, 5 cm deeper than the nursery level. Check your local frost dates. homegrownplate.co.uk/plants/blackcurrant/",
-   "metricsUpdatedAt": "2026-12-27T16:18:48.931Z",
+   "metricsUpdatedAt": "2026-12-28T16:35:50.990Z",
    "error": null,
    "metrics": [
     {
@@ -997,7 +1046,7 @@
    "sentAt": "2026-12-22T20:03:40.262Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008925762",
    "text": "how to grow cauliflowers UK in your garden. Learn how to sow seeds indoors, water steadily, and harvest firm heads. Plus tips on growing cauliflower cheese ingredients and preventing too many crops from going to waste. Check your local frost dates. homegrownplate.co.uk/plants/cauliflower/",
-   "metricsUpdatedAt": "2026-12-27T16:18:48.927Z",
+   "metricsUpdatedAt": "2026-12-28T16:35:50.912Z",
    "error": null,
    "metrics": [
     {
@@ -1053,7 +1102,7 @@
    "sentAt": "2026-12-22T18:34:06.830Z",
    "externalLink": "https://www.instagram.com/reel/DhQtFOMopW1/",
    "text": "Nobody tells you blackcurrants are this easy\n\nIf you want to know how to grow blackcurrants in the UK, get bare-root bushes planted between November and March. I always plant them 5 cm deeper than the nursery mark to push up strong new shoots from the base. Mulch with compost each spring and keep them watered in dry spells as the fruit swells.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/blackcurrant/\n\nTell me in the comments: what are you growing this month?",
-   "metricsUpdatedAt": "2026-12-27T22:15:17.072Z",
+   "metricsUpdatedAt": "2026-12-28T16:09:53.932Z",
    "error": null,
    "metrics": [
     {
@@ -1179,7 +1228,7 @@
    "sentAt": "2026-12-21T20:04:19.628Z",
    "externalLink": "https://www.pinterest.com/pin/764908318008907898",
    "text": "Celery recipe. This simple celery recipe turns home-grown aubergine, celery, tomato, onion, and basil into a dish that serves 4–6. It is an easy aubergine recipe and tomato recipe that takes 45 min. homegrownplate.co.uk/recipes/aubergine-caponata/",
-   "metricsUpdatedAt": "2026-12-27T16:18:48.964Z",
+   "metricsUpdatedAt": "2026-12-28T16:35:50.852Z",
    "error": null,
    "metrics": [
     {
@@ -1347,7 +1396,7 @@
    "sentAt": "2026-12-20T18:34:58.933Z",
    "externalLink": "https://www.instagram.com/p/DhLjpZAFh1p/",
    "text": "Nobody tells you how to store Swiss chard so it doesn't rot\n\nIf you have more Swiss chard than you can eat right now, do not let it spoil. Here is how to store Swiss chard so none of your harvest goes to waste. Wrap unwashed leaves in damp paper in a bag for the fridge, or blanch and freeze them for up to twelve months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/swiss-chard/\n\nSend this to a fellow grower who needs it.",
-   "metricsUpdatedAt": "2026-12-27T22:15:17.144Z",
+   "metricsUpdatedAt": "2026-12-28T16:09:53.932Z",
    "error": null,
    "metrics": [
     {
@@ -1408,55 +1457,6 @@
     }
    ],
    "our_post": "2026-12-20-carousel-preserve-0|instagram"
-  },
-  {
-   "id": "6b26825b4100e28c115d916e",
-   "status": "sent",
-   "channelService": "instagram",
-   "dueAt": "2026-12-20T09:00:00.000Z",
-   "sentAt": "2026-12-20T09:01:40.103Z",
-   "externalLink": "https://www.instagram.com/stories/homegrown.plate/4056204459143149172",
-   "text": "",
-   "metricsUpdatedAt": "2026-12-21T08:51:38.216Z",
-   "error": null,
-   "metrics": [
-    {
-     "description": "How many times your post was viewed. Helps you understand how much attention your content gets.",
-     "name": "Views",
-     "type": "views",
-     "unit": "count",
-     "value": 6
-    },
-    {
-     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
-     "name": "Reach",
-     "type": "reach",
-     "unit": "count",
-     "value": 5
-    },
-    {
-     "description": "Replies to your Story — direct-message responses. Returns 0 for viewers in Europe and Japan.",
-     "name": "Replies",
-     "type": "comments",
-     "unit": "count",
-     "value": 0
-    },
-    {
-     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
-     "name": "Eng. Rate",
-     "type": "engagementRate",
-     "unit": "percentage",
-     "value": 0
-    },
-    {
-     "description": "The number of likes/reactions your post received.",
-     "name": "Reactions",
-     "type": "reactions",
-     "unit": "count",
-     "value": 0
-    }
-   ],
-   "our_post": "2026-12-20-story-story-6|instagram"
   }
  ]
 }
