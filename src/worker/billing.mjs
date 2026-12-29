@@ -29,7 +29,7 @@ function form(obj, prefix = '', out = new URLSearchParams()) {
   }
   return out;
 }
-async function stripe(env, method, path, params) {
+export async function stripe(env, method, path, params) {
   const init = { method, headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` } };
   if (params) { init.body = form(params); init.headers['Content-Type'] = 'application/x-www-form-urlencoded'; }
   const res = await fetch(API + path, init);

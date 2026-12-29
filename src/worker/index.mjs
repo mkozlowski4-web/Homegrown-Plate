@@ -7,6 +7,7 @@ import { collect, stats, tidyAnalytics } from './analytics.mjs';
 import { searchStats, saveSearchToken, forgetSearchToken } from './gsc.mjs';
 import { paymentsOn, isMember, startCheckout, billingPortal, cancelOnDelete, webhook } from './billing.mjs';
 import { redeem, listCodes, createCode, setCodeActive } from './codes.mjs';
+import { memberStats } from './members.mjs';
 import { googleOn, googleStart, googleCallback } from './google.mjs';
 
 const SESSION_DAYS = 30;
@@ -314,6 +315,10 @@ async function api(request, env, url, ctx) {
   if (path === '/api/admin/stats' && method === 'GET') {
     if (!user.is_admin) return fail(404, 'Not found.'); /* do not reveal that the page exists */
     return json(await stats(env, url.searchParams.get('days')));
+  }
+  if (path === '/api/admin/members' && method === 'GET') {
+    if (!user.is_admin) return fail(404, 'Not found.');
+    return json(await memberStats(env, url.searchParams.get('days')));
   }
   if (path === '/api/admin/search' && method === 'GET') {
     if (!user.is_admin) return fail(404, 'Not found.');

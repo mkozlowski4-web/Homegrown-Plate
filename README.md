@@ -124,6 +124,10 @@ Stored per hit: day, page, rough country, device type, referring site and a visi
 
 The dashboard is `/admin/` (not in the sitemap, `noindex`); its data comes from `GET /api/admin/stats`, which returns 404 unless the signed-in account has `is_admin = 1`. To make an account the owner: `UPDATE users SET is_admin = 1 WHERE email = '...';` in D1.
 
+## Paid members in the dashboard
+
+`/admin/` has a "Paid members" section from `GET /api/admin/members` (`src/worker/members.mjs`, owner only). It reads subscriptions for `STRIPE_PRICE` and their payments from Stripe each time, so nothing extra is stored and history goes back to the first member. Admin accounts are left out. If Stripe does not answer, it still shows the number of members from the database.
+
 ## Google ranking in the dashboard
 
 `/admin/` has a "Google search" section (average position, clicks, impressions, top searches and pages) read from the Search Console API by `src/worker/gsc.mjs`. Until it is set up it shows a "Not connected yet" panel.

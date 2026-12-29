@@ -581,6 +581,8 @@ html[data-kids] .acct-link { border-color: #c9a227; }
 .dash-grid2 > *, .dash-bars li, .dash-card { min-width: 0; }
 .dash-bar-top { min-width: 0; }
 .dash-gsc { margin-top: 16px; }
+.dash-members { margin: 0 0 16px; }
+.dash-members .dash-tiles { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
 .dash-gsc h3 { font-size: 1rem; margin: 14px 0 6px; }
 .dash-gsc .dash-grid2 { margin-top: 8px; }
 .dash-rank-wrap { overflow-x: auto; }
