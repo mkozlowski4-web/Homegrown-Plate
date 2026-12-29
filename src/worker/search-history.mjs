@@ -14,14 +14,32 @@ export const SITES = [
   { site: 'sc-domain:pubtally.co.uk', start: '2026-10-26' },
 ];
 const DAY = 86400000, HOUR = 3600000;
-const RECENT_DAYS = 9;       /* figures change for a few days before Google settles them, so recent days are saved again */
+const SETTLE_DAYS = 6;       /* figures change for a few days before Google settles them, so recent days are saved again */
 const MAX_TEXT = 1900000;    /* D1 takes values up to 2 MB */
+/* Cloudflare's free plan allows 100,000 written rows a day across ALL of the owner's databases, and everything stops if it is passed.
+   So this stops for the day once it has written this many. Unchanged rows are not written again. */
+const DAILY_WRITES = 25000;
 const UK = [{ filters: [{ dimension: 'country', operator: 'equals', expression: 'gbr' }] }];
-const KINDS = [
-  ['total', []], ['total-gb', [], UK], ['device', ['device']], ['country', ['country']],
-  ['query', ['query']], ['query-gb', ['query'], UK], ['page', ['page']], ['page-gb', ['page'], UK],
-];
+const DAILY = [['total', []], ['total-gb', [], UK], ['device', ['device']], ['country', ['country']], ['page', ['page']], ['page-gb', ['page'], UK]];
+/* Searches are saved by week (Monday to Sunday, day = the Monday) and only if seen at least twice: there are thousands of one-offs. */
+const WEEKLY = [['query', ['query']], ['query-gb', ['query'], UK]];
 const shift = (day, n) => dayOf(Date.parse(day + 'T12:00:00Z') + n * DAY);
+const mondayOf = (day) => shift(day, -((new Date(day + 'T12:00:00Z').getUTCDay() + 6) % 7));
+
+async function writtenToday(env, now) {
+  const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'search_writes'").first();
+  const [day, n] = String(row?.value || '').split(':');
+  return day === new Date(now).toISOString().slice(0, 10) ? Number(n) || 0 : 0;
+}
+/* Runs a write and adds the rows it wrote to today's count. */
+export async function countedWrite(env, now, statement) {
+  const meta = (await statement.run()).meta || {};
+  const n = meta.rows_written ?? meta.changes ?? 0;
+  if (n) await env.DB.prepare("INSERT INTO settings (key, value, updated_at) VALUES ('search_writes', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+    .bind(new Date(now).toISOString().slice(0, 10) + ':' + ((await writtenToday(env, now)) + n), now).run();
+}
+export const UPSERT = `ON CONFLICT(site, kind, day, name) DO UPDATE SET clicks = excluded.clicks, impressions = excluded.impressions, position = excluded.position
+  WHERE clicks <> excluded.clicks OR impressions <> excluded.impressions OR position <> excluded.position`;
 
 async function ask(token, site, body) {
   for (let rowLimit = 10000; ; rowLimit = Math.floor(rowLimit / 2)) {
@@ -31,13 +49,21 @@ async function ask(token, site, body) {
     if (text.length < MAX_TEXT || rowLimit < 1000) return text;
   }
 }
-
-async function savePeriod(env, token, site, startDate, endDate) {
-  for (const [kind, dims, filter] of KINDS) {
+const figures = "json_extract(value, '$.clicks'), json_extract(value, '$.impressions'), ROUND(json_extract(value, '$.position'), 2)";
+async function saveDays(env, now, token, site, startDate, endDate) {
+  for (const [kind, dims, filter] of DAILY) {
     const text = await ask(token, site, { startDate, endDate, dimensions: ['date', ...dims], ...(filter ? { dimensionFilterGroups: filter } : {}) });
-    await env.DB.prepare(`INSERT OR REPLACE INTO gsc_days (site, kind, day, name, clicks, impressions, position)
-      SELECT ?1, ?2, json_extract(value, '$.keys[0]'), COALESCE(json_extract(value, '$.keys[1]'), ''), json_extract(value, '$.clicks'), json_extract(value, '$.impressions'), ROUND(json_extract(value, '$.position'), 2)
-      FROM json_each(?3, '$.rows') WHERE json_extract(value, '$.impressions') > 0`).bind(site, kind, text).run();
+    await countedWrite(env, now, env.DB.prepare(`INSERT INTO gsc_days (site, kind, day, name, clicks, impressions, position)
+      SELECT ?1, ?2, json_extract(value, '$.keys[0]'), COALESCE(json_extract(value, '$.keys[1]'), ''), ${figures}
+      FROM json_each(?3, '$.rows') WHERE json_extract(value, '$.impressions') > 0 ${UPSERT}`).bind(site, kind, text));
+  }
+}
+async function saveWeek(env, now, token, site, monday) {
+  for (const [kind, dimensions, filter] of WEEKLY) {
+    const text = await ask(token, site, { startDate: monday, endDate: shift(monday, 6), dimensions, ...(filter ? { dimensionFilterGroups: filter } : {}) });
+    await countedWrite(env, now, env.DB.prepare(`INSERT INTO gsc_days (site, kind, day, name, clicks, impressions, position)
+      SELECT ?1, ?2, ?4, json_extract(value, '$.keys[0]'), ${figures}
+      FROM json_each(?3, '$.rows') WHERE json_extract(value, '$.impressions') > 1 OR json_extract(value, '$.clicks') > 0 ${UPSERT}`).bind(site, kind, text, monday));
   }
 }
 
@@ -49,6 +75,7 @@ async function sitemapsOf(token, site) {
 }
 
 export async function saveSearchHistory(env, now = Date.now()) {
+  if (await writtenToday(env, now) >= DAILY_WRITES) return null;
   const rows = (await env.DB.prepare('SELECT site, saved_at, back_to, tried_at, error FROM gsc_status').all()).results || [];
   const state = new Map(rows.map((r) => [r.site, r]));
   const jobs = SITES.map((s) => {
@@ -57,21 +84,26 @@ export async function saveSearchHistory(env, now = Date.now()) {
     if (!r.saved_at || r.saved_at < now - 20 * HOUR) return { ...s, r, recent: true };
     return r.back_to > s.start ? { ...s, r, recent: false } : null;
   }).filter(Boolean);
-  const job = jobs.find((j) => j.recent) || jobs[0];
+  /* Recent days first, then whichever site has the most older weeks left, so both fill in together. */
+  const job = jobs.find((j) => j.recent) || jobs.sort((a, b) => (a.r.back_to < b.r.back_to ? 1 : -1))[0];
   if (!job) return saveBing(env, now);
   const { site, r } = job;
   try {
     const token = await searchToken(env);
     if (!token) throw new Error('Google Search is not connected on the dashboard');
     if (job.recent) {
-      const from = dayOf(now - RECENT_DAYS * DAY);
-      await savePeriod(env, token, site, from, dayOf(now - DAY));
+      /* First time: from the Monday of last week. After that: the last few days, or since it last worked. */
+      const first = shift(mondayOf(dayOf(now)), -7);
+      const from = r.back_to ? shift(dayOf(Math.min(now, r.saved_at || now)), -SETTLE_DAYS) : first;
+      await saveDays(env, now, token, site, from, dayOf(now - DAY));
+      for (let m = mondayOf(from); m <= dayOf(now - DAY); m = shift(m, 7)) await saveWeek(env, now, token, site, m);
       await env.DB.prepare(`INSERT INTO gsc_status (site, saved_at, back_to, tried_at, error, sitemaps) VALUES (?1, ?2, ?3, ?2, NULL, ?4)
-        ON CONFLICT(site) DO UPDATE SET saved_at = ?2, tried_at = ?2, error = NULL, back_to = COALESCE(back_to, ?3), sitemaps = COALESCE(?4, sitemaps)`).bind(site, now, from, await sitemapsOf(token, site)).run();
+        ON CONFLICT(site) DO UPDATE SET saved_at = ?2, tried_at = ?2, error = NULL, back_to = COALESCE(back_to, ?3), sitemaps = COALESCE(?4, sitemaps)`).bind(site, now, first, await sitemapsOf(token, site)).run();
     } else {
-      const to = shift(r.back_to, -1), from = shift(r.back_to, -7);
-      await savePeriod(env, token, site, from, to);
-      await env.DB.prepare('UPDATE gsc_status SET back_to = ?, tried_at = ?, error = NULL WHERE site = ?').bind(from, now, site).run();
+      const monday = shift(r.back_to, -7);
+      await saveDays(env, now, token, site, monday, shift(monday, 6));
+      await saveWeek(env, now, token, site, monday);
+      await env.DB.prepare('UPDATE gsc_status SET back_to = ?, tried_at = ?, error = NULL WHERE site = ?').bind(monday, now, site).run();
     }
     return { site, recent: job.recent };
   } catch (e) {

@@ -148,6 +148,8 @@ Google's data runs about two days behind, and a new site can show nothing for a 
 
 A cron trigger saves Search Console figures for homegrownplate.co.uk and pubtally.co.uk to D1 once a day (`src/worker/search-history.mjs`, tables `gsc_days` and `gsc_status` from `migrations/0008_search_history.sql`), and fills in older weeks when first set up. It uses the same dashboard connection, which must be the Google account that owns both sites. The weekly report tasks read these tables with SELECT, instead of Windsor.ai. If figures stop, look at `gsc_status.error`; usually Google Search needs connecting again on `/admin/`.
 
+`total`, `total-gb`, `device`, `country`, `page` and `page-gb` are by day. `query` and `query-gb` are by week (`day` is the Monday) and leave out searches seen only once. To stay far below Cloudflare's free limit of 100,000 written rows a day across all databases, it skips unchanged rows and stops for the day at 25,000 (`DAILY_WRITES`).
+
 Average position over several days or rows: `SUM(position * impressions) / SUM(impressions)`. Google hides rare searches, so the `query` rows add up to less than `total`.
 
 **Bing** (`src/worker/bing.mjs`): the owner pastes a Bing Webmaster Tools API key into the "Bing search" box on `/admin/`; it is checked with Bing and stored encrypted (`settings`, key `bing_key`). Figures go into the same tables with `site = 'bing:homegrownplate.co.uk'` and `'bing:pubtally.co.uk'`: `total` by day (no position), `query` and `page` by week. `gsc_status.sitemaps` holds Bing's newest crawl figures (such as `InIndex`) for those rows.

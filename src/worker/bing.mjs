@@ -2,6 +2,7 @@
    Uses the owner's Bing API key, pasted once on the dashboard and kept encrypted in the settings table. Read only: nothing is ever sent to Bing except questions.
    Bing gives daily totals, and searches and pages by week. Its totals have no position (saved as 0). */
 import { readSecret, saveSecret } from './gsc.mjs';
+import { countedWrite, UPSERT } from './search-history.mjs';
 
 const API = 'https://ssl.bing.com/webmaster/api.svc/json/';
 const HOUR = 3600000, NAME = 'bing_key';
@@ -50,10 +51,10 @@ export async function bingStatus(env) {
   return { connected: !!row, sites };
 }
 
-const insert = (nameField, positionField) => `INSERT OR REPLACE INTO gsc_days (site, kind, day, name, clicks, impressions, position)
+const insert = (nameField, positionField) => `INSERT INTO gsc_days (site, kind, day, name, clicks, impressions, position)
   SELECT ?1, ?2, date(CAST(substr(json_extract(value, '$.Date'), 7, 13) AS INTEGER) / 1000, 'unixepoch'), ${nameField ? "COALESCE(json_extract(value, '$." + nameField + "'), '')" : "''"},
     json_extract(value, '$.Clicks'), json_extract(value, '$.Impressions'), ${positionField ? "MAX(COALESCE(json_extract(value, '$." + positionField + "'), 0), 0)" : '0'}
-  FROM json_each(?3, '$.d') WHERE json_extract(value, '$.Impressions') > 0`;
+  FROM json_each(?3, '$.d') WHERE json_extract(value, '$.Impressions') > 0 ${UPSERT}`;
 
 /* One site per run, once a day. Returns null when there is nothing to do. */
 export async function saveBing(env, now = Date.now()) {
@@ -71,7 +72,7 @@ export async function saveBing(env, now = Date.now()) {
     const url = (await sitesFor(key))[domain];
     if (!url) throw new Error('this site is not in the Bing Webmaster Tools account');
     for (const [kind, method, name, pos] of [['total', 'GetRankAndTrafficStats'], ['query', 'GetQueryStats', 'Query', 'AvgImpressionPosition'], ['page', 'GetPageStats', 'Query', 'AvgImpressionPosition']]) {
-      await env.DB.prepare(insert(name, pos)).bind(site, kind, await ask(key, method, url)).run();
+      await countedWrite(env, now, env.DB.prepare(insert(name, pos)).bind(site, kind, await ask(key, method, url)));
     }
     /* Newest crawl figures (pages in Bing's index, crawl errors and so on) */
     let crawl = '{"d":[]}'; try { crawl = await ask(key, 'GetCrawlStats', url); } catch { /* optional */ }
