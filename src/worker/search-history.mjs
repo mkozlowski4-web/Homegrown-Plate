@@ -1,7 +1,7 @@
 /* Saves Google Search Console figures to D1 every day, for the weekly reports (this replaced Windsor.ai).
    Runs from the cron trigger in wrangler.jsonc, using the owner's read-only connection made on the dashboard (gsc.mjs).
-   Each run does one small piece of work for one site: the last few days once a day, otherwise one older week until the start is reached,
-   and then Bing's figures (bing.mjs) if a Bing key has been added.
+   Each run does one small piece of work for one site: the last few days once a day, then Bing's figures (bing.mjs) if a Bing key has been added,
+   and otherwise one older week until the start is reached.
    Google's answer goes into D1 as it is and SQLite unpacks it, which keeps the Worker's own work tiny. */
 import { searchToken } from './gsc.mjs';
 import { dayOf } from './analytics.mjs';
@@ -86,7 +86,9 @@ export async function saveSearchHistory(env, now = Date.now()) {
   }).filter(Boolean);
   /* Recent days first, then whichever site has the most older weeks left, so both fill in together. */
   const job = jobs.find((j) => j.recent) || jobs.sort((a, b) => (a.r.back_to < b.r.back_to ? 1 : -1))[0];
-  if (!job) return saveBing(env, now);
+  /* Bing's daily figures come before Google's older weeks. */
+  if (!job || !job.recent) { const bing = await saveBing(env, now); if (bing) return bing; }
+  if (!job) return null;
   const { site, r } = job;
   try {
     const token = await searchToken(env);
