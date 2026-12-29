@@ -56,6 +56,8 @@ Payments use Stripe Checkout and the Stripe customer portal (`src/worker/billing
 
 **Year plan (`/my-year-plan/`, `src/assets/year-plan.js`):** people pick crops, then see the first month's jobs; members can print the whole year. The crops are the same as My Garden. Picks made without an account wait in `hp-plan-draft` and join the garden after sign-up. It uses each crop's usual months for the area, not planting dates. The text shrinks to fit one A4 page (9pt at the smallest), then moves to two. From October it plans the next year; update `PLAN_YEAR` in `build.mjs` each autumn for the page's own text. The print lock is only on the page, as the crop months are public anyway.
 
+**Emails:** `users.news_at` (`migrations/0007_news.sql`) is when someone ticked the box for tips and news, on sign-up or the account page; empty means no. Only those people can be sent marketing, and each email needs a way to stop. The site does not send emails itself. The dashboard lists who said yes. The privacy page covers this under "When we email you".
+
 **Access codes:** make codes on `/admin/` (Access codes). Each gives member access for a set number of days, can be limited to a number of people and a last day to use it, and can be turned off. People enter it on their account page, or open the link from Copy link (`/account/?code=...`), which fills it in. Each account can use a code once, days from several codes add up, and someone on code time who then joins is not charged until the code time ends.
 
 To give someone free membership (or yourself, for testing), run in the D1 console: `UPDATE users SET plan = 'comp' WHERE email = 'them@example.com';` Set it back with `plan = 'free'`.

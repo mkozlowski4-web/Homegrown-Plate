@@ -2350,6 +2350,7 @@ function buildAccount() {
       ${field('upPass', 'Choose a password', 'password', 'new-password', 'required minlength="10" maxlength="128" aria-describedby="upHelp"')}
       <p class="muted small-note" id="upHelp">At least 10 characters. A few random words works well. <strong>Keep it safe:</strong> we cannot reset a forgotten password yet.</p>
       <p class="muted small-note">We save your email, a scrambled version of your password, and your garden. Nothing else, and we never sell it. See the <a href="/privacy/">privacy page</a>.</p>
+      <label class="check acct-news" for="upNews"><input type="checkbox" id="upNews"> <span>Email me growing tips and news from Homegrown Plate. You can stop these at any time.</span></label>
       <p class="acct-error" role="alert" data-error></p>
       <button class="btn-big" type="submit">Create my account</button>
     </form>
@@ -2358,6 +2359,10 @@ function buildAccount() {
     <p class="lead">Signed in as <strong id="acctEmail"></strong>. <span id="acctStatus" class="muted">Your garden is saved to your account.</span></p>
     <div class="card" id="acctMember"><h2>Membership</h2><div data-member-actions data-price="${MEMBER_PRICE}" aria-live="polite"></div><p class="muted small-note"><a href="/membership/">Compare free and member features</a></p></div>
     <div class="card"><h2>Your garden</h2><p>Changes you make on any device are saved automatically and appear on your other devices next time you open the site.</p><p><a class="btn-small" href="/my-garden/">Go to My Garden</a></p><p data-admin-link hidden><a class="btn-small" href="/admin/">Open the visitor dashboard</a></p></div>
+    <div class="card"><h2>Emails</h2>
+      <label class="check acct-news" for="acctNews"><input type="checkbox" id="acctNews" disabled> <span>Email me growing tips and news from Homegrown Plate. You can stop these at any time.</span></label>
+      <p class="muted small-note" id="acctNewsMsg" role="status"></p>
+    </div>
     <div class="card"><h2>Look after your account</h2>
       <p><button type="button" class="chip" id="acctOutBtn">Sign out</button> <a class="chip" href="/api/export" download>Download my data</a></p>
       <details><summary data-pw-summary>Change password</summary>
@@ -2404,9 +2409,17 @@ function buildPrivacy() {
   <li>a <strong>scrambled copy of your password</strong>, if you chose one (we cannot read your password);</li>
   <li>if you sign in with Google, the <strong>account number Google gives us</strong> for you, so we recognise you next time. Google tells us your email address and confirms it is yours. We do not ask for your name, photo, contacts or anything else, and Google does not see your garden;</li>
   <li>your <strong>garden</strong>: the crops you added, jobs you ticked off, your region and the first letters of your postcode (never your full postcode), and whether kids mode is on;</li>
+  <li>if you asked for growing tips and news by email, the <strong>date you said yes</strong>;</li>
   <li>a small sign-in record on each device so you stay signed in for up to 30 days, and short-lived technical records (such as failed sign-in attempts) to block password guessing.</li>
 </ul>
-<p>We use this only to give you your saved garden. We do not sell it, share it for advertising, or use it to profile you. The site sets no advertising or tracking cookies; the only cookie is the sign-in cookie, which exists only if you sign in.</p>
+<p>We use this to give you your saved garden, and to email you only as described below. We do not sell it, share it for advertising, or use it to profile you. The site sets no advertising or tracking cookies; the only cookie is the sign-in cookie, which exists only if you sign in.</p>
+<h2>When we email you</h2>
+<ul>
+  <li><strong>About your account or membership:</strong> we may email you when there is something you need to know, such as a problem with a payment or a change to what your membership includes.</li>
+  <li><strong>To ask for your views:</strong> now and then we may email to ask what you think of the site or your membership. You never have to reply, and you can tell us not to ask again. We do this because it helps us make the site better (our "legitimate interests").</li>
+  <li><strong>Growing tips and news:</strong> only if you tick the box to say yes (your "consent"). You can stop at any time on <a href="/account/">your account page</a> or from any of these emails.</li>
+</ul>
+<p>To stop any email that is not essential, write to <a href="mailto:hello@homegrownplate.co.uk">hello@homegrownplate.co.uk</a>.</p>
 <h2>Weather forecasts</h2>
 <p>If you are signed in, the weekend jobs page asks our server for the forecast for your region (one of six, such as the Midlands or central Scotland). Our server gets it from MET Norway, using a fixed city for each region, so MET Norway never receives your location, postcode or any detail about you. Forecasts are kept for a few hours to avoid repeat requests.</p>
 <h2>Counting visits</h2>
@@ -2419,6 +2432,7 @@ function buildPrivacy() {
 <ul>
   <li><strong>See your data:</strong> sign in and choose <a href="/account/">Download my data</a>.</li>
   <li><strong>Delete your data:</strong> sign in and choose Delete my account. Everything we hold about you is removed straight away.</li>
+  <li><strong>Stop emails:</strong> untick tips and news on <a href="/account/">your account page</a>, or email us.</li>
   <li><strong>Change your mind:</strong> you can stop using an account at any time and keep using the site without one.</li>
   <li><strong>Complain:</strong> if you are unhappy with how we handle your data, please tell us first so we can put it right. You also have the right to complain to the <a href="https://ico.org.uk/make-a-complaint/">ICO</a>.</li>
 </ul>

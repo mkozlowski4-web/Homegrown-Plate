@@ -1486,8 +1486,17 @@
       out.hidden = inState; inn.hidden = !inState; if (email) $('#acctEmail').textContent = email;
       if (inState && window.hpMemberUi) window.hpMemberUi();
       var adminLink = $('[data-admin-link]'); if (adminLink) adminLink.hidden = true;
-      if (inState) Acct.api('GET', '/api/me').then(function (r) { var u = r.ok && r.body.user; if (adminLink) adminLink.hidden = !(u && u.admin); if (u) pwMode(u.hasPassword !== false); }).catch(function () { /* leave as is */ });
+      if (inState) Acct.api('GET', '/api/me').then(function (r) { var u = r.ok && r.body.user; if (adminLink) adminLink.hidden = !(u && u.admin); if (u) { pwMode(u.hasPassword !== false); newsBox.checked = !!u.news; newsBox.disabled = false; } }).catch(function () { /* leave as is */ });
     };
+    /* Emails with tips and news: off unless they tick it */
+    var newsBox = $('#acctNews'), newsMsg = $('#acctNewsMsg');
+    newsBox.addEventListener('change', function () {
+      var on = newsBox.checked; newsBox.disabled = true; newsMsg.textContent = '';
+      Acct.api('POST', '/api/news', { on: on }).then(function (r) {
+        newsBox.disabled = false; if (!r.ok) throw new Error();
+        newsMsg.textContent = on ? 'Saved. We’ll email you now and then.' : 'Saved. You won’t get tips and news emails.';
+      }).catch(function () { newsBox.disabled = false; newsBox.checked = !on; newsMsg.textContent = 'That did not save. Please try again.'; });
+    });
     /* Accounts made with Google have no password: offer to set one, and confirm deletion by typing the email. */
     var hasPw = true;
     var pwMode = function (has) {
@@ -1536,7 +1545,7 @@
       e.preventDefault(); var err = errorOf(fUp); err.textContent = ''; busy(fUp, true);
       var pass = $('#upPass').value;
       if (pass.length < 10) { err.textContent = 'Use at least 10 characters for your password.'; busy(fUp, false); return; }
-      Acct.api('POST', '/api/signup', { email: $('#upEmail').value, password: pass, data: Acct.collect() }).then(function (r) {
+      Acct.api('POST', '/api/signup', { email: $('#upEmail').value, password: pass, news: $('#upNews').checked, data: Acct.collect() }).then(function (r) {
         if (!r.ok) { err.textContent = nice(r); busy(fUp, false); return; }
         $('#upPass').value = ''; Acct.setIn(); Acct.setPlan(r.body.user); if (window.hpTrack) window.hpTrack('signup'); show(true, r.body.user.email); busy(fUp, false);
       }).catch(function () { err.textContent = nice(); busy(fUp, false); });

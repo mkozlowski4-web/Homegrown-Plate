@@ -104,7 +104,7 @@ const sessionCookie = (token, maxAge) => `${COOKIE}=${token}; Path=/; HttpOnly; 
 async function currentUser(request, env) {
   const token = getCookie(request, COOKIE);
   if (!/^[0-9a-f]{64}$/.test(token)) return null;
-  const row = await env.DB.prepare('SELECT u.id, u.email, u.created_at, u.is_admin, u.plan, u.paid_until, u.cancel_at_end, u.stripe_customer, u.stripe_sub, u.gift_until, (u.pw_hash != \'\') AS has_pw, (u.google_sub IS NOT NULL) AS google FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ?')
+  const row = await env.DB.prepare('SELECT u.id, u.email, u.created_at, u.is_admin, u.plan, u.paid_until, u.cancel_at_end, u.stripe_customer, u.stripe_sub, u.gift_until, u.news_at, (u.pw_hash != \'\') AS has_pw, (u.google_sub IS NOT NULL) AS google FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ?')
     .bind(await sha256(token), Date.now()).first();
   return row || null;
 }
@@ -169,7 +169,7 @@ async function signup(request, env) {
   const hash = await hashPassword(body.password, salt);
   let userId;
   try {
-    const res = await env.DB.prepare('INSERT INTO users (email, pw_hash, pw_salt, created_at) VALUES (?, ?, ?, ?)').bind(email, hash, salt, Date.now()).run();
+    const res = await env.DB.prepare('INSERT INTO users (email, pw_hash, pw_salt, created_at, news_at) VALUES (?, ?, ?, ?, ?)').bind(email, hash, salt, Date.now(), body.news === true ? Date.now() : null).run();
     userId = res.meta.last_row_id;
   } catch { return fail(409, 'There is already an account with that email. Try signing in instead.'); }
   const data = cleanData(body.data) || cleanData({});
@@ -235,9 +235,16 @@ async function putData(request, user, env) {
     .bind(user.id, JSON.stringify(data), now).run();
   return json(trimmed ? { ok: true, updated: now, trimmed: true, data, ...planInfo(user) } : { ok: true, updated: now, ...planInfo(user) });
 }
+/* Emails with tips and news: on only when the person asks. Turning it on again keeps the first date. */
+async function setNews(request, user, env) {
+  const { body, error } = await readJson(request); if (error) return error;
+  if (typeof body.on !== 'boolean') return fail(400, 'Something went wrong. Please try again.');
+  await env.DB.prepare('UPDATE users SET news_at = CASE WHEN ? = 1 THEN COALESCE(news_at, ?) ELSE NULL END WHERE id = ?').bind(body.on ? 1 : 0, Date.now(), user.id).run();
+  return json({ ok: true, news: body.on });
+}
 async function exportData(user, env) {
   const row = await env.DB.prepare('SELECT json, updated_at FROM user_data WHERE user_id = ?').bind(user.id).first();
-  const out = { email: user.email, createdAt: new Date(user.created_at).toISOString(), savedAt: row ? new Date(row.updated_at).toISOString() : null, data: row ? JSON.parse(row.json) : null };
+  const out = { email: user.email, createdAt: new Date(user.created_at).toISOString(), savedAt: row ? new Date(row.updated_at).toISOString() : null, newsEmailsAgreedAt: user.news_at ? new Date(user.news_at).toISOString() : null, data: row ? JSON.parse(row.json) : null };
   return new Response(JSON.stringify(out, null, 2), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': 'attachment; filename="homegrown-plate-my-data.json"', 'Cache-Control': 'no-store' } });
 }
 
@@ -297,7 +304,7 @@ async function api(request, env, url, ctx) {
   }
   if (path === '/api/me' && method === 'GET') {
     const user = await currentUser(request, env);
-    return json({ user: user ? { email: user.email, admin: !!user.is_admin, hasPassword: !!user.has_pw, google: !!user.google, ...planInfo(user) } : null, payments: paymentsOn(env, user), googleOn: googleOn(env) });
+    return json({ user: user ? { email: user.email, admin: !!user.is_admin, hasPassword: !!user.has_pw, google: !!user.google, news: !!user.news_at, ...planInfo(user) } : null, payments: paymentsOn(env, user), googleOn: googleOn(env) });
   }
   if (path === '/api/hit' && method === 'POST') {
     /* Page view and interaction counter (no response body, no cookies). Bots and the owner are filtered out. */
@@ -315,6 +322,12 @@ async function api(request, env, url, ctx) {
   if (path === '/api/admin/stats' && method === 'GET') {
     if (!user.is_admin) return fail(404, 'Not found.'); /* do not reveal that the page exists */
     return json(await stats(env, url.searchParams.get('days')));
+  }
+  if (path === '/api/news' && method === 'POST') return setNews(request, user, env);
+  if (path === '/api/admin/news' && method === 'GET') {
+    if (!user.is_admin) return fail(404, 'Not found.');
+    const r = await env.DB.prepare('SELECT email, news_at AS since FROM users WHERE news_at IS NOT NULL ORDER BY news_at DESC').all();
+    return json({ list: r.results || [] });
   }
   if (path === '/api/admin/members' && method === 'GET') {
     if (!user.is_admin) return fail(404, 'Not found.');

@@ -1701,3 +1701,7 @@ body.yp-printable .yp-list-wrap { display: block; }
   body.yp-printable .yp-sheet { transform: none !important; }
   .yp-sheet, .yp-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Tick box for tips and news emails */
+.acct-news { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; margin: 12px 0; line-height: 1.45; cursor: pointer; }
+.acct-news input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--green); flex: none; }

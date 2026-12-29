@@ -220,6 +220,15 @@
     rows.forEach(function (r) { var tr = el('tr'); r.forEach(function (c, i) { tr.appendChild(el(i ? 'td' : 'th', numeric && i ? 'num' : '', c)); }); tb.appendChild(tr); });
     t.appendChild(tb); var w = el('div', 'dash-rank-wrap'); w.appendChild(t); return w;
   };
+  /* ---- People who ticked "Email me growing tips and news" ---- */
+  var loadNews = function (box) {
+    var c = card('Tips and news emails', 'People who ticked the box to get them. Only send marketing emails to these addresses, and include a way to stop in every one.'); box.appendChild(c);
+    fetch('/api/admin/news', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (g) {
+      if (!g) { c.appendChild(el('p', 'muted', 'Could not load this. Please try again in a moment.')); return; }
+      if (!g.list.length) { c.appendChild(el('p', 'muted', 'Nobody has signed up for these yet.')); return; }
+      c.appendChild(plainTable(['Email address', 'Said yes'], g.list.map(function (m) { return [m.email, dayText(m.since)]; })));
+    });
+  };
   var loadMembers = function (box, d) {
     var c = card('Paid members', 'People paying for membership, from Stripe. Your own account is left out.'); box.appendChild(c);
     c.appendChild(el('p', 'muted', 'Loading...'));
@@ -265,6 +274,7 @@
     root.appendChild(tiles);
 
     var memBox = el('div', 'dash-gsc dash-members'); root.appendChild(memBox); loadMembers(memBox, s.days);
+    var newsBox = el('div', 'dash-gsc'); root.appendChild(newsBox); loadNews(newsBox);
 
     var c = card('Visits per day');
     var leg = el('div', 'dash-legend');
