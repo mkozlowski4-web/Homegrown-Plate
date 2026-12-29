@@ -8,6 +8,7 @@ import { searchStats, saveSearchToken, forgetSearchToken } from './gsc.mjs';
 import { paymentsOn, isMember, startCheckout, billingPortal, cancelOnDelete, webhook } from './billing.mjs';
 import { redeem, listCodes, createCode, setCodeActive } from './codes.mjs';
 import { memberStats } from './members.mjs';
+import { saveSearchHistory } from './search-history.mjs';
 import { googleOn, googleStart, googleCallback } from './google.mjs';
 
 const SESSION_DAYS = 30;
@@ -384,5 +385,9 @@ export default {
       try { return await api(request, env, url, ctx); } catch (e) { console.error('api error', e && e.message); return fail(500, 'Something went wrong. Please try again.'); }
     }
     return env.ASSETS.fetch(request);
+  },
+  /* Every 15 minutes (wrangler.jsonc). Most runs find nothing to do. */
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(saveSearchHistory(env).catch((e) => console.error('search history', e && e.message)));
   },
 };

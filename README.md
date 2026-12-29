@@ -144,6 +144,12 @@ Optional: variable `GSC_SITE` if the property isn't `sc-domain:homegrownplate.co
 
 Google's data runs about two days behind, and a new site can show nothing for a few weeks.
 
+### Saved search figures for the weekly reports
+
+A cron trigger saves Search Console figures for homegrownplate.co.uk and pubtally.co.uk to D1 once a day (`src/worker/search-history.mjs`, tables `gsc_days` and `gsc_status` from `migrations/0008_search_history.sql`), and fills in older weeks when first set up. It uses the same dashboard connection, which must be the Google account that owns both sites. The weekly report tasks read these tables with SELECT, instead of Windsor.ai. If figures stop, look at `gsc_status.error`; usually Google Search needs connecting again on `/admin/`.
+
+Average position over several days or rows: `SUM(position * impressions) / SUM(impressions)`. Google hides rare searches, so the `query` rows add up to less than `total`.
+
 ## Planting dates and succession sowing (My Garden)
 Each crop in My Garden can have any number of planting dates (`hp-garden-plantings` in localStorage, synced with accounts as `plantings`): `{ k, id, d: 'YYYY-MM-DD', w }` where `w` is `i` (sown indoors), `o` (sown outside) or `p` (planted out). Adding the same crop more than once is how succession sowing works. The crop limits count different crops, not plantings, so extra sowings of a crop are free on every plan.
 

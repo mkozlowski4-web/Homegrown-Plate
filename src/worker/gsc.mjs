@@ -56,6 +56,12 @@ async function ownerAccess(env, refresh) {
   ownerCache = { token: j.access_token, exp: now + (j.expires_in || 3600) };
   return ownerCache.token;
 }
+/* A Google access token from the owner's connection, or null if there is none (used by search-history.mjs). */
+export async function searchToken(env) {
+  const refresh = await ownerRefresh(env);
+  if (refresh && refresh.invalid) throw Object.assign(new Error('token'), { kind: 'token' });
+  return refresh ? ownerAccess(env, refresh) : null;
+}
 async function clearSearchCache() {
   const cache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
   if (!cache) return;
