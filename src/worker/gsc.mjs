@@ -21,11 +21,26 @@ async function aesKey(env) {
   const raw = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('gsc-refresh:' + env.GOOGLE_CLIENT_SECRET));
   return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
 }
-export async function saveSearchToken(env, refresh, access, expiresIn) {
+/* Small secrets in the settings table, always encrypted. Also used for the Bing key (bing.mjs). */
+export async function saveSecret(env, name, value) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await aesKey(env), new TextEncoder().encode(refresh));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await aesKey(env), new TextEncoder().encode(value));
   await env.DB.prepare('INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at')
-    .bind('gsc_refresh', b64url(iv) + '.' + b64url(ct), Date.now()).run();
+    .bind(name, b64url(iv) + '.' + b64url(ct), Date.now()).run();
+}
+/* The text, null if there is none, or { invalid: true } if it can no longer be read. */
+export async function readSecret(env, name) {
+  if (!env.GOOGLE_CLIENT_SECRET) return null;
+  let row = null;
+  try { row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind(name).first(); } catch { return null; }
+  if (!row) return null;
+  try {
+    const [iv, ct] = row.value.split('.').map((p) => Uint8Array.from(atob(p.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((p.length + 3) % 4)), (c) => c.charCodeAt(0)));
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, await aesKey(env), ct));
+  } catch { return { invalid: true }; }
+}
+export async function saveSearchToken(env, refresh, access, expiresIn) {
+  await saveSecret(env, 'gsc_refresh', refresh);
   ownerCache = access ? { token: access, exp: Math.floor(Date.now() / 1000) + (expiresIn || 3600) } : { token: '', exp: 0 };
   await clearSearchCache();
 }
@@ -38,13 +53,7 @@ export async function forgetSearchToken(env) {
 }
 async function ownerRefresh(env) {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return null;
-  let row = null;
-  try { row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'gsc_refresh'").first(); } catch { return null; }
-  if (!row) return null;
-  try {
-    const [iv, ct] = row.value.split('.').map((p) => Uint8Array.from(atob(p.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((p.length + 3) % 4)), (c) => c.charCodeAt(0)));
-    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, await aesKey(env), ct));
-  } catch { return { invalid: true }; }
+  return readSecret(env, 'gsc_refresh');
 }
 async function ownerAccess(env, refresh) {
   const now = Math.floor(Date.now() / 1000);

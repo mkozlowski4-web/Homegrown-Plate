@@ -150,6 +150,8 @@ A cron trigger saves Search Console figures for homegrownplate.co.uk and pubtall
 
 Average position over several days or rows: `SUM(position * impressions) / SUM(impressions)`. Google hides rare searches, so the `query` rows add up to less than `total`.
 
+**Bing** (`src/worker/bing.mjs`): the owner pastes a Bing Webmaster Tools API key into the "Bing search" box on `/admin/`; it is checked with Bing and stored encrypted (`settings`, key `bing_key`). Figures go into the same tables with `site = 'bing:homegrownplate.co.uk'` and `'bing:pubtally.co.uk'`: `total` by day (no position), `query` and `page` by week. `gsc_status.sitemaps` holds Bing's newest crawl figures (such as `InIndex`) for those rows.
+
 ## Planting dates and succession sowing (My Garden)
 Each crop in My Garden can have any number of planting dates (`hp-garden-plantings` in localStorage, synced with accounts as `plantings`): `{ k, id, d: 'YYYY-MM-DD', w }` where `w` is `i` (sown indoors), `o` (sown outside) or `p` (planted out). Adding the same crop more than once is how succession sowing works. The crop limits count different crops, not plantings, so extra sowings of a crop are free on every plan.
 

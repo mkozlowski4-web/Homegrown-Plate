@@ -9,6 +9,7 @@ import { paymentsOn, isMember, startCheckout, billingPortal, cancelOnDelete, web
 import { redeem, listCodes, createCode, setCodeActive } from './codes.mjs';
 import { memberStats } from './members.mjs';
 import { saveSearchHistory } from './search-history.mjs';
+import { connectBing, forgetBing, bingStatus } from './bing.mjs';
 import { googleOn, googleStart, googleCallback } from './google.mjs';
 
 const SESSION_DAYS = 30;
@@ -329,6 +330,16 @@ async function api(request, env, url, ctx) {
     if (!user.is_admin) return fail(404, 'Not found.');
     const r = await env.DB.prepare('SELECT email, news_at AS since FROM users WHERE news_at IS NOT NULL ORDER BY news_at DESC').all();
     return json({ list: r.results || [] });
+  }
+  if (path === '/api/admin/bing') {
+    if (!user.is_admin) return fail(404, 'Not found.');
+    if (method === 'GET') return json(await bingStatus(env));
+    if (method === 'POST') {
+      const { body, error } = await readJson(request); if (error) return error;
+      if (body.off === true) { await forgetBing(env); return json({ ok: true }); }
+      const r = await connectBing(env, body.key);
+      return r.error ? fail(r.status, r.error) : json(r.body);
+    }
   }
   if (path === '/api/admin/members' && method === 'GET') {
     if (!user.is_admin) return fail(404, 'Not found.');

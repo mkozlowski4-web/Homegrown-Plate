@@ -174,6 +174,32 @@
     failed: 'Connecting to Google did not work. Please try again.',
     off: 'Google sign-in is not set up, so Search Console cannot be connected this way.'
   };
+  /* ---- Bing (figures are saved once a day by the server) ---- */
+  var loadBing = function (box) {
+    var c = card('Bing search', 'How your sites do in Bing, which also feeds DuckDuckGo, Ecosia and Copilot.'); box.appendChild(c);
+    var post = function (body) { return fetch('/api/admin/bing', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); }); };
+    var again = function () { box.textContent = ''; loadBing(box); };
+    fetch('/api/admin/bing', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (g) {
+      if (!g) { c.appendChild(el('p', 'muted', 'Could not load this. Please try again in a moment.')); return; }
+      if (g.connected) {
+        if (!g.sites.length) c.appendChild(el('p', 'dash-ok', 'Connected. The first figures should be here within the hour.'));
+        else c.appendChild(plainTable(['Site', 'Clicks, last 28 days', 'Impressions', 'Status'], g.sites.map(function (s) { return [s.site, fmt(s.clicks), fmt(s.impressions), s.error ? 'Problem: ' + s.error : 'Saved ' + dayText(s.savedAt)]; })));
+        var off = el('button', 'linkish small-note', 'Remove the Bing key'); off.type = 'button';
+        off.addEventListener('click', function () { if (confirm('Remove the Bing key? Figures already saved are kept.')) post({ off: true }).then(again); });
+        var p = el('p', 'muted'); p.appendChild(off); c.appendChild(p);
+        return;
+      }
+      c.appendChild(el('p', '', 'Not connected yet. Paste your API key from Bing Webmaster Tools (Settings, API access, API key).'));
+      var f = el('form', 'code-form'), lab = el('label', '', 'Bing API key'), row = el('div', 'code-row'), inp = el('input'), b = el('button', 'chip', 'Connect Bing'), msg = el('p', 'acct-error');
+      lab.htmlFor = inp.id = 'bingKey'; inp.type = 'password'; inp.autocomplete = 'off'; inp.maxLength = 64; b.type = 'submit'; msg.setAttribute('role', 'alert');
+      row.appendChild(inp); row.appendChild(b); f.appendChild(lab); f.appendChild(row); f.appendChild(msg); c.appendChild(f);
+      f.addEventListener('submit', function (e) {
+        e.preventDefault(); msg.textContent = ''; b.disabled = true;
+        post({ key: inp.value }).then(function (r) { if (r.ok) { inp.value = ''; again(); return; } b.disabled = false; msg.textContent = r.body.error || 'Something went wrong. Please try again.'; })
+          .catch(function () { b.disabled = false; msg.textContent = 'Something went wrong. Please check your connection and try again.'; });
+      });
+    });
+  };
   var loadSearch = function (box, d) {
     var c = card('Google search', 'Where your site appears in Google results, from Search Console. It runs about two days behind.'); box.appendChild(c);
     if (gscMsgs[gscResult]) { c.appendChild(el('p', gscResult === 'connected' ? 'dash-ok' : 'acct-error', gscMsgs[gscResult])); gscResult = ''; }
@@ -293,6 +319,7 @@
     r4.appendChild(bars(s.filtered, function (r) { return FILTER_NAMES[r.name] || r.name; }, 'n', 'Nothing filtered yet.')); grid.appendChild(r4);
     root.appendChild(grid);
     var gscBox = el('div', 'dash-gsc'); root.appendChild(gscBox); loadSearch(gscBox, s.days);
+    var bingBox = el('div', 'dash-gsc'); root.appendChild(bingBox); loadBing(bingBox);
     root.appendChild(el('p', 'muted small-note', 'Dates use UK time. Visitors who have Do Not Track or Global Privacy Control switched on are not counted, and no filter is perfect: a bot that behaves exactly like a person can still get through.'));
   };
 
