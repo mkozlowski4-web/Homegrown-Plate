@@ -941,6 +941,7 @@ ${wkSections()}
       </div>
       <p class="g-month-lock" id="gMonthLock" role="status" hidden>Looking ahead to other months comes with a free account, and your garden is then saved on every device. <a href="/account/#create">Create a free account</a></p>
       <p class="g-today-row"><button type="button" class="link-btn" id="gToday" hidden>Back to this month</button></p>
+      <p><a href="/my-year-plan/">See your year plan</a></p>
       <p class="muted small-note">Tick jobs off as you go. Dates follow typical conditions for your area, so go by your weather and how the plants look too.</p>
     </section>
     <section class="g-section" aria-labelledby="gRecipeTitle">
@@ -1525,6 +1526,7 @@ const PRINT_SHEETS = [
   ] },
 ];
 const PRINT_PDF = '/downloads/uk-sowing-calendar-homegrown-plate.pdf';
+const PLAN_YEAR = 2027; /* year in the year plan page's text; the page itself moves to the next year each October */
 const PRINT_PIN = '/downloads/uk-sowing-calendar-pin.png';
 
 function buildPrintable() {
@@ -1561,6 +1563,13 @@ function buildPrintable() {
 <p class="lead">A free two-page calendar for 2027 of when to sow, plant out and harvest ${cropCount} of the most popular vegetables, salads, herbs and fruit in the UK. Print it, stick it in the shed or on the fridge, and tick off what you are growing.</p>
 <p class="ps-actions"><a class="btn" href="${PRINT_PDF}" download>Download the PDF (A4)</a> <button type="button" class="btn ps-ghost" data-print>Print this page</button></p>
 <p class="muted small-note">The PDF is two A4 pages in landscape. To save paper, print in black and white: the bars stay in the same order (sow indoors on top, harvest at the bottom).</p>
+<section class="yp-offer" aria-labelledby="ypOffer">
+  <h2 id="ypOffer">Want one with just your crops?</h2>
+  <p>Pick what you&rsquo;re growing and we&rsquo;ll make a plan for your garden, with dates for your area.</p>
+  <div class="yp-offer-months" aria-hidden="true"><div><strong>Feb</strong>Sow onions, tomatoes</div><div><strong>Mar</strong>Plant potatoes, onions</div><div><strong>Apr</strong>Sow carrots, courgettes</div></div>
+  <a class="btn" href="/my-year-plan/">Make my own plan</a>
+  <p class="muted small-note">Free to try. Takes about a minute.</p>
+</section>
 <h2>How to use it</h2>
 <p>Each row is a crop and each column is a month. A blue bar means sow seeds indoors, on a windowsill or in a greenhouse. A green bar means sow seeds outside, or plant out young plants. An orange bar means you can usually pick it that month.</p>
 <p>The dates suit most of England and Wales. If you are further north, start a little later. Further south, you can start a little earlier. For all ${PLANTS.length} crops, and dates adjusted for your postcode, use the <a href="/calendar/">full planting calendar</a>, or see <a href="/what-to-sow/">what to sow this month</a>.</p>
@@ -1578,6 +1587,56 @@ ${PRINT_SHEETS.map(sheet).join('\n')}
     title: 'Free printable UK sowing calendar 2027 (A4 PDF)',
     description: `Free printable UK sowing calendar for 2027: when to sow, plant out and harvest ${cropCount} popular vegetables, salads, herbs and fruit, month by month. Two A4 pages.`,
     crumbs: [['Home', '/'], ['Planting Calendar', '/calendar/'], ['Printable calendar', '/printable-sowing-calendar/']],
+  });
+}
+
+/* My year plan: pick crops, see this month's jobs, and (members) print the whole year. Filled in by year-plan.js. */
+function buildYearPlan() {
+  const body = `
+<h1 id="ypTitle">What are you growing in ${PLAN_YEAR}?</h1>
+<p class="lead" id="ypLead">Pick your crops and get a month-by-month growing plan, with dates for your part of the UK.</p>
+<noscript><p class="empty">The year plan needs JavaScript. You can still print the <a href="/printable-sowing-calendar/">free sowing calendar</a>.</p></noscript>
+<div id="yearPlan" class="yp" data-src="/assets/garden-data.json?v=${gardenData().ver}" hidden>
+  <div class="g-setup"><span class="g-setup-text" id="ypArea">Dates for central England</span><button type="button" class="link-btn g-setup-change" id="ypChange" data-open-prefs aria-label="Change your area">Change</button></div>
+  <section id="ypPick" hidden>
+    <label class="yp-label" for="ypSearch">Find a crop</label>
+    <input type="search" id="ypSearch" placeholder="Search ${PLANTS.length} crops, for example beetroot" autocomplete="off">
+    <div class="yp-bar"><h2 id="ypGridTitle">Popular crops</h2><span class="muted" id="ypCount" aria-live="polite"></span></div>
+    <div class="yp-grid" id="ypGrid" role="group" aria-labelledby="ypGridTitle"></div>
+    <p class="yp-note" id="ypNote" role="status" hidden></p>
+    <button type="button" class="btn yp-wide" id="ypGo">See my plan</button>
+    <p class="muted small-note" id="ypNeed">You&rsquo;ll need a free account, so we can save your crops. Already have one? You can sign in on the next page.</p>
+  </section>
+  <section id="ypPlan" hidden>
+    <p class="yp-edit"><button type="button" class="link-btn" id="ypEdit">Change my crops</button></p>
+    <div id="ypMember" hidden>
+      <button type="button" class="btn yp-wide" id="ypPrint">Print my plan</button>
+      <p class="muted small-note" id="ypPrintNote"></p>
+      <div class="yp-paper" id="ypPaper"></div>
+    </div>
+    <section class="g-section" id="ypFirst" aria-labelledby="ypMonth">
+      <h2 id="ypMonth"></h2>
+      <ul class="g-jobs" id="ypJobs"></ul>
+      <p class="muted" id="ypJobsNone" hidden>Nothing to do for your crops this month.</p>
+    </section>
+    <section class="yp-join" id="ypFree" aria-labelledby="ypJoinTitle" hidden>
+      <h2 id="ypJoinTitle">Print your whole year on one page</h2>
+      <div class="yp-mini" id="ypMini" aria-hidden="true"></div>
+      <p>What to sow, plant and harvest for your crops, month by month, ready for the shed or the fridge. Members also get:</p>
+      <ul><li>As many crops as you like</li><li>The best days for this week&rsquo;s jobs, picked from your local forecast</li></ul>
+      <button type="button" class="btn yp-wide" id="ypJoin">Join for ${MEMBER_PRICE}</button>
+      <p class="acct-error" id="ypJoinErr" role="alert"></p>
+      <p class="small-note">Renews each year. Cancel any time and keep it until the end of the year you&rsquo;ve paid for. <a href="/membership/">More about membership</a></p>
+      <p class="small-note">Not ready to join? You can still look up each month&rsquo;s jobs in <a href="/my-garden/">My Garden</a> for free.</p>
+    </section>
+    <div class="yp-list-wrap"><h2>The whole year</h2><div class="yp-list" id="ypList"></div></div>
+  </section>
+</div>
+<script src="/assets/year-plan.js?v=${assetVersion['year-plan.js']}" defer></script>`;
+  addPage({
+    path: '/my-year-plan/', section: 'garden', body, title: `Make your own UK growing plan for ${PLAN_YEAR}`,
+    description: 'Pick the crops you grow and get a month-by-month plan of what to sow, plant and harvest, with dates for your part of the UK. Free to try.',
+    crumbs: [['Home', '/'], ['My Garden', '/my-garden/'], ['Year plan', '/my-year-plan/']],
   });
 }
 
@@ -2226,11 +2285,12 @@ function buildMembership() {
     ['Crops in My Garden', 'Up to 5', 'Up to 8', '<strong>As many as you like</strong>'],
     ['Jobs for your own crops and area', 'This month', 'Any month, so you can plan ahead', 'Any month, so you can plan ahead'],
     ['Your garden on every device', no, yes, yes],
+    ['Your year plan: what to sow, plant and harvest for your crops, on one page to print', no, no, yes],
     ['Week-ahead plan: jobs for your crops with the forecast for your area and the best day for each one', no, no, yes],
   ];
   const body = `
 <h1>Membership</h1>
-<p class="lead">Everything on Homegrown Plate is free to read, and My Garden shows this month&rsquo;s jobs for your own crops. A free account lets you plan ahead month by month and keeps your garden on every device. Membership adds a plan for the week ahead, built around the weather, and room for every crop you grow.</p>
+<p class="lead">Everything on Homegrown Plate is free to read, and My Garden shows this month&rsquo;s jobs for your own crops. A free account lets you plan ahead month by month and keeps your garden on every device. Membership adds a year plan to print, a plan for the week ahead, built around the weather, and room for every crop you grow.</p>
 <div class="mem-actions card" data-member-actions data-price="${MEMBER_PRICE}" aria-live="polite"><p class="muted">Loading&hellip;</p></div>
 <div class="table-wrap"><table class="mem-table">
   <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">No account</th><th scope="col">Free account</th><th scope="col">Member<br><span class="mem-price">${MEMBER_PRICE}</span></th></tr></thead>
@@ -2240,6 +2300,8 @@ ${rows.map((r) => `    <tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2
 </table></div>
 <h2>The week-ahead plan</h2>
 <p>Each week, members get one list of jobs: what to sow, plant, harvest and look after for the crops in their garden, plus the general jobs for the time of year. Next to each job are the days in the coming week when the weather suits it, for example the driest, calmest days for planting out, or a wet day for sowing indoors. It warns you when frost, strong wind or heavy rain is on the way, and tells you when the rain will do your watering for you.</p>
+<h2>Your year plan</h2>
+<p>Print what to sow, plant and harvest for your own crops, month by month, with dates for your area. It fits on one A4 page for most gardens, ready for the shed or the fridge. <a href="/my-year-plan/">Try it with your crops</a>.</p>
 <h2>How membership works</h2>
 <ul>
   <li>Membership costs ${MEMBER_PRICE} and renews each year. You can cancel any time from <a href="/account/">your account</a>, and you stay a member until the end of the year you paid for.</li>
@@ -2250,7 +2312,7 @@ ${rows.map((r) => `    <tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2
 </ul>`;
   addPage({
     path: '/membership/', section: 'account', body, title: 'Membership: free and member features',
-    description: `What you get with no account, a free account and membership (${MEMBER_PRICE}): crop limits, monthly plans for your garden and a week-ahead plan with the weather forecast.`,
+    description: `What you get with no account, a free account and membership (${MEMBER_PRICE}): crop limits, monthly plans for your garden, a year plan to print and a week-ahead plan with the weather forecast.`,
     crumbs: [['Home', '/'], ['Membership', '/membership/']],
   });
 }
@@ -2264,6 +2326,7 @@ function buildAccount() {
 <noscript><p class="empty">Accounts need JavaScript. You can still use the whole site without one.</p></noscript>
 <div id="acct" hidden>
   <section id="acctOut">
+    <p class="yp-note" data-next-note hidden>Nearly there. Create a free account, or sign in, and we&rsquo;ll take you to your growing plan.</p>
     <p class="lead">Save your garden to a free account and it follows you: the same crops, ticked-off jobs and area on your phone, tablet and computer, even after you clear your browser. You do not need an account to use the site.</p>
     <div class="acct-google" data-google hidden>
       <a class="btn-google" href="/api/auth/google">Continue with Google</a>
@@ -2565,7 +2628,7 @@ validate();
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(join(DIST, 'assets'), { recursive: true });
 
-for (const f of ['style.css', 'site.js', 'theme.js', 'admin.js', 'weekend.js', 'cook.js']) {
+for (const f of ['style.css', 'site.js', 'theme.js', 'admin.js', 'weekend.js', 'year-plan.js', 'cook.js']) {
   const buf = readFileSync(join(ROOT, 'src/assets', f));
   assetVersion[f] = createHash('sha1').update(buf).digest('hex').slice(0, 8);
   writeFileSync(join(DIST, 'assets', f), buf);
@@ -2596,6 +2659,7 @@ buildAdmin();
 buildMyGarden();
 buildCalendar();
 buildPrintable();
+buildYearPlan();
 buildGuides();
 buildArticles();
 build404();

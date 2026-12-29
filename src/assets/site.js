@@ -136,6 +136,8 @@
     clear.addEventListener('click', function () { msg.textContent = origMsg; Region.set(null); });
   });
 
+  window.hpRegion = Region; /* for year-plan.js */
+
   /* ---- Header: "your area and garden" badge and panel, shared by every page ---- */
   var Size = {
     get: function () { try { return localStorage.getItem('hp-size') || ''; } catch (e) { return ''; } },
@@ -1375,7 +1377,7 @@
     var ls = null; try { ls = window.localStorage; } catch (e) { ls = null; }
     var rawSet = ls ? ls.setItem.bind(ls) : function () {}, rawRemove = ls ? ls.removeItem.bind(ls) : function () {};
     var signedIn = function () { try { return ls && ls.getItem(FLAG) === '1'; } catch (e) { return false; } };
-    var quiet = false, timer = null;
+    var quiet = false, timer = null, pulled = null, reloading = false;
 
     var api = function (method, path, body) {
       var opts = { method: method, credentials: 'same-origin', headers: {} };
@@ -1444,7 +1446,7 @@
     var reloadOnce = function () {
       var n = 0; try { n = Number(sessionStorage.getItem('hp-sync-reloads') || 0); } catch (e) { n = 9; }
       if (n >= 2) return; try { sessionStorage.setItem('hp-sync-reloads', String(n + 1)); } catch (e) { return; }
-      location.reload();
+      reloading = true; location.reload();
     };
     /* On every page load while signed in: the account is the source of truth. */
     var pull = function () {
@@ -1458,8 +1460,10 @@
         return r.body.data;
       }).catch(function () { return null; });
     };
-    return { api: api, setPlan: setPlan, collect: collect, apply: apply, merge: merge, same: same, push: push, pull: pull, signedIn: signedIn, setIn: setIn, setOut: setOut, quiet: function (v) { quiet = v; } };
+    return { api: api, setPlan: setPlan, collect: collect, apply: apply, merge: merge, same: same, push: push, pull: pull, ready: function () { return pulled || (pulled = pull()); }, reloading: function () { return reloading; }, signedIn: signedIn, setIn: setIn, setOut: setOut, quiet: function (v) { quiet = v; } };
   })();
+
+  window.hpAcct = Acct; /* for year-plan.js */
 
   (function accountUi() {
     var signedIn = Acct.signedIn();
@@ -1467,14 +1471,18 @@
     var prompt = $('[data-acct-prompt]'), saved = $('[data-acct-saved]');
     if (prompt) prompt.hidden = signedIn || !loadGarden().length;
     if (saved) saved.hidden = !signedIn;
-    if (signedIn) Acct.pull();
+    if (signedIn) Acct.ready();
     $$('.acct-dot').forEach(function (d) { d.hidden = !signedIn; });
     $$('.acct-link').forEach(function (l) { l.title = signedIn ? 'Account (signed in)' : 'Account'; });
 
     var root = $('#acct'); if (!root) return;
     root.hidden = false;
     var out = $('#acctOut'), inn = $('#acctIn');
+    /* Sent here from the year plan page: go back there once signed in (it then adds the crops they picked) */
+    var toPlan = function () { try { return sessionStorage.getItem('hp-next') === 'plan'; } catch (e) { return false; } };
+    var nextNote = $('[data-next-note]'); if (nextNote && !signedIn) nextNote.hidden = !toPlan();
     var show = function (inState, email) {
+      if (inState && toPlan()) { try { sessionStorage.removeItem('hp-next'); } catch (e) { /* ignore */ } location.replace('/my-year-plan/'); return; }
       out.hidden = inState; inn.hidden = !inState; if (email) $('#acctEmail').textContent = email;
       if (inState && window.hpMemberUi) window.hpMemberUi();
       var adminLink = $('[data-admin-link]'); if (adminLink) adminLink.hidden = true;
@@ -1530,7 +1538,7 @@
       if (pass.length < 10) { err.textContent = 'Use at least 10 characters for your password.'; busy(fUp, false); return; }
       Acct.api('POST', '/api/signup', { email: $('#upEmail').value, password: pass, data: Acct.collect() }).then(function (r) {
         if (!r.ok) { err.textContent = nice(r); busy(fUp, false); return; }
-        $('#upPass').value = ''; Acct.setIn(); Acct.setPlan(r.body.user); show(true, r.body.user.email); busy(fUp, false); if (window.hpTrack) window.hpTrack('signup');
+        $('#upPass').value = ''; Acct.setIn(); Acct.setPlan(r.body.user); if (window.hpTrack) window.hpTrack('signup'); show(true, r.body.user.email); busy(fUp, false);
       }).catch(function () { err.textContent = nice(); busy(fUp, false); });
     });
     $('#acctOutBtn').addEventListener('click', function () {
@@ -1620,7 +1628,7 @@
         var price = boxes[0].getAttribute('data-price');
         draw(function (box) {
           var err = mk('p', 'acct-error'); err.setAttribute('role', 'alert');
-          if (justRedeemed) box.appendChild(mk('p', 'mem-welcome', 'Code accepted: ' + justRedeemed.days + (justRedeemed.days === 1 ? ' day' : ' days') + ' of member access. Enjoy the week-ahead plan and unlimited crops.'));
+          if (justRedeemed) box.appendChild(mk('p', 'mem-welcome', 'Code accepted: ' + justRedeemed.days + (justRedeemed.days === 1 ? ' day' : ' days') + ' of member access. Enjoy the week-ahead plan, your year plan to print and unlimited crops.'));
           if (u && u.plan === 'member') {
             if (welcome) box.appendChild(mk('p', 'mem-welcome', 'Welcome, you are now a member. Thank you for supporting Homegrown Plate.'));
             var line = u.gift ? 'You have a free membership.'
@@ -1630,6 +1638,7 @@
             if (u.paying && !u.renews && u.codeUntil) line += ' Your code then carries it on until ' + fmt(u.codeUntil) + '.';
             box.appendChild(mk('p', null, line));
             var p = mk('p'); var a = mk('a', 'btn-small', 'Your week ahead'); a.href = '/this-weekend/'; p.appendChild(a);
+            var yp = mk('a', 'btn-small', 'Print my year plan'); yp.href = '/my-year-plan/'; p.appendChild(document.createTextNode(' ')); p.appendChild(yp);
             if (u.billing && on) { p.appendChild(document.createTextNode(' ')); p.appendChild(button(box, 'Manage membership', 'chip', '/api/billing')); }
             box.appendChild(p);
             if (u.billing && on) box.appendChild(mk('p', 'muted small-note', 'Cancel, change your card or download receipts on the secure Stripe page.'));
@@ -1645,8 +1654,8 @@
           } else if (!on) {
             box.appendChild(mk('p', null, 'Membership opens soon. Your free account keeps working as it does now.'));
           } else {
-            if (u.paidUntil) box.appendChild(mk('p', null, 'Your membership ended on ' + fmt(u.paidUntil) + '. Join again to carry on with the week-ahead plan and unlimited crops.'));
-            else box.appendChild(mk('p', null, 'You are on a free account. Become a member for unlimited crops and a week-ahead plan with the weather forecast.'));
+            if (u.paidUntil) box.appendChild(mk('p', null, 'Your membership ended on ' + fmt(u.paidUntil) + '. Join again to carry on with the week-ahead plan, your year plan to print and unlimited crops.'));
+            else box.appendChild(mk('p', null, 'You are on a free account. Become a member for unlimited crops, your whole year on one page to print, and a week-ahead plan with the weather forecast.'));
             box.appendChild(button(box, (u.paidUntil ? 'Join again' : 'Become a member') + (price ? ', ' + price : ''), 'btn', '/api/checkout'));
           }
           box.appendChild(err);

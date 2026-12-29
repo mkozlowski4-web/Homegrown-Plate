@@ -1633,3 +1633,69 @@ html[data-kids] .start-link { display: none; }
   .book-cover .bc-title { font-size: 1.02rem; }
 }
 html[data-kids] .book-banner { display: none; }
+
+/* ===== My year plan (/my-year-plan/) and its offer on the printable calendar page ===== */
+.yp-offer, .yp-join { background: #fff; border: 1px solid #cfe0d5; border-radius: 16px; padding: 20px; margin: 24px 0; max-width: 620px; display: grid; gap: 14px; }
+.yp-offer h2, .yp-join h2 { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+.yp-offer p, .yp-join p, .yp-join ul { margin: 0; }
+.yp-offer .btn, .yp-wide { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; margin: 0; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+main .yp-offer a.btn { color: #fff; }
+.yp-wide:disabled { opacity: .5; cursor: default; }
+.yp-offer-months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.yp-offer-months div { background: var(--tint); border-radius: 10px; padding: 10px; font-size: .84rem; line-height: 1.35; }
+.yp-offer-months strong { display: block; color: var(--green); font-size: .9rem; }
+.yp { max-width: 760px; }
+.yp-label { font-weight: 600; }
+.yp-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 20px 0 10px; }
+.yp-bar h2 { margin: 0; font-family: inherit; font-size: 1.05rem; font-weight: 600; letter-spacing: 0; }
+.yp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.yp-crop { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: .95rem; font-weight: 500; line-height: 1.25; cursor: pointer; }
+.yp-crop input { width: 20px; height: 20px; margin: 0; accent-color: var(--green); flex: none; }
+.yp-crop.is-on { background: var(--tint); border-color: var(--green); }
+.yp-crop.is-full { color: var(--muted); cursor: default; }
+.yp-none { grid-column: 1 / -1; margin: 0; }
+.yp-note { background: var(--tint); border-radius: 12px; padding: 12px 14px; margin: 0 0 16px; }
+.yp-edit { margin: -6px 0 14px; }
+.yp-edit .link-btn { min-height: 44px; }
+#ypMember { margin-bottom: 28px; }
+.yp-join { background: var(--tint); border-color: transparent; }
+#ypJoinErr:empty { display: none; }
+[data-member-actions] .btn-small, [data-member-actions] p .chip { margin: 0 4px 8px 0; }
+.yp-mini { background: #fff; border-radius: 8px; padding: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px; }
+.yp-mini-m { border-top: 3px solid var(--green); padding-top: 5px; min-height: 52px; font-size: .78rem; font-weight: 600; line-height: 1.2; }
+.yp-mini-m i { display: block; height: 5px; border-radius: 3px; margin-top: 5px; }
+i.yp-ind { background: #8ecae6; } i.yp-out { background: #52b788; } i.yp-har { background: #f4a261; }
+.yp-list-wrap { display: none; }
+body.yp-printable .yp-list-wrap { display: block; }
+.yp-list-wrap h2 { margin: 0 0 10px; }
+.yp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.yp-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; line-height: 1.4; }
+.yp-card h3 { margin: 0 0 6px; font-size: 1.2rem; }
+.yp-card p { margin: 0; }
+.yp-line { display: flex; gap: .55em; align-items: flex-start; margin-top: .4em; }
+.yp-box { display: block; flex: none; box-sizing: border-box; width: .85em; height: .85em; margin-top: .24em; border: 1.5px solid var(--ink); border-radius: 2px; }
+/* The sheet is laid out at its real printed size, then scaled down to fit the screen */
+.yp-paper { display: grid; gap: 12px; margin-top: 12px; }
+.yp-frame { overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.yp-sheet { width: 277mm; height: 188mm; box-sizing: border-box; padding: 2mm; transform-origin: 0 0; background: #fff; color: #1f2a24; font-size: 12pt; line-height: 1.32; display: flex; flex-direction: column; gap: 4mm; }
+.yp-head, .yp-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; flex: none; }
+.yp-title { font-family: var(--serif); font-size: 24pt; line-height: 1.1; }
+.yp-sub, .yp-key { font-size: 11pt; }
+.yp-key { display: flex; gap: 5mm; white-space: nowrap; }
+.yp-key span { display: inline-flex; align-items: center; gap: 1.5mm; } .yp-key .yp-box { margin: 0; }
+.yp-months { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, 1fr); gap: 3mm 5mm; }
+.yp-month { border-top: .5mm solid var(--green); padding-top: 1.5mm; }
+.yp-mname { font-family: var(--serif); font-size: 1.35em; line-height: 1.1; }
+.yp-quiet { margin-top: .4em; color: #44534b; }
+.yp-foot { font-size: 9pt; color: #44534b; }
+@page yearplan { size: A4 landscape; margin: 10mm; }
+@media print {
+  body.yp-printable .site-header, body.yp-printable .site-footer, body.yp-printable .skip, body.yp-printable main > :not(#yearPlan),
+  body.yp-printable #yearPlan > :not(#ypPlan), body.yp-printable #ypPlan > :not(#ypMember), body.yp-printable #ypMember > :not(.yp-paper) { display: none !important; }
+  body.yp-printable, body.yp-printable main, body.yp-printable .yp, body.yp-printable #ypMember { background: #fff; margin: 0; padding: 0; max-width: none; min-height: 0; }
+  body.yp-printable .yp-paper { display: block; margin: 0; }
+  body.yp-printable .yp-frame { page: yearplan; height: auto !important; border: 0; border-radius: 0; overflow: visible; break-inside: avoid; break-after: page; }
+  body.yp-printable .yp-frame:last-child { break-after: auto; }
+  body.yp-printable .yp-sheet { transform: none !important; }
+  .yp-sheet, .yp-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

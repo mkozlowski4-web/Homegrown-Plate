@@ -8,7 +8,7 @@ const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 const sha256 = async (s) => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
 
-export const EVENTS = new Set(['add_crop', 'kids_on', 'region_set', 'search', 'install', 'signup', 'tick_job']);
+export const EVENTS = new Set(['add_crop', 'kids_on', 'region_set', 'search', 'install', 'signup', 'tick_job', 'plan_start', 'plan_print']);
 
 /* Crawlers, AI agents, SEO tools, link previewers, monitors, HTTP libraries and automation frameworks. */
 const BOT_UA = /bot\b|bot[\/;_ -]|crawl|spider|slurp|scrap|headless|phantom|selenium|puppeteer|playwright|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|curl|wget|python|requests|httpclient|http-client|okhttp|axios|node-fetch|undici|go-http|java\/|libwww|\bphp\b|ruby|perl|scrapy|postman|insomnia|gptbot|chatgpt|oai-|claude|anthropic|perplexity|bytespider|ccbot|amazonbot|applebot|facebookexternalhit|facebot|meta-external|twitterbot|linkedinbot|whatsapp|telegram|discord|slack|embedly|preview|google-extended|googleother|adsbot|mediapartners|yandex|baidu|duckduck|semrush|ahrefs|mj12|dotbot|petalbot|screaming|sistrix|archive\.org|wayback|ia_archiver|cohere|diffbot|omgili|imagesift|dataforseo|seokicks|blexbot|feedfetcher|feedly|netcraft|nutch|heritrix|\bdataprovider|\bgrapeshot|\bcensys|\bzgrab|masscan|nmap|nikto|sqlmap/i;
