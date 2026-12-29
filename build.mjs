@@ -2349,7 +2349,7 @@ function buildAccount() {
       ${field('upEmail', 'Email address', 'email', 'username', 'required maxlength="254"')}
       ${field('upPass', 'Choose a password', 'password', 'new-password', 'required minlength="10" maxlength="128" aria-describedby="upHelp"')}
       <p class="muted small-note" id="upHelp">At least 10 characters. A few random words works well. <strong>Keep it safe:</strong> we cannot reset a forgotten password yet.</p>
-      <p class="muted small-note">We save your email, a scrambled version of your password, and your garden. Nothing else, and we never sell it. See the <a href="/privacy/">privacy page</a>.</p>
+      <p class="muted small-note">We save your email, a scrambled version of your password, your garden and your choice about emails. Nothing else, and we never sell it. See the <a href="/privacy/">privacy page</a>.</p>
       <label class="check acct-news" for="upNews"><input type="checkbox" id="upNews"> <span>Email me growing tips and news from Homegrown Plate. You can stop these at any time.</span></label>
       <p class="acct-error" role="alert" data-error></p>
       <button class="btn-big" type="submit">Create my account</button>
