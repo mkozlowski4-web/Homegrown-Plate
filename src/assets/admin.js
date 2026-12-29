@@ -207,6 +207,47 @@
     });
   };
 
+  /* ---- Paid members (from Stripe) ---- */
+  var gbp = function (pence) { return '\u00a3' + (pence / 100).toLocaleString('en-GB', { minimumFractionDigits: pence % 100 ? 2 : 0, maximumFractionDigits: 2 }); };
+  var dayText = function (t) { return t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' }) : ''; };
+  var memberStatus = function (m) {
+    var d = dayText(m.until);
+    return { renewing: 'Renews ' + d, code: 'On a free code, first payment ' + d, ending: 'Will not renew, ends ' + d, late: 'Payment failed, Stripe is retrying', left: 'Left ' + d }[m.status] || '';
+  };
+  var plainTable = function (heads, rows, numeric) {
+    var t = el('table', 'dash-rank'), h = el('tr'); heads.forEach(function (c, i) { h.appendChild(el('th', numeric && i ? 'num' : '', c)); });
+    var th = el('thead'); th.appendChild(h); t.appendChild(th); var tb = el('tbody');
+    rows.forEach(function (r) { var tr = el('tr'); r.forEach(function (c, i) { tr.appendChild(el(i ? 'td' : 'th', numeric && i ? 'num' : '', c)); }); tb.appendChild(tr); });
+    t.appendChild(tb); var w = el('div', 'dash-rank-wrap'); w.appendChild(t); return w;
+  };
+  var loadMembers = function (box, d) {
+    var c = card('Paid members', 'People paying for membership, from Stripe. Your own account is left out.'); box.appendChild(c);
+    c.appendChild(el('p', 'muted', 'Loading...'));
+    fetch('/api/admin/members?days=' + d, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (g) {
+      c.removeChild(c.lastChild);
+      if (!g) { c.appendChild(el('p', 'muted', 'Could not load the member figures. Please try again in a moment.')); return; }
+      var tiles = el('div', 'dash-tiles'); c.appendChild(tiles);
+      if (!g.stripe) {
+        tiles.appendChild(tile('Paying members', fmt(g.members)));
+        c.appendChild(el('p', 'muted', g.reason === 'off' ? 'Payments are not set up, so there is nothing more to show.' : 'Stripe did not answer just now, so joining dates and payments are missing. Try again in a few minutes.'));
+        return;
+      }
+      tiles.appendChild(tile('Paying members', fmt(g.members), fmt(g.renewing) + ' set to renew, ' + fmt(g.ending) + ' not renewing' + (g.late ? ', ' + fmt(g.late) + ' payment failed' : '')));
+      tiles.appendChild(tile('Joined', fmt(g.joined), 'In this period'));
+      tiles.appendChild(tile('Left', fmt(g.left), 'In this period'));
+      tiles.appendChild(tile('Money taken', gbp(g.taken), gbp(g.takenPeriod) + ' in this period. After refunds, before Stripe fees'));
+      tiles.appendChild(tile('Due from renewals', gbp(g.expected), 'Over the next year, if everyone set to renew does'));
+      tiles.appendChild(tile('Saw the membership page', fmt(g.looked), 'Visitors in this period'));
+      if (g.list.length) {
+        c.appendChild(el('h3', '', 'Members'));
+        c.appendChild(plainTable(['Member', 'Joined', 'Status'], g.list.map(function (m) { return [m.email || 'Account deleted', dayText(m.joined), memberStatus(m)]; })));
+        c.appendChild(el('h3', '', 'Month by month'));
+        c.appendChild(plainTable(['Month', 'Joined', 'Left', 'Members'], g.months.map(function (m) { return [new Date(m.month + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }), fmt(m.joined), fmt(m.left), fmt(m.members)]; }), true));
+      } else c.appendChild(el('p', 'muted', 'No paid members yet.'));
+      if (g.free) c.appendChild(el('p', 'muted small-note', 'Also ' + fmt(g.free) + (g.free === 1 ? ' person has' : ' people have') + ' free member access from a code or a gift. They are not counted above.'));
+    });
+  };
+
   var lastStats = null, lastW = 0;
   var render = function (s) {
     lastStats = s; lastW = root.clientWidth;
@@ -222,6 +263,8 @@
     tiles.appendChild(tile('Bot visits filtered', fmt(s.totals.filtered), 'Not in any figure here'));
     tiles.appendChild(tile('Accounts', fmt(s.accounts.total), '+' + fmt(s.accounts.added) + ' in this period'));
     root.appendChild(tiles);
+
+    var memBox = el('div', 'dash-gsc dash-members'); root.appendChild(memBox); loadMembers(memBox, s.days);
 
     var c = card('Visits per day');
     var leg = el('div', 'dash-legend');
