@@ -4,6 +4,8 @@
      changes every day, so people cannot be followed from one day to the next.
    - Bots and scrapers are filtered out in layers (see classify) and only counted, by reason, in bot_counts. */
 
+import { periods, sumUp, byOf } from './periods.mjs';
+
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 const sha256 = async (s) => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
@@ -118,33 +120,18 @@ export async function tidyAnalytics(env) {
 
 const all = async (env, sql, ...args) => (await env.DB.prepare(sql).bind(...args).all()).results || [];
 
-export async function stats(env, daysRaw) {
-  const days = [1, 7, 30, 90, 365].includes(Number(daysRaw)) ? Number(daysRaw) : 30;
-  const from = dayOf(Date.now() - (days - 1) * 86400000), today = dayOf();
-  const [daily, pages, refs, countries, devices, events, filtered, newUsers, totalUsers] = await Promise.all([
-    all(env, "SELECT day, SUM(kind = 'view') AS views, COUNT(DISTINCT CASE WHEN kind = 'view' THEN vid END) AS visitors, SUM(kind = 'event') AS events FROM hits WHERE day >= ? GROUP BY day ORDER BY day", from),
-    all(env, "SELECT path, COUNT(*) AS views, COUNT(DISTINCT day || vid) AS visitors FROM hits WHERE kind = 'view' AND day >= ? GROUP BY path ORDER BY views DESC LIMIT 15", from),
+export async function stats(env, byRaw) {
+  const by = byOf(byRaw), today = dayOf();
+  const edge = await env.DB.prepare('SELECT MIN(day) AS first FROM hits').first();
+  const p = periods(by, today, by === 'day' ? null : edge?.first || today), from = p.from;
+  const [daily, pages, refs, countries, devices, events, filtered] = await Promise.all([
+    all(env, "SELECT day, SUM(kind = 'view') AS views, COUNT(DISTINCT CASE WHEN kind = 'view' THEN vid END) AS visitors, SUM(kind = 'event') AS events FROM hits WHERE day >= ? GROUP BY day", from),
+    all(env, "SELECT path, COUNT(*) AS views FROM hits WHERE kind = 'view' AND day >= ? GROUP BY path ORDER BY views DESC LIMIT 15", from),
     all(env, "SELECT ref AS name, COUNT(*) AS n FROM hits WHERE kind = 'view' AND ref IS NOT NULL AND day >= ? GROUP BY ref ORDER BY n DESC LIMIT 10", from),
     all(env, "SELECT country AS name, COUNT(*) AS n FROM hits WHERE kind = 'view' AND country IS NOT NULL AND day >= ? GROUP BY country ORDER BY n DESC LIMIT 10", from),
     all(env, "SELECT device AS name, COUNT(*) AS n FROM hits WHERE kind = 'view' AND day >= ? GROUP BY device ORDER BY n DESC", from),
     all(env, "SELECT name, COUNT(*) AS n, COUNT(DISTINCT day || vid) AS people FROM hits WHERE kind = 'event' AND day >= ? GROUP BY name ORDER BY n DESC", from),
     all(env, 'SELECT reason AS name, SUM(n) AS n FROM bot_counts WHERE day >= ? GROUP BY reason ORDER BY n DESC', from),
-    env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE created_at >= ?').bind(Date.now() - days * 86400000).first(),
-    env.DB.prepare('SELECT COUNT(*) AS n FROM users').first(),
   ]);
-  /* Fill days with no traffic so charts have a continuous axis. */
-  const byDay = new Map(daily.map((d) => [d.day, d]));
-  const series = [];
-  for (let i = days - 1; i >= 0; i--) {
-    const d = dayOf(Date.now() - i * 86400000), r = byDay.get(d);
-    series.push({ day: d, views: r ? r.views : 0, visitors: r ? r.visitors : 0, events: r ? r.events : 0 });
-  }
-  const sum = (k) => series.reduce((a, d) => a + (d[k] || 0), 0);
-  const t = series[series.length - 1];
-  return {
-    days, from, today,
-    totals: { views: sum('views'), visitorDays: sum('visitors'), events: sum('events'), filtered: filtered.filter((f) => f.name !== 'owner').reduce((a, f) => a + f.n, 0), today: t },
-    series, pages, refs, countries, devices, events, filtered,
-    accounts: { total: totalUsers ? totalUsers.n : 0, added: newUsers ? newUsers.n : 0 },
-  };
+  return { by, today, from: edge?.first > from ? edge.first : from, periods: sumUp(p, daily, ['views', 'visitors', 'events']), pages, refs, countries, devices, events, filtered };
 }

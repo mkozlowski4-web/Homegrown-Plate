@@ -2538,18 +2538,24 @@ ${kit(BUY.skip)}
 function buildAdmin() {
   const body = `
 <h1>Dashboard</h1>
-<p class="muted">Visits and interactions with bots and scrapers filtered out. Only the site owner can see the figures.</p>
-<div class="chip-group" role="group" aria-label="Time range">
-  <button type="button" class="chip" data-days="1" aria-pressed="false">1 day</button>
-  <button type="button" class="chip" data-days="7" aria-pressed="false">7 days</button>
-  <button type="button" class="chip" data-days="30" aria-pressed="true">30 days</button>
-  <button type="button" class="chip" data-days="90" aria-pressed="false">90 days</button>
-  <button type="button" class="chip" data-days="365" aria-pressed="false">1 year</button>
-</div>
 <noscript><p class="empty">The dashboard needs JavaScript.</p></noscript>
-<div id="dash" aria-live="polite"></div>
-<section class="card dash-card" id="codes" hidden>
-  <h2>Access codes</h2>
+<div id="dash">
+  <div class="dash-by" role="group" aria-label="Show figures by">
+    <span class="dash-by-label">Show by</span>
+    <button type="button" data-by="day" aria-pressed="true">Day</button>
+    <button type="button" data-by="week" aria-pressed="false">Week</button>
+    <button type="button" data-by="month" aria-pressed="false">Month</button>
+    <button type="button" data-by="year" aria-pressed="false">Year</button>
+  </div>
+  <div class="dash-tabs" role="tablist" aria-label="Dashboard">
+    ${[['visitors', 'Visitors'], ['accounts', 'Accounts'], ['members', 'Paying members'], ['search', 'Search']].map(([id, name], i) => `<button type="button" role="tab" id="tabbtn-${id}" data-tab="${id}" aria-controls="tab-${id}" aria-selected="${i === 0}">${name}</button>`).join('')}
+  </div>
+  <div role="tabpanel" id="tab-visitors" aria-labelledby="tabbtn-visitors"><div data-figures></div></div>
+  <div role="tabpanel" id="tab-members" aria-labelledby="tabbtn-members" hidden><div data-figures></div></div>
+  <div role="tabpanel" id="tab-search" aria-labelledby="tabbtn-search" hidden><div data-figures></div></div>
+  <div role="tabpanel" id="tab-accounts" aria-labelledby="tabbtn-accounts" hidden><div data-figures></div>
+<details class="card dash-card dash-fold" id="codes" hidden>
+  <summary><h2>Access codes</h2></summary>
   <p class="muted small-note">Give people member access for a set number of days. They enter the code on their account page, or you can send them the link. Each account can use a code once.</p>
   <form id="codeNew" class="code-new" novalidate>
     <p class="acct-field"><label for="cnDays">Days of access</label><input id="cnDays" type="number" min="1" max="730" value="30" required></p>
@@ -2561,7 +2567,9 @@ function buildAdmin() {
     <p class="acct-error" role="alert" data-error></p>
   </form>
   <div id="codeList" aria-live="polite"></div>
-</section>
+</details>
+  </div>
+</div>
 <script src="/assets/admin.js?v=${assetVersion['admin.js']}" defer></script>`;
   outFile('/admin/', layout({ path: '/admin/', section: '', body, noindex: true, title: 'Dashboard', description: 'Site analytics for the owner.' }));
 }

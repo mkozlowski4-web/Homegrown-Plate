@@ -124,7 +124,7 @@ First-party and cookieless; no third-party scripts. `src/assets/site.js` (the `t
 
 Stored per hit: day, page, rough country, device type, referring site and a visitor code (a hash of IP + browser + a random per-day salt, deleted after two days). No IP, user agent or user id is stored, so unique visitors are per day only. Raw rows are deleted after 400 days. Schema in `migrations/0002_analytics.sql`.
 
-The dashboard is `/admin/` (not in the sitemap, `noindex`); its data comes from `GET /api/admin/stats`, which returns 404 unless the signed-in account has `is_admin = 1`. To make an account the owner: `UPDATE users SET is_admin = 1 WHERE email = '...';` in D1.
+The dashboard is `/admin/` (not in the sitemap, `noindex`); it has four tabs (Visitors, Accounts, Paying members, Search), each read from its own address (`/api/admin/stats`, `accounts`, `members`, `search`) when opened. `?by=day|week|month|year` groups the figures (`src/worker/periods.mjs`: 30 days, 12 weeks, 12 months or 5 years, starting no earlier than the data). These return 404 unless the signed-in account has `is_admin = 1`. To make an account the owner: `UPDATE users SET is_admin = 1 WHERE email = '...';` in D1.
 
 ## Paid members in the dashboard
 
@@ -132,15 +132,11 @@ The dashboard is `/admin/` (not in the sitemap, `noindex`); its data comes from 
 
 ## Google ranking in the dashboard
 
-`/admin/` has a "Google search" section (average position, clicks, impressions, top searches and pages) read from the Search Console API by `src/worker/gsc.mjs`. Until it is set up it shows a "Not connected yet" panel.
+The Search tab shows clicks, impressions and average position for Google and Bing (`src/worker/search-figures.mjs`), from the figures saved each day (below).
 
-One-time setup (usual way, no keys):
+One-time Google setup:
 1. Google Cloud, in the same project as Continue with Google: enable the **Google Search Console API**.
 2. On `/admin/`, tap **Connect Google Search**, choose the Google account that owns the Search Console property and allow read-only access. Google shows an "unverified app" warning for this read-only permission because the app has not been through Google's review; as the owner, choose Advanced and continue. The refresh token is stored encrypted in the `settings` table (`migrations/0006_settings.sql`, applied 7 Nov 2026), keyed from `GOOGLE_CLIENT_SECRET`, so changing that secret means connecting again. **Disconnect Google Search** under the figures removes it and revokes it with Google.
-
-Fallback (service account): new Google Cloud accounts block service account keys by default (`iam.disableServiceAccountKeyCreation`). Where keys are allowed: create a service account and JSON key, add its email as a **Restricted** user in Search Console, and add the whole JSON as the Cloudflare secret `GOOGLE_SERVICE_ACCOUNT`. The owner connection above takes priority when both exist.
-
-Optional: variable `GSC_SITE` if the property isn't `sc-domain:homegrownplate.co.uk` (URL-prefix properties look like `https://homegrownplate.co.uk/`).
 
 Google's data runs about two days behind, and a new site can show nothing for a few weeks.
 
@@ -152,7 +148,7 @@ A cron trigger saves Search Console figures for homegrownplate.co.uk and pubtall
 
 Average position over several days or rows: `SUM(position * impressions) / SUM(impressions)`. Google hides rare searches, so the `query` rows add up to less than `total`.
 
-**Bing** (`src/worker/bing.mjs`): the owner pastes a Bing Webmaster Tools API key into the "Bing search" box on `/admin/`; it is checked with Bing and stored encrypted (`settings`, key `bing_key`). Figures go into the same tables with `site = 'bing:homegrownplate.co.uk'` and `'bing:pubtally.co.uk'`: `total` by day (no position), `query` and `page` by week. `gsc_status.sitemaps` holds Bing's newest crawl figures (such as `InIndex`) for those rows.
+**Bing** (`src/worker/bing.mjs`): the owner pastes a Bing Webmaster Tools API key into the Search tab of `/admin/`; it is checked with Bing and stored encrypted (`settings`, key `bing_key`). Figures go into the same tables with `site = 'bing:homegrownplate.co.uk'`: `total` by day (no position), `query` and `page` by week. `gsc_status.sitemaps` holds Bing's newest crawl figures (such as `InIndex`) for those rows.
 
 ## Planting dates and succession sowing (My Garden)
 Each crop in My Garden can have any number of planting dates (`hp-garden-plantings` in localStorage, synced with accounts as `plantings`): `{ k, id, d: 'YYYY-MM-DD', w }` where `w` is `i` (sown indoors), `o` (sown outside) or `p` (planted out). Adding the same crop more than once is how succession sowing works. The crop limits count different crops, not plantings, so extra sowings of a crop are free on every plan.

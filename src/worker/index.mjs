@@ -4,12 +4,13 @@
 
 import { forecast } from './weather.mjs';
 import { collect, stats, tidyAnalytics } from './analytics.mjs';
-import { searchStats, saveSearchToken, forgetSearchToken } from './gsc.mjs';
+import { saveSearchToken, forgetSearchToken } from './gsc.mjs';
+import { searchFigures } from './search-figures.mjs';
 import { paymentsOn, isMember, startCheckout, billingPortal, cancelOnDelete, webhook } from './billing.mjs';
 import { redeem, listCodes, createCode, setCodeActive } from './codes.mjs';
-import { memberStats } from './members.mjs';
+import { memberStats, accountStats } from './members.mjs';
 import { saveSearchHistory } from './search-history.mjs';
-import { connectBing, forgetBing, bingStatus } from './bing.mjs';
+import { connectBing, forgetBing } from './bing.mjs';
 import { googleOn, googleStart, googleCallback } from './google.mjs';
 
 const SESSION_DAYS = 30;
@@ -323,17 +324,15 @@ async function api(request, env, url, ctx) {
   if (!user) return fail(401, 'Please sign in.');
   if (path === '/api/admin/stats' && method === 'GET') {
     if (!user.is_admin) return fail(404, 'Not found.'); /* do not reveal that the page exists */
-    return json(await stats(env, url.searchParams.get('days')));
+    return json(await stats(env, url.searchParams.get('by')));
   }
   if (path === '/api/news' && method === 'POST') return setNews(request, user, env);
-  if (path === '/api/admin/news' && method === 'GET') {
+  if (path === '/api/admin/accounts' && method === 'GET') {
     if (!user.is_admin) return fail(404, 'Not found.');
-    const r = await env.DB.prepare('SELECT email, news_at AS since FROM users WHERE news_at IS NOT NULL ORDER BY news_at DESC').all();
-    return json({ list: r.results || [] });
+    return json(await accountStats(env, url.searchParams.get('by')));
   }
   if (path === '/api/admin/bing') {
     if (!user.is_admin) return fail(404, 'Not found.');
-    if (method === 'GET') return json(await bingStatus(env));
     if (method === 'POST') {
       const { body, error } = await readJson(request); if (error) return error;
       if (body.off === true) { await forgetBing(env); return json({ ok: true }); }
@@ -343,11 +342,11 @@ async function api(request, env, url, ctx) {
   }
   if (path === '/api/admin/members' && method === 'GET') {
     if (!user.is_admin) return fail(404, 'Not found.');
-    return json(await memberStats(env, url.searchParams.get('days')));
+    return json(await memberStats(env, url.searchParams.get('by')));
   }
   if (path === '/api/admin/search' && method === 'GET') {
     if (!user.is_admin) return fail(404, 'Not found.');
-    return json(await searchStats(env, url.searchParams.get('days')));
+    return json(await searchFigures(env, url.searchParams.get('by')));
   }
   if (path === '/api/admin/search/connect' && method === 'GET') {
     if (!user.is_admin) return fail(404, 'Not found.');

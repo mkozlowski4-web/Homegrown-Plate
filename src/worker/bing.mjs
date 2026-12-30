@@ -6,7 +6,7 @@ import { countedWrite, UPSERT } from './search-history.mjs';
 
 const API = 'https://ssl.bing.com/webmaster/api.svc/json/';
 const HOUR = 3600000, NAME = 'bing_key';
-export const BING_SITES = ['homegrownplate.co.uk', 'pubtally.co.uk'];
+const BING_SITES = ['homegrownplate.co.uk'];
 
 async function ask(key, method, siteUrl) {
   const q = new URLSearchParams({ apikey: key, ...(siteUrl ? { siteUrl } : {}) });
@@ -16,7 +16,7 @@ async function ask(key, method, siteUrl) {
   if (!res.ok) throw Object.assign(new Error('Bing answered ' + res.status), { refused: res.status === 400 || res.status === 401 || res.status === 403 });
   return res.text();
 }
-/* { 'homegrownplate.co.uk': 'https://homegrownplate.co.uk/' }: the address Bing knows each of our sites by */
+/* { 'homegrownplate.co.uk': 'https://homegrownplate.co.uk/' }: the address Bing knows the site by */
 async function sitesFor(key) {
   const out = {};
   for (const s of JSON.parse(await ask(key, 'GetUserSites')).d || []) {
@@ -33,7 +33,7 @@ export async function connectBing(env, raw) {
   if (!env.GOOGLE_CLIENT_SECRET) return { status: 503, error: 'The site cannot store the key safely yet.' };
   let sites;
   try { sites = await sitesFor(key); } catch (e) { return { status: e.refused ? 400 : 502, error: e.refused ? 'Bing did not accept that key. Please copy it again.' : 'Bing did not answer just now. Please try again in a few minutes.' }; }
-  if (!Object.keys(sites).length) return { status: 400, error: 'Bing accepted the key, but that Bing account does not have your websites in it.' };
+  if (!Object.keys(sites).length) return { status: 400, error: 'Bing accepted the key, but that Bing account does not have homegrownplate.co.uk in it.' };
   await saveSecret(env, NAME, key);
   await env.DB.prepare("DELETE FROM gsc_status WHERE site LIKE 'bing:%'").run();
   return { body: { ok: true, sites: Object.keys(sites) } };
@@ -41,16 +41,6 @@ export async function connectBing(env, raw) {
 export async function forgetBing(env) {
   await env.DB.batch([env.DB.prepare('DELETE FROM settings WHERE key = ?').bind(NAME), env.DB.prepare("DELETE FROM gsc_status WHERE site LIKE 'bing:%'")]);
 }
-export async function bingStatus(env) {
-  const row = await env.DB.prepare('SELECT updated_at FROM settings WHERE key = ?').bind(NAME).first();
-  const sites = (await env.DB.prepare("SELECT site, saved_at AS savedAt, error FROM gsc_status WHERE site LIKE 'bing:%' ORDER BY site").all()).results || [];
-  for (const s of sites) {
-    Object.assign(s, await env.DB.prepare("SELECT COALESCE(SUM(clicks), 0) AS clicks, COALESCE(SUM(impressions), 0) AS impressions FROM gsc_days WHERE site = ? AND kind = 'total' AND day >= date('now', '-28 days')").bind(s.site).first());
-    s.site = s.site.slice(5);
-  }
-  return { connected: !!row, sites };
-}
-
 const insert = (nameField, positionField) => `INSERT INTO gsc_days (site, kind, day, name, clicks, impressions, position)
   SELECT ?1, ?2, date(CAST(substr(json_extract(value, '$.Date'), 7, 13) AS INTEGER) / 1000, 'unixepoch'), ${nameField ? "COALESCE(json_extract(value, '$." + nameField + "'), '')" : "''"},
     json_extract(value, '$.Clicks'), json_extract(value, '$.Impressions'), ${positionField ? "MAX(COALESCE(json_extract(value, '$." + positionField + "'), 0), 0)" : '0'}

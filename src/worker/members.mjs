@@ -3,8 +3,8 @@
    The owner's own account is left out of every figure. */
 import { stripe, isMember } from './billing.mjs';
 import { dayOf } from './analytics.mjs';
+import { periods, sumUp, byOf } from './periods.mjs';
 
-const DAY = 86400000;
 const LIVE = new Set(['active', 'trialing', 'past_due']);
 const NEVER_STARTED = new Set(['incomplete', 'incomplete_expired']); /* checkout not finished: never a member */
 const ms = (s) => (s ? s * 1000 : null);
@@ -30,17 +30,32 @@ const statusOf = (s) => {
   return s.status === 'trialing' ? 'code' : 'renewing';
 };
 
-export async function memberStats(env, daysRaw, now = Date.now()) {
-  const days = [1, 7, 30, 90, 365].includes(Number(daysRaw)) ? Number(daysRaw) : 30;
-  const from = dayOf(now - (days - 1) * DAY);
-  const [usersRes, looked] = await Promise.all([
+/* Free and member accounts (GET /api/admin/accounts). The owner's own account is left out. */
+export async function accountStats(env, byRaw, now = Date.now()) {
+  const users = (await env.DB.prepare('SELECT email, created_at, plan, paid_until, gift_until, stripe_sub, news_at, google_sub IS NOT NULL AS google FROM users WHERE is_admin = 0').all()).results || [];
+  const by = byOf(byRaw), firstAt = users.length ? Math.min(...users.map((u) => u.created_at)) : now;
+  const p = periods(by, dayOf(now), by === 'day' ? null : dayOf(firstAt));
+  const rows = sumUp(p, users.map((u) => ({ day: dayOf(u.created_at), added: 1 })), ['added']);
+  let total = users.filter((u) => p.keyOf(dayOf(u.created_at)) < p.keys[0]).length;
+  for (const r of rows) { total += r.added; r.total = total; }
+  const members = users.filter((u) => isMember(u, now)).length;
+  return {
+    by, today: dayOf(now), from: p.from, total: users.length, members, free: users.length - members, google: users.filter((u) => u.google).length, periods: rows,
+    news: users.filter((u) => u.news_at).sort((a, b) => b.news_at - a.news_at).map((u) => ({ email: u.email, since: u.news_at })),
+  };
+}
+
+export async function memberStats(env, byRaw, now = Date.now()) {
+  const by = byOf(byRaw), today = dayOf(now);
+  const [usersRes, lookedRes] = await Promise.all([
     env.DB.prepare("SELECT email, is_admin, plan, paid_until, gift_until, stripe_customer, stripe_sub FROM users WHERE stripe_customer IS NOT NULL OR plan = 'comp' OR gift_until > ?").bind(now).all(),
-    env.DB.prepare("SELECT COUNT(DISTINCT day || vid) AS n FROM hits WHERE kind = 'view' AND path = '/membership/' AND day >= ?").bind(from).first(),
+    env.DB.prepare("SELECT day, COUNT(DISTINCT vid) AS looked FROM hits WHERE kind = 'view' AND path = '/membership/' GROUP BY day").all(),
   ]);
   const users = usersRes.results || [];
   const others = users.filter((u) => !u.is_admin);
   const paidNow = (u) => !!u.stripe_sub && isMember({ paid_until: u.paid_until }, now);
-  const base = { days, looked: looked?.n || 0, free: others.filter((u) => !paidNow(u) && isMember(u, now)).length };
+  const looked = lookedRes.results || [];
+  const base = { by, today, free: others.filter((u) => !paidNow(u) && isMember(u, now)).length };
   /* If Stripe cannot be read, the number of members is still known from the site's own records. */
   const fallback = (reason) => ({ ...base, stripe: false, reason, members: others.filter(paidNow).length });
   if (!env.STRIPE_SECRET_KEY || !env.STRIPE_PRICE) return fallback('off');
@@ -71,35 +86,22 @@ export async function memberStats(env, daysRaw, now = Date.now()) {
   const net = (rows) => rows.reduce((a, c) => a + c.amount - (c.amount_refunded || 0), 0);
 
   const live = list.filter((m) => m.status !== 'left');
-  const inPeriod = (t) => t && dayOf(t) >= from;
-  /* One row a month since the first member joined, at most the last 12. */
-  const months = [];
-  if (list.length) {
-    const first = dayOf(list[list.length - 1].joined).slice(0, 7);
-    let [y, m] = dayOf(now).slice(0, 7).split('-').map(Number);
-    for (let i = 0; i < 12; i++) {
-      const key = `${y}-${String(m).padStart(2, '0')}`;
-      if (key < first) break;
-      const mo = (t) => dayOf(t).slice(0, 7);
-      const gone = (x) => x.status === 'left' && x.until;
-      months.push({
-        month: key,
-        joined: list.filter((x) => mo(x.joined) === key).length,
-        left: list.filter((x) => gone(x) && mo(x.until) === key).length,
-        members: list.filter((x) => mo(x.joined) <= key && !(gone(x) && mo(x.until) <= key)).length,
-      });
-      if (--m === 0) { m = 12; y--; }
-    }
-  }
+  const first = [...looked.map((r) => r.day), ...list.map((m) => dayOf(m.joined))].sort()[0] || today;
+  const p = periods(by, today, by === 'day' ? null : first);
+  const gone = list.filter((m) => m.status === 'left' && m.until);
+  const rows = sumUp(p, [
+    ...looked, ...list.map((m) => ({ day: dayOf(m.joined), joined: 1 })), ...gone.map((m) => ({ day: dayOf(m.until), left: 1 })),
+    ...paid.map((c) => ({ day: dayOf(c.created * 1000), taken: c.amount - (c.amount_refunded || 0) })),
+  ], ['joined', 'left', 'taken', 'looked']);
+  /* Members at the end of each period */
+  for (const r of rows) r.members = list.filter((m) => p.keyOf(dayOf(m.joined)) <= r.key).length - gone.filter((m) => p.keyOf(dayOf(m.until)) <= r.key).length;
   return {
     ...base, stripe: true, members: live.length,
     renewing: live.filter((m) => m.status === 'renewing' || m.status === 'code').length,
     ending: live.filter((m) => m.status === 'ending').length,
     late: live.filter((m) => m.status === 'late').length,
-    joined: list.filter((m) => inPeriod(m.joined)).length,
-    left: list.filter((m) => m.status === 'left' && inPeriod(m.until)).length,
-    taken: net(paid), takenPeriod: net(paid.filter((c) => inPeriod(c.created * 1000))),
+    taken: net(paid),
     expected: live.filter((m) => m.status === 'renewing' || m.status === 'code').reduce((a, m) => a + m.yearly, 0),
-    months, list: list.slice(0, 200).map(({ yearly, ...m }) => m),
+    from: p.from, periods: rows, list: list.slice(0, 200).map(({ yearly, ...m }) => m),
   };
 }
