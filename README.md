@@ -124,7 +124,7 @@ First-party and cookieless; no third-party scripts. `src/assets/site.js` (the `t
 
 Stored per hit: day, page, rough country, device type, referring site and a visitor code (a hash of IP + browser + a random per-day salt, deleted after two days). No IP, user agent or user id is stored, so unique visitors are per day only. Raw rows are deleted after 400 days. Schema in `migrations/0002_analytics.sql`.
 
-The dashboard is `/admin/` (not in the sitemap, `noindex`); it has four tabs (Visitors, Accounts, Paying members, Search), each read from its own address (`/api/admin/stats`, `accounts`, `members`, `search`) when opened. `?by=day|week|month|year` groups the figures (`src/worker/periods.mjs`: 30 days, 12 weeks, 12 months or 5 years, starting no earlier than the data). These return 404 unless the signed-in account has `is_admin = 1`. To make an account the owner: `UPDATE users SET is_admin = 1 WHERE email = '...';` in D1.
+The dashboard is `/admin/` (not in the sitemap, `noindex`); it has four tabs (Visitors, Accounts, Paying members, Search), each read from its own address (`/api/admin/stats`, `accounts`, `members`, `search`) when opened. `?by=day|week|month|year` groups the figures (`src/worker/periods.mjs`: 30 days, 12 weeks, 12 months or 5 years, starting no earlier than the data). On Visitors, Today, Yesterday or a picked date uses `/api/admin/stats?day=YYYY-MM-DD` (`dayStats`), which lists each anonymous visit step by step, leaving out account pages and sign-ups. These return 404 unless the signed-in account has `is_admin = 1`. To make an account the owner: `UPDATE users SET is_admin = 1 WHERE email = '...';` in D1.
 
 ## Paid members in the dashboard
 

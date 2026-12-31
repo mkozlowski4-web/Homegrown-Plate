@@ -3,7 +3,7 @@
    Sessions: random tokens in an HttpOnly cookie; only a SHA-256 hash of each token is stored. */
 
 import { forecast } from './weather.mjs';
-import { collect, stats, tidyAnalytics } from './analytics.mjs';
+import { collect, stats, dayStats, tidyAnalytics } from './analytics.mjs';
 import { saveSearchToken, forgetSearchToken } from './gsc.mjs';
 import { searchFigures } from './search-figures.mjs';
 import { paymentsOn, isMember, startCheckout, billingPortal, cancelOnDelete, webhook } from './billing.mjs';
@@ -324,7 +324,7 @@ async function api(request, env, url, ctx) {
   if (!user) return fail(401, 'Please sign in.');
   if (path === '/api/admin/stats' && method === 'GET') {
     if (!user.is_admin) return fail(404, 'Not found.'); /* do not reveal that the page exists */
-    return json(await stats(env, url.searchParams.get('by')));
+    return json(await (url.searchParams.has('day') ? dayStats(env, url.searchParams.get('day')) : stats(env, url.searchParams.get('by'))));
   }
   if (path === '/api/news' && method === 'POST') return setNews(request, user, env);
   if (path === '/api/admin/accounts' && method === 'GET') {

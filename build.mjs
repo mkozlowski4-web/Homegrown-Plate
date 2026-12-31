@@ -2550,7 +2550,14 @@ function buildAdmin() {
   <div class="dash-tabs" role="tablist" aria-label="Dashboard">
     ${[['visitors', 'Visitors'], ['accounts', 'Accounts'], ['members', 'Paying members'], ['search', 'Search']].map(([id, name], i) => `<button type="button" role="tab" id="tabbtn-${id}" data-tab="${id}" aria-controls="tab-${id}" aria-selected="${i === 0}">${name}</button>`).join('')}
   </div>
-  <div role="tabpanel" id="tab-visitors" aria-labelledby="tabbtn-visitors"><div data-figures></div></div>
+  <div role="tabpanel" id="tab-visitors" aria-labelledby="tabbtn-visitors">
+    <div class="dash-day" role="group" aria-label="Which visits">
+      <button type="button" data-day="" aria-pressed="true">Overview</button>
+      <button type="button" data-day="today" aria-pressed="false">Today</button>
+      <button type="button" data-day="yesterday" aria-pressed="false">Yesterday</button>
+      <label>Pick a day <input type="date" id="dayPick"></label>
+    </div>
+    <div data-figures></div></div>
   <div role="tabpanel" id="tab-members" aria-labelledby="tabbtn-members" hidden><div data-figures></div></div>
   <div role="tabpanel" id="tab-search" aria-labelledby="tabbtn-search" hidden><div data-figures></div></div>
   <div role="tabpanel" id="tab-accounts" aria-labelledby="tabbtn-accounts" hidden><div data-figures></div>

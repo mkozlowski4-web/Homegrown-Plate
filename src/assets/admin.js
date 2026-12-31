@@ -121,7 +121,38 @@
   var regions = null; try { regions = new Intl.DisplayNames(['en-GB'], { type: 'region' }); } catch (e) { regions = null; }
   var country = function (c) { try { return (regions && regions.of(c)) || c; } catch (e) { return c; } };
   var title = function (s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; };
+  var clock = function (t) { return new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }); };
+  var many = function (n, one) { return fmt(n) + ' ' + one + (n === 1 ? '' : 's'); };
+  /* The lists under the figures; when: text saying which days they cover */
+  var lists = function (box, s, when) {
+    [['pages', 'Most viewed pages', true, null, s.pages, function (r) { return r.path; }, 'views', 'No page views yet.'],
+      ['refs', 'Where visitors came from', true, 'Websites that sent people here. Direct visits and apps that hide the source are not listed.', s.refs, function (r) { return r.name; }, 'n', 'None yet.'],
+      ['events', 'What people did', false, null, s.events, function (r) { return (EVENT_NAMES[r.name] || r.name) + ' (' + fmt(r.people) + (r.people === 1 ? ' person)' : ' people)'); }, 'n', 'Nothing yet.'],
+      ['countries', 'Countries', false, null, s.countries, function (r) { return country(r.name); }, 'n', 'No data yet.'],
+      ['devices', 'Devices', false, null, s.devices, function (r) { return title(r.name); }, 'n', 'No data yet.'],
+      ['filtered', 'Bots left out', false, 'Requests that looked automated. They are not in any figure on this page.', s.filtered, function (r) { return FILTER_NAMES[r.name] || r.name; }, 'n', 'Nothing filtered yet.']
+    ].forEach(function (b) { var f = fold(b[0], b[1], b[2], b[3]); add(f, when(), bars(b[4], b[5], b[6], b[7])); box.appendChild(f); });
+    box.appendChild(el('p', 'muted small-note', 'Visit figures are kept for about 13 months. People whose browser asks not to be tracked are not counted.'));
+  };
+  /* One day, visit by visit */
+  var oneDay = function (box, s) {
+    var isToday = s.day === s.today, when = function () { return el('p', 'dash-span', date(at(s.day), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (isToday ? ', so far' : '')); };
+    box.appendChild(when());
+    add(box, tiles([['Visitors', 'visitors'], ['Page views', 'views'], ['Interactions', 'events']].map(function (t) { return [t[0], fmt(s.now[t[1]]), (isToday ? 'Yesterday: ' : 'Day before: ') + fmt(s.before[t[1]])]; })));
+    var f = fold('eachvisit', 'Each visit', true, 'Newest first. Tap one to see what they did, in order.');
+    if (!s.visits.length) f.appendChild(el('p', 'muted', isToday ? 'No visits yet today.' : 'No visits on this day.'));
+    s.visits.forEach(function (v) {
+      var d = el('details', 'dash-visit'), steps = el('ol', 'dash-steps');
+      add(d, add(el('summary'), el('span', 'dash-visit-at', clock(v.at)), add(el('span', 'dash-visit-what'), el('strong', '', many(v.pages, 'page') + (v.actions ? ', ' + many(v.actions, 'action') : '')), el('span', 'muted', [title(v.device), v.country ? country(v.country) : '', v.ref ? 'from ' + v.ref : ''].filter(Boolean).join(', ')))));
+      v.steps.forEach(function (p) { steps.appendChild(add(el('li'), el('span', 'dash-visit-at', clock(p.at)), el('span', p.event ? 'did' : '', (p.event ? (EVENT_NAMES[p.event] || p.event) + ' on ' : '') + p.path + (p.n > 1 ? ' (' + p.n + ' times)' : '')))); });
+      add(d, steps); f.appendChild(d);
+    });
+    if (s.more) f.appendChild(el('p', 'muted small-note', 'And ' + many(s.more, 'earlier visit') + ' not listed.'));
+    f.appendChild(el('p', 'muted small-note', 'Visits are anonymous. Account pages and sign-ups are left out here so a visit cannot be matched to a person.'));
+    box.appendChild(f); lists(box, s, when);
+  };
   var visitors = function (box, s) {
+    if (s.day) { oneDay(box, s); return; }
     var v = versus(s.periods, 'visitors'), w = versus(s.periods, 'views'), e = versus(s.periods, 'events');
     add(box, tiles([['Visitors ' + NOW[by], v[0], v[1]], ['Page views ' + NOW[by], w[0], w[1]], ['Interactions ' + NOW[by], e[0], e[1]]]));
     var c = fold('visits', 'Visits', true);
@@ -129,14 +160,7 @@
       asTable(periodTable(['Page views', 'Visitors', 'Interactions'], s.periods, function (r) { return [fmt(r.views), fmt(r.visitors), fmt(r.events)]; })),
       el('p', 'muted small-note', 'Someone who comes back on another day counts again, because the site does not track people from day to day.'));
     box.appendChild(c);
-    [['pages', 'Most viewed pages', true, null, s.pages, function (r) { return r.path; }, 'views', 'No page views yet.'],
-      ['refs', 'Where visitors came from', true, 'Websites that sent people here. Direct visits and apps that hide the source are not listed.', s.refs, function (r) { return r.name; }, 'n', 'None yet.'],
-      ['events', 'What people did', false, null, s.events, function (r) { return (EVENT_NAMES[r.name] || r.name) + ' (' + fmt(r.people) + (r.people === 1 ? ' person)' : ' people)'); }, 'n', 'Nothing yet.'],
-      ['countries', 'Countries', false, null, s.countries, function (r) { return country(r.name); }, 'n', 'No data yet.'],
-      ['devices', 'Devices', false, null, s.devices, function (r) { return title(r.name); }, 'n', 'No data yet.'],
-      ['filtered', 'Bots left out', false, 'Requests that looked automated. They are not in any figure on this page.', s.filtered, function (r) { return FILTER_NAMES[r.name] || r.name; }, 'n', 'Nothing filtered yet.']
-    ].forEach(function (b) { var f = fold(b[0], b[1], b[2], b[3]); add(f, span(s.from, 'today'), bars(b[4], b[5], b[6], b[7])); box.appendChild(f); });
-    box.appendChild(el('p', 'muted small-note', 'Visit figures are kept for about 13 months. People whose browser asks not to be tracked are not counted.'));
+    lists(box, s, function () { return span(s.from, 'today'); });
   };
 
   /* ---- Accounts ---- */
@@ -233,20 +257,26 @@
     box.appendChild(c);
   };
   var draw = function (name, data) { var box = document.querySelector('#tab-' + name + ' [data-figures]'); box.textContent = ''; width = dash.clientWidth; TABS[name][1](box, data); };
+  var day = ''; /* '' is the overview, otherwise one day on the Visitors tab */
+  var ukDay = function (back) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(Date.now() - back * 86400000); };
+  var days = [].slice.call(document.querySelectorAll('[data-day]')), pick = document.getElementById('dayPick');
+  var meant = function (b) { return { today: ukDay(0), yesterday: ukDay(1) }[b.getAttribute('data-day')] || ''; };
+  var keyFor = function (name) { return name + ':' + (name === 'visitors' && day ? day : by); };
   var open = function (name) {
     tab = name;
+    days.forEach(function (b) { b.setAttribute('aria-pressed', String(meant(b) === day)); }); pick.value = day; pick.max = ukDay(0);
     tabs.forEach(function (b) { var on = b.getAttribute('data-tab') === name; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; document.getElementById('tab-' + b.getAttribute('data-tab')).hidden = !on; });
-    choices.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-by') === by)); });
-    var key = name + ':' + by, box = document.querySelector('#tab-' + name + ' [data-figures]');
+    choices.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-by') === by && !(name === 'visitors' && day))); });
+    var key = keyFor(name), box = document.querySelector('#tab-' + name + ' [data-figures]');
     if (cache[key]) { draw(name, cache[key]); return; }
     if (!box.firstChild) box.appendChild(el('p', 'muted', 'Loading...')); else box.classList.add('is-loading');
-    fetch(TABS[name][0] + '?by=' + by, { credentials: 'same-origin' }).then(function (r) {
+    fetch(TABS[name][0] + (name === 'visitors' && day ? '?day=' + day : '?by=' + by), { credentials: 'same-origin' }).then(function (r) {
       if (r.ok) return r.json();
       if (r.status === 401) note(box, 'Please sign in as the site owner to see the dashboard.', ['Sign in', '/account/']);
       else if (r.status === 404) note(box, 'This page is only for the site owner. You are signed in with an account that does not have access.', ['Back to the site', '/']);
       else note(box, 'Could not load the figures. Please try again in a moment.');
       return null;
-    }).then(function (d) { if (!d) return; cache[key] = d; if (key === tab + ':' + by) draw(name, d); })
+    }).then(function (d) { if (!d) return; cache[key] = d; if (key === keyFor(tab)) draw(name, d); })
       .catch(function (e) { if (window.console) console.error(e); note(box, 'Could not load the figures. Please check your connection.'); })
       .then(function () { box.classList.remove('is-loading'); });
   };
@@ -255,8 +285,12 @@
     b.addEventListener('click', function () { go(b.getAttribute('data-tab')); });
     b.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(tabs[(i + d + tabs.length) % tabs.length].getAttribute('data-tab'), true); } });
   });
-  choices.forEach(function (b) { b.addEventListener('click', function () { by = b.getAttribute('data-by'); store('by', by); open(tab); }); });
-  var rt = null; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var d = cache[tab + ':' + by]; if (d && Math.abs(dash.clientWidth - width) > 30) draw(tab, d); }, 200); });
+  choices.forEach(function (b) { b.addEventListener('click', function () { by = b.getAttribute('data-by'); store('by', by); if (tab === 'visitors') day = ''; open(tab); }); });
+  /* Tapping a day again fetches it afresh */
+  var goDay = function (d) { day = d; delete cache[keyFor('visitors')]; open('visitors'); };
+  days.forEach(function (b) { b.addEventListener('click', function () { goDay(meant(b)); }); });
+  pick.addEventListener('change', function () { if (/^20\d\d-/.test(pick.value) && pick.value <= ukDay(0)) goDay(pick.value); });
+  var rt = null; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var d = cache[keyFor(tab)]; if (d && Math.abs(dash.clientWidth - width) > 30) draw(tab, d); }, 200); });
   var fromHash = function () { var h = location.hash.slice(1); return TABS[h] ? h : ''; };
   window.addEventListener('hashchange', function () { if (fromHash() && fromHash() !== tab) open(fromHash()); });
   open(gsc ? 'search' : fromHash() || 'visitors');

@@ -1735,3 +1735,19 @@ body.yp-printable .yp-list-wrap { display: block; }
 #dash .dash-tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 520px) { #dash .dash-tiles.three { gap: 8px; } #dash .three .dash-tile { padding: 10px; } #dash .three .dash-tile-label, #dash .three .dash-tile-sub { font-size: .78rem; line-height: 1.35; } #dash .three .dash-tile-value { font-size: 1.3rem; } }
 #tab-members .dash-fold > .dash-rank-wrap th:first-child { width: 56%; }
+.dash-day { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.dash-day button { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: .92rem; cursor: pointer; }
+.dash-day button[aria-pressed="true"] { background: var(--tint); border-color: var(--green); color: var(--green); font-weight: 600; }
+.dash-day button:focus-visible, .dash-visit > summary:focus-visible { outline: 3px solid var(--leaf); outline-offset: -3px; }
+.dash-day label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .92rem; }
+.dash-day input { min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
+.dash-visit { border-top: 1px solid var(--line); }
+.dash-visit > summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 0; cursor: pointer; list-style: none; }
+.dash-visit > summary::-webkit-details-marker { display: none; }
+.dash-visit > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 6px 0 auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
+.dash-visit[open] > summary::after { transform: rotate(225deg); }
+.dash-visit-at { flex: none; width: 3.1rem; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.dash-visit-what { min-width: 0; } .dash-visit-what > * { display: block; font-size: .92rem; line-height: 1.4; }
+.dash-steps { list-style: none; margin: 0 0 14px; padding: 0; }
+.dash-steps li { display: flex; gap: 12px; padding: 5px 0; margin: 0; font-size: .92rem; } .dash-steps li > span:last-child { min-width: 0; overflow-wrap: anywhere; } .dash-steps .did { color: var(--green); font-weight: 600; }
+.dash-visit-what .muted, .dash-visit > summary .dash-visit-at { font-weight: 400; }

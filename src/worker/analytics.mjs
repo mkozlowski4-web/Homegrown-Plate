@@ -120,18 +120,47 @@ export async function tidyAnalytics(env) {
 
 const all = async (env, sql, ...args) => (await env.DB.prepare(sql).bind(...args).all()).results || [];
 
+/* The lists under the figures, for the days from..to */
+async function lists(env, from, to) {
+  const [pages, refs, countries, devices, events, filtered] = await Promise.all([
+    all(env, "SELECT path, COUNT(*) AS views FROM hits WHERE kind = 'view' AND day BETWEEN ? AND ? GROUP BY path ORDER BY views DESC LIMIT 15", from, to),
+    all(env, "SELECT ref AS name, COUNT(*) AS n FROM hits WHERE kind = 'view' AND ref IS NOT NULL AND day BETWEEN ? AND ? GROUP BY ref ORDER BY n DESC LIMIT 10", from, to),
+    all(env, "SELECT country AS name, COUNT(*) AS n FROM hits WHERE kind = 'view' AND country IS NOT NULL AND day BETWEEN ? AND ? GROUP BY country ORDER BY n DESC LIMIT 10", from, to),
+    all(env, "SELECT device AS name, COUNT(*) AS n FROM hits WHERE kind = 'view' AND day BETWEEN ? AND ? GROUP BY device ORDER BY n DESC", from, to),
+    all(env, "SELECT name, COUNT(*) AS n, COUNT(DISTINCT day || vid) AS people FROM hits WHERE kind = 'event' AND day BETWEEN ? AND ? GROUP BY name ORDER BY n DESC", from, to),
+    all(env, 'SELECT reason AS name, SUM(n) AS n FROM bot_counts WHERE day BETWEEN ? AND ? GROUP BY reason ORDER BY n DESC', from, to),
+  ]);
+  return { pages, refs, countries, devices, events, filtered };
+}
+const daily = (env, from, to) => all(env, "SELECT day, SUM(kind = 'view') AS views, COUNT(DISTINCT CASE WHEN kind = 'view' THEN vid END) AS visitors, SUM(kind = 'event') AS events FROM hits WHERE day BETWEEN ? AND ? GROUP BY day", from, to);
+
 export async function stats(env, byRaw) {
   const by = byOf(byRaw), today = dayOf();
   const edge = await env.DB.prepare('SELECT MIN(day) AS first FROM hits').first();
   const p = periods(by, today, by === 'day' ? null : edge?.first || today), from = p.from;
-  const [daily, pages, refs, countries, devices, events, filtered] = await Promise.all([
-    all(env, "SELECT day, SUM(kind = 'view') AS views, COUNT(DISTINCT CASE WHEN kind = 'view' THEN vid END) AS visitors, SUM(kind = 'event') AS events FROM hits WHERE day >= ? GROUP BY day", from),
-    all(env, "SELECT path, COUNT(*) AS views FROM hits WHERE kind = 'view' AND day >= ? GROUP BY path ORDER BY views DESC LIMIT 15", from),
-    all(env, "SELECT ref AS name, COUNT(*) AS n FROM hits WHERE kind = 'view' AND ref IS NOT NULL AND day >= ? GROUP BY ref ORDER BY n DESC LIMIT 10", from),
-    all(env, "SELECT country AS name, COUNT(*) AS n FROM hits WHERE kind = 'view' AND country IS NOT NULL AND day >= ? GROUP BY country ORDER BY n DESC LIMIT 10", from),
-    all(env, "SELECT device AS name, COUNT(*) AS n FROM hits WHERE kind = 'view' AND day >= ? GROUP BY device ORDER BY n DESC", from),
-    all(env, "SELECT name, COUNT(*) AS n, COUNT(DISTINCT day || vid) AS people FROM hits WHERE kind = 'event' AND day >= ? GROUP BY name ORDER BY n DESC", from),
-    all(env, 'SELECT reason AS name, SUM(n) AS n FROM bot_counts WHERE day >= ? GROUP BY reason ORDER BY n DESC', from),
+  const [rows, rest] = await Promise.all([daily(env, from, today), lists(env, from, today)]);
+  return { by, today, from: edge?.first > from ? edge.first : from, periods: sumUp(p, rows, ['views', 'visitors', 'events']), ...rest };
+}
+
+/* One day, with each visit step by step (newest first). The visitor code only lasts a day and is never sent to the page.
+   Account pages and sign-ups are left out of the steps, so an anonymous visit cannot be matched to a named account. */
+const MAX_VISITS = 100, MAX_ROWS = 3000;
+export async function dayStats(env, dayRaw) {
+  const today = dayOf(), day = /^\d{4}-\d{2}-\d{2}$/.test(dayRaw || '') && !Number.isNaN(Date.parse(dayRaw)) && dayRaw <= today ? dayRaw : today;
+  const before = new Date(Date.parse(day + 'T12:00:00Z') - 86400000).toISOString().slice(0, 10);
+  const [rows, rest, hits] = await Promise.all([
+    daily(env, before, day), lists(env, day, day),
+    all(env, "SELECT ts, kind, name, path, vid, ref, country, device FROM hits WHERE day = ? ORDER BY ts DESC, id DESC LIMIT ?", day, MAX_ROWS),
   ]);
-  return { by, today, from: edge?.first > from ? edge.first : from, periods: sumUp(p, daily, ['views', 'visitors', 'events']), pages, refs, countries, devices, events, filtered };
+  const visits = new Map();
+  for (const h of hits.reverse()) {
+    if (/^\/account(\/|$)/.test(h.path) || h.name === 'signup') continue;
+    let v = visits.get(h.vid);
+    if (!v) visits.set(h.vid, v = { at: h.ts, country: h.country, device: h.device, ref: null, pages: 0, actions: 0, steps: [] });
+    if (h.kind === 'view') { v.pages++; if (!v.ref) v.ref = h.ref; } else v.actions++;
+    const last = v.steps[v.steps.length - 1], event = h.kind === 'event' ? h.name : null;
+    if (last && last.event === event && last.path === h.path) last.n++; else v.steps.push({ at: h.ts, path: h.path, event, n: 1 });
+  }
+  const of = (d) => { const r = rows.find((x) => x.day === d); return { views: r?.views || 0, visitors: r?.visitors || 0, events: r?.events || 0 }; };
+  return { day, today, now: of(day), before: of(before), ...rest, visits: [...visits.values()].reverse().slice(0, MAX_VISITS), more: Math.max(0, visits.size - MAX_VISITS) };
 }
