@@ -190,7 +190,7 @@ export const GUIDES = [
         'Birds love pulling out newly planted cloves. Cover the pot with netting or a few sticks for the first few weeks.',
         'Garlic is very hardy and doesn’t mind frost. In a long, hard freeze, move the pot against a house wall to stop the compost freezing solid for weeks.',
       ], photos: [
-        { file: 'garlic-pot-shoots.jpg', alt: 'Short green garlic shoots coming up through very wet compost in a grey pot', caption: 'Shoots coming up in midwinter. If water sits on top like this, stop watering and raise the pot so it can drain.' },
+        { file: 'garlic-pot-winter-shoots.jpg', alt: 'Short green garlic shoots coming up through dark compost in a grey pot', caption: 'The first shoots coming up in midwinter, from cloves planted in autumn.' },
       ] },
       { h: 'Spring care', list: [
         'Once growth picks up in March, water whenever the top of the compost feels dry. Pots dry out much faster than beds.',
