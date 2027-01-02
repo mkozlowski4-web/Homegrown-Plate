@@ -45,11 +45,20 @@
         "file": "broad-bean-shoot.jpg",
         "alt": "A close-up of a single broad bean shoot, its pale green leaves still folded, coming up through the soil",
         "caption": "Close up, the new leaves come up folded and open out over the following days."
+      },
+      {
+        "file": "broad-bean-snow.jpg",
+        "alt": "Rows of young broad bean plants in a raised bed with snow on the soil and on some of the leaves",
+        "caption": "Snow on the November sowing in midwinter. Young plants often flop in the cold, and usually stand up again once it thaws."
       }
     ]
   },
   "elephant-garlic": {
     "alt": "Two large elephant garlic cloves held in a gardener's hand beside a string line on a prepared bed",
+    "credit": "Photo: Mark K."
+  },
+  "onion": {
+    "alt": "Rows of green shoots from autumn-planted onion sets, coming up through the soil in a raised bed in winter",
     "credit": "Photo: Mark K."
   },
   "garlic": {
@@ -60,6 +69,11 @@
         "file": "garlic-clove.jpg",
         "alt": "A single garlic clove held between two fingers, papery skin still on",
         "caption": "Split the bulb just before planting and keep the papery skin on each clove."
+      },
+      {
+        "file": "garlic-bed-winter.jpg",
+        "alt": "Green garlic shoots growing in the corner of a raised bed, with patches of snow on the soil",
+        "caption": "Autumn-planted garlic shooting in midwinter. If frost or birds lift a clove, gently push it back in."
       }
     ]
   },

@@ -189,6 +189,8 @@ export const GUIDES = [
         'Only water if the compost is dry a finger’s depth down. Winter rain is usually plenty.',
         'Birds love pulling out newly planted cloves. Cover the pot with netting or a few sticks for the first few weeks.',
         'Garlic is very hardy and doesn’t mind frost. In a long, hard freeze, move the pot against a house wall to stop the compost freezing solid for weeks.',
+      ], photos: [
+        { file: 'garlic-pot-shoots.jpg', alt: 'Short green garlic shoots coming up through very wet compost in a grey pot', caption: 'Shoots coming up in midwinter. If water sits on top like this, stop watering and raise the pot so it can drain.' },
       ] },
       { h: 'Spring care', list: [
         'Once growth picks up in March, water whenever the top of the compost feels dry. Pots dry out much faster than beds.',
