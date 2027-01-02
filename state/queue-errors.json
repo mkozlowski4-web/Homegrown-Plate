@@ -268,5 +268,40 @@
   "key": "2026-12-29-story-story-10|instagram",
   "error": "Invalid post: Image could not be read from its URL.",
   "at": "2026-12-26T11:30:45.968665+00:00"
+ },
+ {
+  "key": "2027-01-03-story-story-6|instagram",
+  "error": "Invalid post: Image could not be read from its URL.",
+  "at": "2027-01-02T12:08:20.401931+00:00"
+ },
+ {
+  "key": "2027-01-03-carousel-month-0|instagram",
+  "error": "Invalid post: Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL.",
+  "at": "2027-01-02T12:08:20.401931+00:00"
+ },
+ {
+  "key": "2027-01-03-carousel-month-0|facebook",
+  "error": "Invalid post: Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL., Image could not be read from its URL.",
+  "at": "2027-01-02T12:08:20.401931+00:00"
+ },
+ {
+  "key": "2027-01-03-pin-pin_crop-7|pinterest",
+  "error": "Invalid post: Image could not be read from its URL.",
+  "at": "2027-01-02T12:08:20.401931+00:00"
+ },
+ {
+  "key": "2027-01-04-story-story-8|instagram",
+  "error": "Invalid post: Image could not be read from its URL.",
+  "at": "2027-01-02T12:08:20.401931+00:00"
+ },
+ {
+  "key": "2027-01-04-pin-pin_recipe-9|pinterest",
+  "error": "Invalid post: Image could not be read from its URL.",
+  "at": "2027-01-02T12:08:20.401931+00:00"
+ },
+ {
+  "key": "2027-01-05-story-story-10|instagram",
+  "error": "Invalid post: Image could not be read from its URL.",
+  "at": "2027-01-02T12:08:20.401931+00:00"
  }
 ]
