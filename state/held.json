@@ -1,29 +1,4 @@
 {
- "week_start": "2026-12-27",
- "held": [
-  {
-   "date": "2026-12-30",
-   "kind": "carousel",
-   "topic": "What to cook with too much rhubarb",
-   "reasons": [
-    "preserving_from_site: '750 ml' is not in the site's text"
-   ]
-  },
-  {
-   "date": "2027-01-01",
-   "kind": "reel",
-   "topic": "Too many Brussels sprouts: pick, cook, keep",
-   "reasons": [
-    "timings_from_site: 'October' used for sowing/planting but the site's months are ['April', 'June', 'March', 'May']"
-   ]
-  },
-  {
-   "date": "2027-01-01",
-   "kind": "video_pin",
-   "topic": "Too many Brussels sprouts: pick, cook, keep",
-   "reasons": [
-    "timings_from_site: 'October' used for sowing/planting but the site's months are ['April', 'June', 'March', 'May']"
-   ]
-  }
- ]
+ "week_start": "2027-01-03",
+ "held": []
 }

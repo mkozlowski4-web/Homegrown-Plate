@@ -49,5 +49,10 @@
  "reel_glut:brussels-sprouts": "2027-01-01",
  "story_crop:blackcurrant": "2026-12-27",
  "story_crop:apple": "2026-12-30",
- "story_crop:kale": "2027-01-02"
+ "story_crop:kale": "2027-01-02",
+ "reel_sow_to_plate:raspberry": "2027-01-05",
+ "reel_glut:cabbage": "2027-01-08",
+ "story_crop:pear": "2027-01-03",
+ "story_crop:parsnip": "2027-01-06",
+ "story_crop:blueberry": "2027-01-09"
 }

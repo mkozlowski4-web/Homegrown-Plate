@@ -1,0 +1,1521 @@
+{
+ "week_start": "2027-01-03",
+ "moments": [
+  {
+   "id": "seed-planning",
+   "title": "Plan your seed order",
+   "event_date": "2027-02-15"
+  }
+ ],
+ "posts": [
+  {
+   "id": "2027-01-03-story-story-6",
+   "kind": "story",
+   "date": "2027-01-03",
+   "time": "09:00",
+   "due_utc": "2027-01-03T09:00:00.000Z",
+   "channels": [
+    "instagram"
+   ],
+   "topic_kind": "story",
+   "topic": "Crop of the day: Pear",
+   "url": "https://homegrownplate.co.uk/plants/pear/",
+   "crops": [
+    "pear"
+   ],
+   "month": "January",
+   "channel_group": "instagram",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-03-story/story-crop.png"
+   ],
+   "ai_made": false,
+   "safety_lines": [],
+   "crop_name": "Pear",
+   "plural_name": "pears",
+   "search_phrase": "",
+   "hook": {
+    "hook": "Nobody tells you January is still pear planting time",
+    "score": 96,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 16,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "",
+    "facebook": "",
+    "pin_title": "",
+    "pin_description": "",
+    "tiktok": "",
+    "ask": "",
+    "search_phrase": ""
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": null,
+    "notes": [
+     "Stories are image-only; quality score applies to captioned posts"
+    ]
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-03-story-story-6/story-crop.png"
+   ]
+  },
+  {
+   "id": "2027-01-03-carousel-month-0",
+   "kind": "carousel",
+   "date": "2027-01-03",
+   "time": "18:30",
+   "due_utc": "2027-01-03T18:30:00.000Z",
+   "channels": [
+    "instagram",
+    "facebook"
+   ],
+   "topic_kind": "month",
+   "topic": "What to sow in January",
+   "url": "https://homegrownplate.co.uk/what-to-sow/january/",
+   "crops": [],
+   "month": "January",
+   "channel_group": "instagram + facebook",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-03-carousel/slide01.png",
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-03-carousel/slide02.png",
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-03-carousel/slide03.png",
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-03-carousel/slide04.png",
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-03-carousel/slide05.png",
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-03-carousel/slide06.png"
+   ],
+   "ai_made": false,
+   "month_page": true,
+   "moment": null,
+   "search_phrase": "what to sow in January UK",
+   "hook": {
+    "hook": "24 crops you can still sow in January before it's too late",
+    "score": 92,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 12,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "24 crops you can still sow in January before it's too late\n\nJanuary is mostly planning time, so check your seed packets before buying more. If you are looking for what to sow in January UK gardens, start chillies and onions on a bright windowsill. Scrub old pots with hot water to stop disease carrying over. Always check your local frost dates before planting.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/what-to-sow/january/\n\nSend this to a fellow grower who needs it.",
+    "facebook": "24 crops you can still sow in January before it's too late\n\nJanuary is mostly planning time, so check your seed packets before buying more. If you are looking for what to sow in January UK gardens, start chillies and onions on a bright windowsill. Scrub old pots with hot water to stop disease carrying over. Always check your local frost dates before planting.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/what-to-sow/january/\n\nSend this to a fellow grower who needs it.",
+    "pin_title": "What to sow in January UK: monthly planning and sowing guide",
+    "pin_description": "What to sow in January UK starts with planning. Start chilli pepper seeds to sow indoors on a bright windowsill. Order seeds and seed potatoes, clean your pots with hot water, and prune apple and pear trees while dormant. Check your local frost dates. homegrownplate.co.uk/what-to-sow/january/",
+    "tiktok": "24 crops you can still sow in January before it's too late\nStart chilli pepper seeds on a bright windowsill and order seed potatoes. Remember to prune apple and pear trees while they are dormant.\nCheck your local frost dates.\nhomegrownplate.co.uk/what-to-sow/january/\n#growyourown #ukgardening #homegrown",
+    "ask": "send",
+    "search_phrase": "what to sow in January UK"
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 98,
+    "parts": {
+     "hook": 28,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 15,
+     "visual": 10,
+     "channel_rules": 10
+    },
+    "notes": []
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-03-carousel-month-0/slide01.png",
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-03-carousel-month-0/slide02.png",
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-03-carousel-month-0/slide03.png",
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-03-carousel-month-0/slide04.png",
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-03-carousel-month-0/slide05.png",
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-03-carousel-month-0/slide06.png"
+   ]
+  },
+  {
+   "id": "2027-01-03-pin-pin_crop-7",
+   "kind": "pin",
+   "date": "2027-01-03",
+   "time": "20:00",
+   "due_utc": "2027-01-03T20:00:00.000Z",
+   "channels": [
+    "pinterest"
+   ],
+   "topic_kind": "pin_crop",
+   "topic": "How to grow apple",
+   "url": "https://homegrownplate.co.uk/plants/apple/",
+   "crops": [
+    "apple"
+   ],
+   "month": "January",
+   "channel_group": "pinterest",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-03-pin/pin.png"
+   ],
+   "ai_made": false,
+   "safety_lines": [],
+   "crop_name": "Apple",
+   "plural_name": "apples",
+   "search_phrase": "how to grow apples UK",
+   "hook": {
+    "hook": "Nobody tells you January is still apple planting time",
+    "score": 96,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 16,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "Nobody tells you January is still apple planting time\n\nIf you want to know how to grow apples UK gardens have space for bare-root trees from November to March. Water them regularly for their first two years, especially during dry spells. Early varieties should be eaten quickly, while late varieties can store in a cool shed for months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/apple/\n\nTell me in the comments: what are you growing this month?",
+    "facebook": "Nobody tells you January is still apple planting time\n\nIf you want to know how to grow apples UK gardens have space for bare-root trees from November to March. Water them regularly for their first two years, especially during dry spells. Early varieties should be eaten quickly, while late varieties can store in a cool shed for months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/apple/\n\nTell me in the comments: what are you growing this month?",
+    "pin_title": "How to grow apples UK: planting bare-root trees and storing fruit",
+    "pin_description": "How to grow apples UK: plant bare-root trees from November to March in full sun. Harvest apples with a gentle lift and twist when pips turn brown. Try storing apples in a cool shed to keep them for months. Check your local frost dates. homegrownplate.co.uk/plants/apple/",
+    "tiktok": "Nobody tells you January is still apple planting time\nPlant bare-root apple trees between November and March in a sunny, sheltered spot. Water them regularly for their first two years so they settle in well.\nCheck your local frost dates.\nhomegrownplate.co.uk/plants/apple/\n#growyourown #ukgardening #homegrown",
+    "ask": "comment",
+    "search_phrase": "how to grow apples UK"
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 99,
+    "parts": {
+     "hook": 29,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 15,
+     "visual": 10,
+     "channel_rules": 10
+    },
+    "notes": []
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-03-pin-pincrop-7/pin.png"
+   ]
+  },
+  {
+   "id": "2027-01-04-story-story-8",
+   "kind": "story",
+   "date": "2027-01-04",
+   "time": "09:00",
+   "due_utc": "2027-01-04T09:00:00.000Z",
+   "channels": [
+    "instagram"
+   ],
+   "topic_kind": "story",
+   "topic": "This week's job: January",
+   "url": "https://homegrownplate.co.uk/weekend-jobs/january/",
+   "crops": [],
+   "month": "January",
+   "channel_group": "instagram",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-04-story/story-job.png"
+   ],
+   "ai_made": false,
+   "month_page": true,
+   "search_phrase": "",
+   "hook": {
+    "hook": "Don't miss this January garden job before the weekend's gone",
+    "score": 86,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 6,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "",
+    "facebook": "",
+    "pin_title": "",
+    "pin_description": "",
+    "tiktok": "",
+    "ask": "",
+    "search_phrase": ""
+   },
+   "timing": false,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": null,
+    "notes": [
+     "Stories are image-only; quality score applies to captioned posts"
+    ]
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-04-story-story-8/story-job.png"
+   ]
+  },
+  {
+   "id": "2027-01-04-pin-pin_recipe-9",
+   "kind": "pin",
+   "date": "2027-01-04",
+   "time": "20:00",
+   "due_utc": "2027-01-04T20:00:00.000Z",
+   "channels": [
+    "pinterest"
+   ],
+   "topic_kind": "pin_recipe",
+   "topic": "Creamy Tuscan Chicken Gnocchi",
+   "url": "https://homegrownplate.co.uk/recipes/tuscan-gnocchi/",
+   "crops": [
+    "spinach"
+   ],
+   "month": "January",
+   "channel_group": "pinterest",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-04-pin/pin.png"
+   ],
+   "ai_made": false,
+   "recipe": "tuscan-gnocchi",
+   "safety_lines": [],
+   "crop_name": "Spinach",
+   "plural_name": "spinach",
+   "search_phrase": "spinach recipe",
+   "hook": {
+    "hook": "Don't waste your spinach. Make Creamy Tuscan Chicken Gnocchi instead",
+    "score": 90,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 10,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "Don't waste your spinach. Make Creamy Tuscan Chicken Gnocchi instead\n\nIf you need a quick spinach recipe to use up fresh leaves, this Creamy Tuscan Chicken Gnocchi serves 2 in just 30 min. I fry the gnocchi straight from the packet without boiling them first so they get a crisp outside and a soft middle. It is a practical meal using tomato, sweet pepper, onion, and spinach.\n\nFull guide on homegrownplate.co.uk/recipes/tuscan-gnocchi/\n\nSave this for when you need it.",
+    "facebook": "Don't waste your spinach. Make Creamy Tuscan Chicken Gnocchi instead\n\nIf you need a quick spinach recipe to use up fresh leaves, this Creamy Tuscan Chicken Gnocchi serves 2 in just 30 min. I fry the gnocchi straight from the packet without boiling them first so they get a crisp outside and a soft middle. It is a practical meal using tomato, sweet pepper, onion, and spinach.\n\nFull guide on homegrownplate.co.uk/recipes/tuscan-gnocchi/\n\nSave this for when you need it.",
+    "pin_title": "Spinach recipe for Creamy Tuscan Chicken Gnocchi in 30 min",
+    "pin_description": "Spinach recipe. Try this quick spinach recipe for a Creamy Tuscan chicken gnocchi recipe. This easy Tuscan chicken dish is a great 30 min dinner for 2. homegrownplate.co.uk/recipes/tuscan-gnocchi/",
+    "tiktok": "Don't waste your spinach. Make Creamy Tuscan Chicken Gnocchi instead\nUse up your home-grown spinach, tomato, sweet pepper, and onion in this Creamy Tuscan Chicken Gnocchi. Fry the chicken over a medium-high heat for 6 to 8 minutes until golden and cooked through.\nhomegrownplate.co.uk/recipes/tuscan-gnocchi/\n#growyourown #ukgardening #homegrown",
+    "ask": "save",
+    "search_phrase": "spinach recipe"
+   },
+   "timing": false,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 97,
+    "parts": {
+     "hook": 27,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 15,
+     "visual": 10,
+     "channel_rules": 10
+    },
+    "notes": []
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-04-pin-pinrecipe-9/pin.png"
+   ]
+  },
+  {
+   "id": "2027-01-05-story-story-10",
+   "kind": "story",
+   "date": "2027-01-05",
+   "time": "09:00",
+   "due_utc": "2027-01-05T09:00:00.000Z",
+   "channels": [
+    "instagram"
+   ],
+   "topic_kind": "story",
+   "topic": "Question for growers",
+   "url": "https://homegrownplate.co.uk/",
+   "crops": [
+    "spinach"
+   ],
+   "month": "January",
+   "channel_group": "instagram",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-05-story/story-question.png"
+   ],
+   "ai_made": false,
+   "crop_name": "Spinach",
+   "plural_name": "spinach",
+   "search_phrase": "",
+   "hook": {
+    "hook": "Too much spinach? What do you cook first so none goes to waste?",
+    "score": 82,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 10,
+     "curiosity": 20,
+     "short_and_clear": 7,
+     "fits_uk_home_growers": 15
+    }
+   },
+   "about_eating": false,
+   "captions": {
+    "instagram": "",
+    "facebook": "",
+    "pin_title": "",
+    "pin_description": "",
+    "tiktok": "",
+    "ask": "",
+    "search_phrase": ""
+   },
+   "timing": false,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": null,
+    "notes": [
+     "Stories are image-only; quality score applies to captioned posts"
+    ]
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-05-story-story-10/story-question.png"
+   ]
+  },
+  {
+   "id": "2027-01-05-reel-sow_to_plate-2",
+   "kind": "reel",
+   "date": "2027-01-05",
+   "time": "18:30",
+   "due_utc": "2027-01-05T18:30:00.000Z",
+   "channels": [
+    "instagram",
+    "facebook",
+    "pinterest",
+    "tiktok"
+   ],
+   "topic_kind": "sow_to_plate",
+   "topic": "Raspberry: sow it, grow it, cook it",
+   "url": "https://homegrownplate.co.uk/plants/raspberry/",
+   "crops": [
+    "raspberry"
+   ],
+   "month": "January",
+   "channel_group": "instagram + facebook + pinterest + tiktok",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-05-reel/reel.mp4"
+   ],
+   "ai_made": false,
+   "safety_lines": [],
+   "moment": null,
+   "too_phrase": "too many raspberries",
+   "crop_name": "Raspberry",
+   "plural_name": "raspberries",
+   "search_phrase": "how to grow raspberries in the UK",
+   "tiktok_tags": [
+    "#growyourown",
+    "#raspberry",
+    "#ukgardening",
+    "#allotment",
+    "#homegrown"
+   ],
+   "related": [
+    "raspberry recipes",
+    "growing raspberry UK",
+    "storing raspberry"
+   ],
+   "hook": {
+    "hook": "The raspberry job most beginners miss in January",
+    "score": 76,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 16,
+     "curiosity": 0,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "The raspberry job most beginners miss in January\n\nPlanting bare-root canes between November and March is the simplest way to get started. If you want to learn how to grow raspberries in the UK, choose a sunny site with moist, well-drained soil and tie in new canes as they grow. Pick them plump and soft, then freeze any extras on a tray to keep them for 12 months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/raspberry/\n\nSave this for when you need it.",
+    "facebook": "The raspberry job most beginners miss in January\n\nPlanting bare-root canes between November and March is the simplest way to get started. If you want to learn how to grow raspberries in the UK, choose a sunny site with moist, well-drained soil and tie in new canes as they grow. Pick them plump and soft, then freeze any extras on a tray to keep them for 12 months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/raspberry/\n\nSave this for when you need it.",
+    "pin_title": "How to grow raspberries in the UK: plant, harvest and store",
+    "pin_description": "How to grow raspberries in the UK. Learn how to grow raspberries in the UK from bare-root canes. Get practical advice on planting bare-root canes between November and March. Check your local frost dates. homegrownplate.co.uk/plants/raspberry/",
+    "tiktok": "The raspberry job most beginners miss in January\nPlant bare-root raspberry canes between November and March for fresh fruit from June to October. Freeze any soft berries on a tray to store them for up to 12 months.\nCheck your local frost dates.\nhomegrownplate.co.uk/plants/raspberry/\n#growyourown #raspberry #ukgardening #allotment #homegrown",
+    "ask": "save",
+    "search_phrase": "how to grow raspberries in the UK"
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 90,
+    "parts": {
+     "hook": 23,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 15,
+     "visual": 7,
+     "channel_rules": 10
+    },
+    "notes": [
+     "uses site drawings, no real photos or clips"
+    ]
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "cover": "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-05-reel/cover.png",
+   "reel": {
+    "seconds": 20.5,
+    "music": "kitchen-window.m4a",
+    "cover_offset_ms": 20250,
+    "segments": [
+     1.2,
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     2.8,
+     0.5
+    ]
+   },
+   "media_ok": true,
+   "library_used": [],
+   "uses_drawings_only": true,
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-05-reel-sowtoplate-2/reel.mp4"
+   ],
+   "cover_url": "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-05-reel-sowtoplate-2/cover.png"
+  },
+  {
+   "id": "2027-01-05-pin-pin_crop-11",
+   "kind": "pin",
+   "date": "2027-01-05",
+   "time": "20:00",
+   "due_utc": "2027-01-05T20:00:00.000Z",
+   "channels": [
+    "pinterest"
+   ],
+   "topic_kind": "pin_crop",
+   "topic": "How to grow Brussels sprouts",
+   "url": "https://homegrownplate.co.uk/plants/brussels-sprouts/",
+   "crops": [
+    "brussels-sprouts"
+   ],
+   "month": "January",
+   "channel_group": "pinterest",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-05-pin/pin.png"
+   ],
+   "ai_made": false,
+   "safety_lines": [],
+   "crop_name": "Brussels sprouts",
+   "plural_name": "Brussels sprouts",
+   "search_phrase": "how to grow Brussels sprouts UK",
+   "hook": {
+    "hook": "2 ways to use up Brussels sprouts before they go to waste",
+    "score": 96,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 16,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "2 ways to use up Brussels sprouts before they go to waste\n\nIf you want to learn how to grow Brussels sprouts UK style, remember to stake tall plants by autumn so gales do not loosen the roots. Stop feeding in late summer so your sprouts stay firm. Pick them from the bottom up as you need them from October onwards.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/brussels-sprouts/\n\nSend this to a fellow grower who needs it.",
+    "facebook": "2 ways to use up Brussels sprouts before they go to waste\n\nIf you want to learn how to grow Brussels sprouts UK style, remember to stake tall plants by autumn so gales do not loosen the roots. Stop feeding in late summer so your sprouts stay firm. Pick them from the bottom up as you need them from October onwards.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/brussels-sprouts/\n\nSend this to a fellow grower who needs it.",
+    "pin_title": "How to grow Brussels sprouts UK: planting, care and harvest guide",
+    "pin_description": "How to grow Brussels sprouts UK. Learn how to grow Brussels sprouts UK growers can keep all winter. Sow indoors in March or April, plant out in May or June, and harvest Brussels sprouts from October. Check your local frost dates. homegrownplate.co.uk/plants/brussels-sprouts/",
+    "tiktok": "2 ways to use up Brussels sprouts before they go to waste\nHere is how to care for Brussels sprouts so they do not blow over in autumn gales. Stake tall stems or earth up around them to protect your harvest.\nCheck your local frost dates.\nhomegrownplate.co.uk/plants/brussels-sprouts/\n#growyourown #ukgardening #homegrown",
+    "ask": "send",
+    "search_phrase": "how to grow Brussels sprouts UK"
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 94,
+    "parts": {
+     "hook": 29,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 10,
+     "visual": 10,
+     "channel_rules": 10
+    },
+    "notes": [
+     "a very long sentence"
+    ]
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-05-pin-pincrop-11/pin.png"
+   ]
+  },
+  {
+   "id": "2027-01-05-reel-sow_to_plate-2-videopin",
+   "kind": "video_pin",
+   "date": "2027-01-05",
+   "time": "20:30",
+   "due_utc": "2027-01-05T20:30:00.000Z",
+   "channels": [
+    "pinterest"
+   ],
+   "topic_kind": "sow_to_plate",
+   "topic": "Raspberry: sow it, grow it, cook it",
+   "url": "https://homegrownplate.co.uk/plants/raspberry/",
+   "crops": [
+    "raspberry"
+   ],
+   "month": "January",
+   "channel_group": "instagram + facebook + pinterest + tiktok",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-05-reel/reel.mp4"
+   ],
+   "ai_made": false,
+   "safety_lines": [],
+   "moment": null,
+   "too_phrase": "too many raspberries",
+   "crop_name": "Raspberry",
+   "plural_name": "raspberries",
+   "search_phrase": "how to grow raspberries in the UK",
+   "tiktok_tags": [
+    "#growyourown",
+    "#raspberry",
+    "#ukgardening",
+    "#allotment",
+    "#homegrown"
+   ],
+   "related": [
+    "raspberry recipes",
+    "growing raspberry UK",
+    "storing raspberry"
+   ],
+   "hook": {
+    "hook": "The raspberry job most beginners miss in January",
+    "score": 76,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 16,
+     "curiosity": 0,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "The raspberry job most beginners miss in January\n\nPlanting bare-root canes between November and March is the simplest way to get started. If you want to learn how to grow raspberries in the UK, choose a sunny site with moist, well-drained soil and tie in new canes as they grow. Pick them plump and soft, then freeze any extras on a tray to keep them for 12 months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/raspberry/\n\nSave this for when you need it.",
+    "facebook": "The raspberry job most beginners miss in January\n\nPlanting bare-root canes between November and March is the simplest way to get started. If you want to learn how to grow raspberries in the UK, choose a sunny site with moist, well-drained soil and tie in new canes as they grow. Pick them plump and soft, then freeze any extras on a tray to keep them for 12 months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/raspberry/\n\nSave this for when you need it.",
+    "pin_title": "How to grow raspberries in the UK: plant, harvest and store",
+    "pin_description": "How to grow raspberries in the UK. Learn how to grow raspberries in the UK from bare-root canes. Get practical advice on planting bare-root canes between November and March. Check your local frost dates. homegrownplate.co.uk/plants/raspberry/",
+    "tiktok": "The raspberry job most beginners miss in January\nPlant bare-root raspberry canes between November and March for fresh fruit from June to October. Freeze any soft berries on a tray to store them for up to 12 months.\nCheck your local frost dates.\nhomegrownplate.co.uk/plants/raspberry/\n#growyourown #raspberry #ukgardening #allotment #homegrown",
+    "ask": "save",
+    "search_phrase": "how to grow raspberries in the UK"
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 90,
+    "parts": {
+     "hook": 23,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 15,
+     "visual": 7,
+     "channel_rules": 10
+    },
+    "notes": [
+     "uses site drawings, no real photos or clips"
+    ]
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "cover": "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-05-reel/cover.png",
+   "reel": {
+    "seconds": 20.5,
+    "music": "kitchen-window.m4a",
+    "cover_offset_ms": 20250,
+    "segments": [
+     1.2,
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     2.8,
+     0.5
+    ]
+   },
+   "media_ok": true,
+   "library_used": [],
+   "uses_drawings_only": true,
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-05-reel-sowtoplate-2-videopin/reel.mp4"
+   ],
+   "cover_url": "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-05-reel-sowtoplate-2-videopin/cover.png"
+  },
+  {
+   "id": "2027-01-06-story-story-12",
+   "kind": "story",
+   "date": "2027-01-06",
+   "time": "09:00",
+   "due_utc": "2027-01-06T09:00:00.000Z",
+   "channels": [
+    "instagram"
+   ],
+   "topic_kind": "story",
+   "topic": "Crop of the day: Parsnip",
+   "url": "https://homegrownplate.co.uk/plants/parsnip/",
+   "crops": [
+    "parsnip"
+   ],
+   "month": "January",
+   "channel_group": "instagram",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-06-story/story-crop.png"
+   ],
+   "ai_made": false,
+   "safety_lines": [],
+   "crop_name": "Parsnip",
+   "plural_name": "parsnips",
+   "search_phrase": "",
+   "hook": {
+    "hook": "3 ways to use up parsnips before they go to waste",
+    "score": 96,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 16,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "",
+    "facebook": "",
+    "pin_title": "",
+    "pin_description": "",
+    "tiktok": "",
+    "ask": "",
+    "search_phrase": ""
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": null,
+    "notes": [
+     "Stories are image-only; quality score applies to captioned posts"
+    ]
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-06-story-story-12/story-crop.png"
+   ]
+  },
+  {
+   "id": "2027-01-06-carousel-month-1",
+   "kind": "carousel",
+   "date": "2027-01-06",
+   "time": "18:30",
+   "due_utc": "2027-01-06T18:30:00.000Z",
+   "channels": [
+    "instagram",
+    "facebook"
+   ],
+   "topic_kind": "month",
+   "topic": "What to sow in February",
+   "url": "https://homegrownplate.co.uk/what-to-sow/february/",
+   "crops": [],
+   "month": "February",
+   "channel_group": "instagram + facebook",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-06-carousel/slide01.png",
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-06-carousel/slide02.png",
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-06-carousel/slide03.png",
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-06-carousel/slide04.png",
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-06-carousel/slide05.png",
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-06-carousel/slide06.png"
+   ],
+   "ai_made": false,
+   "month_page": true,
+   "moment": "seed-planning",
+   "search_phrase": "what to sow in February UK",
+   "hook": {
+    "hook": "39 crops you can still sow in February before it's too late",
+    "score": 92,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 12,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "39 crops you can still sow in February before it's too late\n\nIt is still cold outside, so I do most sowing indoors. If you need to know what to sow in February UK, start tomatoes, chillies, peppers and aubergines inside with warmth and good light. I also sow onions and leeks in trays under cover.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/what-to-sow/february/\n\nTell me in the comments: what are you growing this month?",
+    "facebook": "39 crops you can still sow in February before it's too late\n\nIt is still cold outside, so I do most sowing indoors. If you need to know what to sow in February UK, start tomatoes, chillies, peppers and aubergines inside with warmth and good light. I also sow onions and leeks in trays under cover.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/what-to-sow/february/\n\nTell me in the comments: what are you growing this month?",
+    "pin_title": "what to sow in February UK: indoor sowing and planting list",
+    "pin_description": "What to sow in February UK. Wondering what to sow in February UK? Learn which seeds to start indoors like tomatoes and chillies. We cover february veg to sow outside like broad beans, plus essential february gardening jobs. Check your local frost dates. homegrownplate.co.uk/what-to-sow/february/",
+    "tiktok": "39 crops you can still sow in February before it's too late\nSow tomatoes, chillies, peppers and aubergines indoors with warmth and good light. Remember to prune autumn raspberries to the ground and tidy up gooseberries.\nCheck your local frost dates.\nhomegrownplate.co.uk/what-to-sow/february/\n#growyourown #ukgardening #homegrown",
+    "ask": "comment",
+    "search_phrase": "what to sow in February UK"
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 98,
+    "parts": {
+     "hook": 28,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 15,
+     "visual": 10,
+     "channel_rules": 10
+    },
+    "notes": []
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-06-carousel-month-1/slide01.png",
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-06-carousel-month-1/slide02.png",
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-06-carousel-month-1/slide03.png",
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-06-carousel-month-1/slide04.png",
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-06-carousel-month-1/slide05.png",
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-06-carousel-month-1/slide06.png"
+   ]
+  },
+  {
+   "id": "2027-01-06-pin-pin_recipe-13",
+   "kind": "pin",
+   "date": "2027-01-06",
+   "time": "20:00",
+   "due_utc": "2027-01-06T20:00:00.000Z",
+   "channels": [
+    "pinterest"
+   ],
+   "topic_kind": "pin_recipe",
+   "topic": "Roast Chicken with Lemon, Garlic & Thyme",
+   "url": "https://homegrownplate.co.uk/recipes/lemon-garlic-roast-chicken/",
+   "crops": [
+    "thyme"
+   ],
+   "month": "January",
+   "channel_group": "pinterest",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-06-pin/pin.png"
+   ],
+   "ai_made": false,
+   "recipe": "lemon-garlic-roast-chicken",
+   "safety_lines": [],
+   "crop_name": "Thyme",
+   "plural_name": "thyme",
+   "search_phrase": "thyme recipe",
+   "hook": {
+    "hook": "Still paying for thyme? One plant fixes that",
+    "score": 96,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 16,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "Still paying for thyme? One plant fixes that\n\nHeat your oven to 200°C (180°C fan) for this simple thyme recipe. I mix butter with half the thyme leaves to spread over the chicken, then push the lemon and remaining thyme inside. It cooks in 1 hr 45 min to serve 4, allowing 20 minutes per 500 g plus 20 minutes.\n\nFull guide on homegrownplate.co.uk/recipes/lemon-garlic-roast-chicken/\n\nTell me in the comments: what are you growing this month?",
+    "facebook": "Still paying for thyme? One plant fixes that\n\nHeat your oven to 200°C (180°C fan) for this simple thyme recipe. I mix butter with half the thyme leaves to spread over the chicken, then push the lemon and remaining thyme inside. It cooks in 1 hr 45 min to serve 4, allowing 20 minutes per 500 g plus 20 minutes.\n\nFull guide on homegrownplate.co.uk/recipes/lemon-garlic-roast-chicken/\n\nTell me in the comments: what are you growing this month?",
+    "pin_title": "Thyme recipe for Roast Chicken with Lemon, Garlic & Thyme",
+    "pin_description": "Thyme recipe. This thyme recipe is ideal for roast chicken with garlic and onion. Mix butter with thyme leaves, heat the oven to 200°C (180°C fan), and cook for 1 hr 45 min. homegrownplate.co.uk/recipes/lemon-garlic-roast-chicken/",
+    "tiktok": "Still paying for thyme? One plant fixes that\nUse your homegrown garlic, thyme and onion for this 1 hr 45 min roast chicken recipe. Mix butter with half the thyme leaves to spread over the chicken before roasting.\nhomegrownplate.co.uk/recipes/lemon-garlic-roast-chicken/\n#growyourown #ukgardening #homegrown",
+    "ask": "comment",
+    "search_phrase": "thyme recipe"
+   },
+   "timing": false,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 99,
+    "parts": {
+     "hook": 29,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 15,
+     "visual": 10,
+     "channel_rules": 10
+    },
+    "notes": []
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-06-pin-pinrecipe-13/pin.png"
+   ]
+  },
+  {
+   "id": "2027-01-07-story-story-14",
+   "kind": "story",
+   "date": "2027-01-07",
+   "time": "09:00",
+   "due_utc": "2027-01-07T09:00:00.000Z",
+   "channels": [
+    "instagram"
+   ],
+   "topic_kind": "story",
+   "topic": "This week's job: January",
+   "url": "https://homegrownplate.co.uk/weekend-jobs/january/",
+   "crops": [],
+   "month": "January",
+   "channel_group": "instagram",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-07-story/story-job.png"
+   ],
+   "ai_made": false,
+   "month_page": true,
+   "search_phrase": "",
+   "hook": {
+    "hook": "Don't miss this January garden job before the weekend's gone",
+    "score": 86,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 6,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "",
+    "facebook": "",
+    "pin_title": "",
+    "pin_description": "",
+    "tiktok": "",
+    "ask": "",
+    "search_phrase": ""
+   },
+   "timing": false,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": null,
+    "notes": [
+     "Stories are image-only; quality score applies to captioned posts"
+    ]
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-07-story-story-14/story-job.png"
+   ]
+  },
+  {
+   "id": "2027-01-07-pin-pin_crop-15",
+   "kind": "pin",
+   "date": "2027-01-07",
+   "time": "20:00",
+   "due_utc": "2027-01-07T20:00:00.000Z",
+   "channels": [
+    "pinterest"
+   ],
+   "topic_kind": "pin_crop",
+   "topic": "How to grow leek",
+   "url": "https://homegrownplate.co.uk/plants/leek/",
+   "crops": [
+    "leek"
+   ],
+   "month": "January",
+   "channel_group": "pinterest",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-07-pin/pin.png"
+   ],
+   "ai_made": false,
+   "safety_lines": [],
+   "crop_name": "Leek",
+   "plural_name": "leeks",
+   "search_phrase": "how to grow leeks UK",
+   "hook": {
+    "hook": "5 ways to use up leeks before they go to waste",
+    "score": 96,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 16,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "5 ways to use up leeks before they go to waste\n\nIf you want to know how to grow leeks UK style, they are one of the easiest crops for cold weather. I sow them 1 cm deep in March or April, and seedlings start out looking just like blades of grass. They can stay right in the ground through winter until you need them for dinner.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/leek/\n\nSave this for when you need it.",
+    "facebook": "5 ways to use up leeks before they go to waste\n\nIf you want to know how to grow leeks UK style, they are one of the easiest crops for cold weather. I sow them 1 cm deep in March or April, and seedlings start out looking just like blades of grass. They can stay right in the ground through winter until you need them for dinner.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/leek/\n\nSave this for when you need it.",
+    "pin_title": "How to grow leeks UK: sowing, harvesting, and winter keeping",
+    "pin_description": "How to grow leeks UK. Learn how to grow leeks UK style from seed to plate. Sowing leeks in March or April gives you a hardy winter crop. Try harvesting leeks once they reach 2 cm across. Check your local frost dates. homegrownplate.co.uk/plants/leek/",
+    "tiktok": "5 ways to use up leeks before they go to waste\nHere is how to sow and grow hardy leeks for winter meals. Sow them 1 cm deep in spring and lift them as you need them.\nCheck your local frost dates.\nhomegrownplate.co.uk/plants/leek/\n#growyourown #ukgardening #homegrown",
+    "ask": "save",
+    "search_phrase": "how to grow leeks UK"
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 99,
+    "parts": {
+     "hook": 29,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 15,
+     "visual": 10,
+     "channel_rules": 10
+    },
+    "notes": []
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-07-pin-pincrop-15/pin.png"
+   ]
+  },
+  {
+   "id": "2027-01-08-story-story-16",
+   "kind": "story",
+   "date": "2027-01-08",
+   "time": "09:00",
+   "due_utc": "2027-01-08T09:00:00.000Z",
+   "channels": [
+    "instagram"
+   ],
+   "topic_kind": "story",
+   "topic": "Question for growers",
+   "url": "https://homegrownplate.co.uk/",
+   "crops": [],
+   "month": "January",
+   "channel_group": "instagram",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-08-story/story-question.png"
+   ],
+   "ai_made": false,
+   "search_phrase": "",
+   "hook": {
+    "hook": "What's one crop you'd never waste space on again?",
+    "score": 79,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 6,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 8
+    }
+   },
+   "about_eating": false,
+   "captions": {
+    "instagram": "",
+    "facebook": "",
+    "pin_title": "",
+    "pin_description": "",
+    "tiktok": "",
+    "ask": "",
+    "search_phrase": ""
+   },
+   "timing": false,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": null,
+    "notes": [
+     "Stories are image-only; quality score applies to captioned posts"
+    ]
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-08-story-story-16/story-question.png"
+   ]
+  },
+  {
+   "id": "2027-01-08-reel-glut-4",
+   "kind": "reel",
+   "date": "2027-01-08",
+   "time": "18:30",
+   "due_utc": "2027-01-08T18:30:00.000Z",
+   "channels": [
+    "instagram",
+    "facebook",
+    "pinterest",
+    "tiktok"
+   ],
+   "topic_kind": "glut",
+   "topic": "Too many cabbages: pick, cook, keep",
+   "url": "https://homegrownplate.co.uk/plants/cabbage/",
+   "crops": [
+    "cabbage"
+   ],
+   "month": "January",
+   "channel_group": "instagram + facebook + pinterest + tiktok",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-08-reel/reel.mp4"
+   ],
+   "ai_made": false,
+   "safety_lines": [],
+   "moment": null,
+   "too_phrase": "too many cabbages",
+   "crop_name": "Cabbage",
+   "plural_name": "cabbages",
+   "search_phrase": "what to do with too many cabbages",
+   "tiktok_tags": [
+    "#growyourown",
+    "#cabbage",
+    "#ukgardening",
+    "#allotment",
+    "#homegrown"
+   ],
+   "related": [
+    "cabbage recipes",
+    "growing cabbage UK",
+    "storing cabbage"
+   ],
+   "hook": {
+    "hook": "6 ways to use up cabbages before they go to waste",
+    "score": 96,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 16,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "6 ways to use up cabbages before they go to waste\n\nIf you are wondering what to do with too many cabbages, I recommend freezing or fermenting them. You can blanch shredded cabbage for 90 seconds and freeze it for 9 to 12 months. Or store firm heads in an airy, frost-free shed where they keep for 2 to 4 months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/cabbage/\n\nSend this to a fellow grower who needs it.",
+    "facebook": "6 ways to use up cabbages before they go to waste\n\nIf you are wondering what to do with too many cabbages, I recommend freezing or fermenting them. You can blanch shredded cabbage for 90 seconds and freeze it for 9 to 12 months. Or store firm heads in an airy, frost-free shed where they keep for 2 to 4 months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/cabbage/\n\nSend this to a fellow grower who needs it.",
+    "pin_title": "What to do with too many cabbages: simple storage tips",
+    "pin_description": "What to do with too many cabbages. If you want to know what to do with too many cabbages, here are easy options. Learn how to store cabbage in a frost-free shed for 2 to 4 months. Check your local frost dates. homegrownplate.co.uk/plants/cabbage/",
+    "tiktok": "6 ways to use up cabbages before they go to waste\nCabbage harvest tips for keeping your heads fresh. Here is how to store, freeze, or ferment your extra crop.\nCheck your local frost dates.\nhomegrownplate.co.uk/plants/cabbage/\n#growyourown #cabbage #ukgardening #allotment #homegrown",
+    "ask": "send",
+    "search_phrase": "what to do with too many cabbages"
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 96,
+    "parts": {
+     "hook": 29,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 15,
+     "visual": 7,
+     "channel_rules": 10
+    },
+    "notes": [
+     "uses site drawings, no real photos or clips"
+    ]
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "cover": "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-08-reel/cover.png",
+   "reel": {
+    "seconds": 20.5,
+    "music": "kitchen-window.m4a",
+    "cover_offset_ms": 20250,
+    "segments": [
+     1.2,
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     2.8,
+     0.5
+    ]
+   },
+   "media_ok": true,
+   "library_used": [],
+   "uses_drawings_only": true,
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-08-reel-glut-4/reel.mp4"
+   ],
+   "cover_url": "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-08-reel-glut-4/cover.png"
+  },
+  {
+   "id": "2027-01-08-pin-pin_recipe-17",
+   "kind": "pin",
+   "date": "2027-01-08",
+   "time": "20:00",
+   "due_utc": "2027-01-08T20:00:00.000Z",
+   "channels": [
+    "pinterest"
+   ],
+   "topic_kind": "pin_recipe",
+   "topic": "Bubble & Squeak",
+   "url": "https://homegrownplate.co.uk/recipes/bubble-and-squeak/",
+   "crops": [
+    "cabbage"
+   ],
+   "month": "January",
+   "channel_group": "pinterest",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-08-pin/pin.png"
+   ],
+   "ai_made": false,
+   "recipe": "bubble-and-squeak",
+   "safety_lines": [],
+   "crop_name": "Cabbage",
+   "plural_name": "cabbages",
+   "search_phrase": "cabbage recipe",
+   "hook": {
+    "hook": "Don't waste your cabbages. Make Bubble & Squeak instead",
+    "score": 90,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 10,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "Don't waste your cabbages. Make Bubble & Squeak instead\n\nI love finding a good cabbage recipe that stops me wasting food. This bubble and squeak takes thirty minutes and serves four people. Just melt half the butter in a large frying pan and cook the onion for five minutes until soft.\n\nFull guide on homegrownplate.co.uk/recipes/bubble-and-squeak/\n\nSend this to a fellow grower who needs it.",
+    "facebook": "Don't waste your cabbages. Make Bubble & Squeak instead\n\nI love finding a good cabbage recipe that stops me wasting food. This bubble and squeak takes thirty minutes and serves four people. Just melt half the butter in a large frying pan and cook the onion for five minutes until soft.\n\nFull guide on homegrownplate.co.uk/recipes/bubble-and-squeak/\n\nSend this to a fellow grower who needs it.",
+    "pin_title": "cabbage recipe for roast dinner leftovers",
+    "pin_description": "cabbage recipe using roast dinner leftovers. Try this simple bubble and squeak recipe with potatoes, onion, and greens. A brilliant way to use up surplus food in thirty minutes. homegrownplate.co.uk/recipes/bubble-and-squeak/",
+    "tiktok": "Don't waste your cabbages. Make Bubble & Squeak instead\nCook your cabbage and leftover potatoes into a warm bubble and squeak.\nhomegrownplate.co.uk/recipes/bubble-and-squeak/\n#growyourown #ukgardening #homegrown",
+    "ask": "send",
+    "search_phrase": "cabbage recipe"
+   },
+   "timing": false,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 97,
+    "parts": {
+     "hook": 27,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 15,
+     "visual": 10,
+     "channel_rules": 10
+    },
+    "notes": []
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-08-pin-pinrecipe-17/pin.png"
+   ]
+  },
+  {
+   "id": "2027-01-08-reel-glut-4-videopin",
+   "kind": "video_pin",
+   "date": "2027-01-08",
+   "time": "20:30",
+   "due_utc": "2027-01-08T20:30:00.000Z",
+   "channels": [
+    "pinterest"
+   ],
+   "topic_kind": "glut",
+   "topic": "Too many cabbages: pick, cook, keep",
+   "url": "https://homegrownplate.co.uk/plants/cabbage/",
+   "crops": [
+    "cabbage"
+   ],
+   "month": "January",
+   "channel_group": "instagram + facebook + pinterest + tiktok",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-08-reel/reel.mp4"
+   ],
+   "ai_made": false,
+   "safety_lines": [],
+   "moment": null,
+   "too_phrase": "too many cabbages",
+   "crop_name": "Cabbage",
+   "plural_name": "cabbages",
+   "search_phrase": "what to do with too many cabbages",
+   "tiktok_tags": [
+    "#growyourown",
+    "#cabbage",
+    "#ukgardening",
+    "#allotment",
+    "#homegrown"
+   ],
+   "related": [
+    "cabbage recipes",
+    "growing cabbage UK",
+    "storing cabbage"
+   ],
+   "hook": {
+    "hook": "6 ways to use up cabbages before they go to waste",
+    "score": 96,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 16,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "6 ways to use up cabbages before they go to waste\n\nIf you are wondering what to do with too many cabbages, I recommend freezing or fermenting them. You can blanch shredded cabbage for 90 seconds and freeze it for 9 to 12 months. Or store firm heads in an airy, frost-free shed where they keep for 2 to 4 months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/cabbage/\n\nSend this to a fellow grower who needs it.",
+    "facebook": "6 ways to use up cabbages before they go to waste\n\nIf you are wondering what to do with too many cabbages, I recommend freezing or fermenting them. You can blanch shredded cabbage for 90 seconds and freeze it for 9 to 12 months. Or store firm heads in an airy, frost-free shed where they keep for 2 to 4 months.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/cabbage/\n\nSend this to a fellow grower who needs it.",
+    "pin_title": "What to do with too many cabbages: simple storage tips",
+    "pin_description": "What to do with too many cabbages. If you want to know what to do with too many cabbages, here are easy options. Learn how to store cabbage in a frost-free shed for 2 to 4 months. Check your local frost dates. homegrownplate.co.uk/plants/cabbage/",
+    "tiktok": "6 ways to use up cabbages before they go to waste\nCabbage harvest tips for keeping your heads fresh. Here is how to store, freeze, or ferment your extra crop.\nCheck your local frost dates.\nhomegrownplate.co.uk/plants/cabbage/\n#growyourown #cabbage #ukgardening #allotment #homegrown",
+    "ask": "send",
+    "search_phrase": "what to do with too many cabbages"
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 96,
+    "parts": {
+     "hook": 29,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 15,
+     "visual": 7,
+     "channel_rules": 10
+    },
+    "notes": [
+     "uses site drawings, no real photos or clips"
+    ]
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "cover": "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-08-reel/cover.png",
+   "reel": {
+    "seconds": 20.5,
+    "music": "kitchen-window.m4a",
+    "cover_offset_ms": 20250,
+    "segments": [
+     1.2,
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     2.8,
+     0.5
+    ]
+   },
+   "media_ok": true,
+   "library_used": [],
+   "uses_drawings_only": true,
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-08-reel-glut-4-videopin/reel.mp4"
+   ],
+   "cover_url": "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-08-reel-glut-4-videopin/cover.png"
+  },
+  {
+   "id": "2027-01-09-story-story-18",
+   "kind": "story",
+   "date": "2027-01-09",
+   "time": "09:00",
+   "due_utc": "2027-01-09T09:00:00.000Z",
+   "channels": [
+    "instagram"
+   ],
+   "topic_kind": "story",
+   "topic": "Crop of the day: Blueberry",
+   "url": "https://homegrownplate.co.uk/plants/blueberry/",
+   "crops": [
+    "blueberry"
+   ],
+   "month": "January",
+   "channel_group": "instagram",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-09-story/story-crop.png"
+   ],
+   "ai_made": false,
+   "safety_lines": [],
+   "crop_name": "Blueberry",
+   "plural_name": "blueberries",
+   "search_phrase": "",
+   "hook": {
+    "hook": "Nobody tells you January is still blueberry planting time",
+    "score": 96,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 16,
+     "curiosity": 20,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "",
+    "facebook": "",
+    "pin_title": "",
+    "pin_description": "",
+    "tiktok": "",
+    "ask": "",
+    "search_phrase": ""
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": null,
+    "notes": [
+     "Stories are image-only; quality score applies to captioned posts"
+    ]
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-09-story-story-18/story-crop.png"
+   ]
+  },
+  {
+   "id": "2027-01-09-pin-pin_crop-19",
+   "kind": "pin",
+   "date": "2027-01-09",
+   "time": "20:00",
+   "due_utc": "2027-01-09T20:00:00.000Z",
+   "channels": [
+    "pinterest"
+   ],
+   "topic_kind": "pin_crop",
+   "topic": "How to grow redcurrant",
+   "url": "https://homegrownplate.co.uk/plants/redcurrant/",
+   "crops": [
+    "redcurrant"
+   ],
+   "month": "January",
+   "channel_group": "pinterest",
+   "media": [
+    "/home/runner/work/Homegrown-Plate/Homegrown-Plate/social/build/week-2027-01-03/2027-01-09-pin/pin.png"
+   ],
+   "ai_made": false,
+   "safety_lines": [],
+   "crop_name": "Redcurrant",
+   "plural_name": "redcurrants",
+   "search_phrase": "how to grow redcurrants UK",
+   "hook": {
+    "hook": "Stop buying redcurrants. Plant your own this January",
+    "score": 76,
+    "parts": {
+     "stakes": 30,
+     "specific_detail": 16,
+     "curiosity": 0,
+     "short_and_clear": 15,
+     "fits_uk_home_growers": 15
+    },
+    "backed": true,
+    "why": ""
+   },
+   "captions": {
+    "instagram": "Stop buying redcurrants. Plant your own this January\n\nI get asked all the time about how to grow redcurrants UK gardeners can manage in small spaces. You can plant bare-root bushes between November and March. They even do well on a north wall.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/redcurrant/\n\nTell me in the comments: what are you growing this month?",
+    "facebook": "Stop buying redcurrants. Plant your own this January\n\nI get asked all the time about how to grow redcurrants UK gardeners can manage in small spaces. You can plant bare-root bushes between November and March. They even do well on a north wall.\n\nCheck your local frost dates.\n\nFull guide on homegrownplate.co.uk/plants/redcurrant/\n\nTell me in the comments: what are you growing this month?",
+    "pin_title": "how to grow redcurrants UK: simple steps for a great harvest",
+    "pin_description": "how to grow redcurrants UK style. Find out how to plant bare-root bushes in winter, grow fruit in sun or shade, and make redcurrant jelly. Check your local frost dates. homegrownplate.co.uk/plants/redcurrant/",
+    "tiktok": "Stop buying redcurrants. Plant your own this January\nLearn how to grow redcurrants in your UK garden from winter planting to harvest.\nCheck your local frost dates.\nhomegrownplate.co.uk/plants/redcurrant/\n#growyourown #ukgardening #homegrown",
+    "ask": "comment",
+    "search_phrase": "how to grow redcurrants UK"
+   },
+   "timing": true,
+   "guardrails": {
+    "passed": true,
+    "fails": []
+   },
+   "quality": {
+    "score": 93,
+    "parts": {
+     "hook": 23,
+     "search_words": 20,
+     "one_ask": 15,
+     "sounds_human": 15,
+     "visual": 10,
+     "channel_rules": 10
+    },
+    "notes": []
+   },
+   "status": "ready",
+   "held_reasons": [],
+   "media_urls": [
+    "https://mkozlowski4-web.github.io/Homegrown-Plate/w/2027-01-03/2027-01-09-pin-pincrop-19/pin.png"
+   ]
+  }
+ ]
+}

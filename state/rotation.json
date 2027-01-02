@@ -1,6 +1,11 @@
 {
- "carousel": 14,
- "reel": 16,
- "ask": 85,
- "deferred": []
+ "carousel": 15,
+ "reel": 18,
+ "ask": 96,
+ "deferred": [
+  {
+   "slot": "carousel",
+   "kind": "preserve"
+  }
+ ]
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T11:24:18.211Z",
+ "generated": "2027-01-02T11:53:21.774Z",
  "source": "homegrownplate.co.uk data files and built pages",
  "site": "https://homegrownplate.co.uk",
  "tagline": "Grow it. Cook it. Keep it.",
@@ -9,7 +9,7 @@
   "recipes": 209,
   "pests": 50,
   "kids_projects": 6,
-  "pages": 463
+  "pages": 464
  },
  "brand_look": {
   "colours": {
@@ -2819,6 +2819,13 @@
     {
      "url": "https://homegrownplate.co.uk/img/photos/broad-bean-shoot.jpg",
      "alt": "A close-up of a single broad bean shoot, its pale green leaves still folded, coming up through the soil",
+     "role": "page",
+     "kind": "photo",
+     "ai_made": false
+    },
+    {
+     "url": "https://homegrownplate.co.uk/img/photos/broad-bean-snow.jpg",
+     "alt": "Rows of young broad bean plants in a raised bed with snow on the soil and on some of the leaves",
      "role": "page",
      "kind": "photo",
      "ai_made": false
@@ -9031,6 +9038,13 @@
      "role": "page",
      "kind": "photo",
      "ai_made": false
+    },
+    {
+     "url": "https://homegrownplate.co.uk/img/photos/garlic-bed-winter.jpg",
+     "alt": "Green garlic shoots growing in the corner of a raised bed, with patches of snow on the soil",
+     "role": "page",
+     "kind": "photo",
+     "ai_made": false
     }
    ],
    "photo_credit": "Photo: Mark K."
@@ -14906,14 +14920,14 @@
    "safety": [],
    "images": [
     {
-     "url": "https://homegrownplate.co.uk/img/plants/onion.svg",
-     "alt": "",
-     "role": "page",
-     "kind": "drawing",
+     "url": "https://homegrownplate.co.uk/img/photos/onion.jpg",
+     "alt": "Rows of green shoots from autumn-planted onion sets, coming up through the soil in a raised bed in winter",
+     "role": "og",
+     "kind": "photo",
      "ai_made": false
     }
    ],
-   "photo_credit": null
+   "photo_credit": "Photo: Mark K."
   },
   {
    "id": "orache",
@@ -44031,6 +44045,7 @@
   "https://homegrownplate.co.uk/my-garden/",
   "https://homegrownplate.co.uk/calendar/",
   "https://homegrownplate.co.uk/printable-sowing-calendar/",
+  "https://homegrownplate.co.uk/my-year-plan/",
   "https://homegrownplate.co.uk/howto/",
   "https://homegrownplate.co.uk/harvest/",
   "https://homegrownplate.co.uk/guides/storing-veg-over-winter/",
